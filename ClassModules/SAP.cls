@@ -205,7 +205,7 @@ Public Sub extractFromSheet()
         Me.longLeadNotification = sapWs.cells.Find("MAIN LLTM Notification:", LookAt:=xlWhole).offSet(0, 1).value
         Me.longLeadOrder = sapWs.cells.Find("MAIN LLTM Order:", LookAt:=xlWhole).offSet(0, 1).value
         Me.mainCost = Format(sapWs.cells.Find("MAIN Cost:", LookAt:=xlWhole).offSet(0, 1).value, "$#,##0.00")
-        Me.mainHours = sapWs.cells.Find("MAIN Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value
+        Me.mainHours = Trim(Replace(Replace(Replace(sapWs.cells.Find("MAIN Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value, "h", ""), "r", ""), "s", "")) & " hr"
         Me.demoNotification = sapWs.cells.Find("DEMO Notification:", LookAt:=xlWhole).offSet(0, 1).value
         Me.demoLongLeadNotification = sapWs.cells.Find("DEMO LLTM Notification:", LookAt:=xlWhole).offSet(0, 1).value
         Me.demoLongLeadOrder = sapWs.cells.Find("DEMO LLTM Order:", LookAt:=xlWhole).offSet(0, 1).value
@@ -213,7 +213,7 @@ Public Sub extractFromSheet()
         Me.demoDesDoc = sapWs.cells.Find("DEMO Design Document:", LookAt:=xlWhole).offSet(0, 1).value
         Me.demoOrder = sapWs.cells.Find("DEMO Order:", LookAt:=xlWhole).offSet(0, 1).value
         Me.demoCost = Format(sapWs.cells.Find("DEMO Cost:", LookAt:=xlWhole).offSet(0, 1).value, "$#,##0.00")
-        Me.demoHours = sapWs.cells.Find("DEMO Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value
+        Me.demoHours = Trim(Replace(Replace(Replace(sapWs.cells.Find("DEMO Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value, "h", ""), "r", ""), "s", "")) & " hr"
         Me.docWarehouseLink = sapWs.cells.Find("Doc Warehouse Link:", LookAt:=xlWhole).offSet(0, 1).value
         Me.jobPurpose = sapWs.cells.Find("Job Purpose:", LookAt:=xlWhole).offSet(0, 1).value
         
@@ -247,17 +247,80 @@ Public Sub extractFromSheet()
             If item <> "N/A" Then Me.serviceLongLeadNotifications.Add Trim(item)
         Next item
 
-        parts = Split(sapWs.cells.Find("SERVICE Cost(s):", LookAt:=xlWhole).offSet(0, 1).value, ",")
+        parts = GetCosts(sapWs.cells.Find("SERVICE Cost(s):", LookAt:=xlWhole).offSet(0, 1).value, Me.serviceNotifications.count)
         For Each item In parts
             If item <> "N/A" Then Me.serviceCosts.Add Trim(item)
         Next item
 
         parts = Split(sapWs.cells.Find("SERVICE Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value, ",")
         For Each item In parts
+            item = Trim(Replace(Replace(Replace(item, "h", ""), "r", ""), "s", "")) & " hr"
             If item <> "N/A" Then Me.serviceHours.Add Trim(item)
         Next item
     End If
 End Sub
+
+Private Function GetCosts(ByVal txt As String, ByVal expectedCount As Long) As Variant
+
+    Dim raw() As String
+    Dim result() As String
+    Dim i As Long
+    Dim pos As Long
+    Dim remaining As Long
+    Dim s As String
+
+    If expectedCount = 0 Then
+        GetCosts = Array()
+        Exit Function
+    End If
+    
+    raw = Split(txt, ",")
+    ReDim result(0 To expectedCount - 1)
+
+    pos = 0
+
+    For i = 0 To expectedCount - 1
+
+        s = Trim(raw(pos))
+        remaining = UBound(raw) - pos + 1
+
+        If remaining > expectedCount - i Then
+            If pos < UBound(raw) Then
+                If IsThousandsPart(raw(pos + 1)) Then
+                    s = s & Trim(raw(pos + 1))
+                    pos = pos + 1
+                End If
+            End If
+
+        End If
+
+        s = Replace(s, "$", "")
+        s = Replace(s, " ", "")
+        s = Format(s, "$#,##0.00")
+
+        result(i) = s
+
+        pos = pos + 1
+
+    Next i
+
+    GetCosts = result
+
+End Function
+
+
+Private Function IsThousandsPart(ByVal s As String) As Boolean
+
+    s = Trim(s)
+
+    If Len(s) >= 3 Then
+        IsThousandsPart = _
+            IsNumeric(Left$(s, 3)) And _
+            (Len(s) = 3 Or Mid$(s, 4, 1) = ".")
+    End If
+
+End Function
+
 
 Public Sub fillSheet()
     Dim sapWs As Worksheet
@@ -479,4 +542,6 @@ Public Sub clearSheets(Optional sheet As Worksheet)
         End If
     Next sapWs
 End Sub
+
+
 
