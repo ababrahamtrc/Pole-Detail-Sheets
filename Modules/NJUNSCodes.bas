@@ -116,6 +116,7 @@ Private Sub InitializeNJUNSNameCorrecting()
     NJUNSCodes("AT&TNEWAYGO") = "ATT162"
     NJUNSCodes("AT&TOTTAWA") = "ATT170"
     NJUNSCodes("AT&TSAGINAW") = "ATT173"
+    NJUNSCodes("AT&TSHIAWASSEE") = "ATT179"
     NJUNSCodes("AT&TWASHTENAW") = "ATT181"
     
     NJUNSCodes("FRONTIERCRAWFORD") = "FCALPN"
