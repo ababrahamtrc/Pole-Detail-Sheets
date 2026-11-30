@@ -255,11 +255,15 @@ Public Sub EmailSIInternalReview()
         & "LLTM Order: " & SAP.longLeadOrder & "<br><br>"
         
         For i = 1 To SAP.serviceNotifications.count
-            body = body & "<u>OH Service Notification</u><br>" _
-                & "Notification: " & SAP.serviceNotifications(i) & "<br>" _
-                & "Design Document: " & IIf(SAP.serviceDesDocs.count >= i, SAP.serviceDesDocs(i), "") & "<br>" _
-                & "Planning Hours: " & IIf(SAP.serviceHours.count >= i, SAP.serviceHours(i), "") & "<br>" _
-                & "Cost: " & IIf(SAP.serviceCosts.count >= i, SAP.serviceCosts(i), "") & "<br><br>"
+            body = body & "<u>OH Service Notification</u><br>"
+            body = body & "Notification: " & SAP.serviceNotifications(i) & "<br>"
+            body = body & "Design Document: "
+            If SAP.serviceDesDocs.count >= i Then body = body & SAP.serviceDesDocs(i)
+            body = body & "<br>Planning Hours: "
+            If SAP.serviceHours.count >= i Then body = body & SAP.serviceHours(i)
+            body = body & "<br>Cost: "
+            If SAP.serviceCosts.count >= i Then body = body & SAP.serviceCosts(i)
+            body = body & "<br><br>"
         Next i
         
         If SAP.demoNotification <> "" Then
@@ -360,11 +364,15 @@ Public Sub EmailSICEReview()
         & "LLTM Order: " & SAP.longLeadOrder & "<br><br>"
         
         For i = 1 To SAP.serviceNotifications.count
-            body = body & "<u>OH Service Notification</u><br>" _
-                & "Notification: " & SAP.serviceNotifications(i) & "<br>" _
-                & "Design Document: " & IIf(SAP.serviceDesDocs.count >= i, SAP.serviceDesDocs(i), "") & "<br>" _
-                & "Planning Hours: " & IIf(SAP.serviceHours.count >= i, SAP.serviceHours(i), "") & "<br>" _
-                & "Cost: " & IIf(SAP.serviceCosts.count >= i, SAP.serviceCosts(i), "") & "<br><br>"
+            body = body & "<u>OH Service Notification</u><br>"
+            body = body & "Notification: " & SAP.serviceNotifications(i) & "<br>"
+            body = body & "Design Document: "
+            If SAP.serviceDesDocs.count >= i Then body = body & SAP.serviceDesDocs(i)
+            body = body & "<br>Planning Hours: "
+            If SAP.serviceHours.count >= i Then body = body & SAP.serviceHours(i)
+            body = body & "<br>Cost: "
+            If SAP.serviceCosts.count >= i Then body = body & SAP.serviceCosts(i)
+            body = body & "<br><br>"
         Next i
         
         If SAP.demoNotification <> "" Then
@@ -465,11 +473,15 @@ Public Sub EmailSIDesignComplete()
         & "LLTM Order: " & SAP.longLeadOrder & "<br><br>"
         
         For i = 1 To SAP.serviceNotifications.count
-            body = body & "<u>OH Service Notification</u><br>" _
-                & "Notification: " & SAP.serviceNotifications(i) & "<br>" _
-                & "Design Document: " & IIf(SAP.serviceDesDocs.count >= i, SAP.serviceDesDocs(i), "") & "<br>" _
-                & "Planning Hours: " & IIf(SAP.serviceHours.count >= i, SAP.serviceHours(i), "") & "<br>" _
-                & "Cost: " & IIf(SAP.serviceCosts.count >= i, SAP.serviceCosts(i), "") & "<br><br>"
+            body = body & "<u>OH Service Notification</u><br>"
+            body = body & "Notification: " & SAP.serviceNotifications(i) & "<br>"
+            body = body & "Design Document: "
+            If SAP.serviceDesDocs.count >= i Then body = body & SAP.serviceDesDocs(i)
+            body = body & "<br>Planning Hours: "
+            If SAP.serviceHours.count >= i Then body = body & SAP.serviceHours(i)
+            body = body & "<br>Cost: "
+            If SAP.serviceCosts.count >= i Then body = body & SAP.serviceCosts(i)
+            body = body & "<br><br>"
         Next i
         
         If SAP.demoNotification <> "" Then
@@ -823,7 +835,6 @@ Public Sub EmailNewNotification()
     body = body & SAP.notification & " " & SAP.Permit & "<br>"
     If ohs Then
         For i = 1 To SAP.serviceNotifications.count
-            Debug.Print SAP.serviceHouseNumbers.count
             body = body & yellowHighlight & SAP.serviceNotifications(i) & " " & SAP.Permit & " - OHS "
             If SAP.serviceHouseNumbers.count >= i Then
                 body = body & SAP.serviceHouseNumbers(i)
@@ -850,3 +861,5 @@ Private Sub initEmail()
     outlookMail.Display
     signiture = outlookMail.htmlbody
 End Sub
+
+
