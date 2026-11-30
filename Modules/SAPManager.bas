@@ -48,12 +48,19 @@ Public Sub exportSAPTxt()
         
         For i = 1 To SAP.serviceNotifications.count
             SapTxt = SapTxt & "SERVICE Notification: " & SAP.serviceNotifications(i) & vbLf
-            SapTxt = SapTxt & "SERVICE Design Document: " & IIf(SAP.serviceDesDocs.count >= i, SAP.serviceDesDocs(i), "") & vbLf
-            SapTxt = SapTxt & "Order: " & IIf(SAP.serviceOrders.count >= i, SAP.serviceOrders(i), "") & vbLf
-            SapTxt = SapTxt & "LLTM Notification: " & IIf(SAP.serviceLongLeadNotifications.count >= i, SAP.serviceLongLeadNotifications(i), "") & vbLf
-            SapTxt = SapTxt & "LLTM Order: " & IIf(SAP.serviceLongLeadOrders.count >= i, SAP.serviceLongLeadOrders(i), "") & vbLf
-            SapTxt = SapTxt & "Planning Hours: " & IIf(SAP.serviceHours.count >= i, SAP.serviceHours(i), "") & vbLf
-            SapTxt = SapTxt & "Cost: " & IIf(SAP.serviceCosts.count >= i, SAP.serviceCosts(i), "") & vbLf & vbLf
+            SapTxt = SapTxt & "SERVICE Design Document: "
+            If SAP.serviceDesDocs.count >= i Then SapTxt = SapTxt & SAP.serviceDesDocs(i)
+            SapTxt = SapTxt & vbLf & "Order: "
+            If SAP.serviceOrders.count >= i Then SapTxt = SapTxt & SAP.serviceOrders(i) & vbLf
+            SapTxt = SapTxt & vbLf & "LLTM Notification: "
+            If SAP.serviceLongLeadNotifications.count >= i Then SapTxt = SapTxt & SAP.serviceLongLeadNotifications(i)
+            SapTxt = SapTxt & vbLf & "LLTM Order: "
+            If SAP.serviceLongLeadOrders.count >= i Then SapTxt = SapTxt & SAP.serviceLongLeadOrders(i)
+            SapTxt = SapTxt & vbLf & "Planning Hours: "
+            If SAP.serviceHours.count >= i Then SapTxt = SapTxt & SAP.serviceHours(i)
+            SapTxt = SapTxt & vbLf & "Cost: "
+            If SAP.serviceHours.count >= i Then SapTxt = SapTxt & SAP.serviceCosts(i)
+            SapTxt = SapTxt & vbLf & vbLf
         Next i
         
         If SAP.demoNotification <> "" Then
@@ -500,30 +507,36 @@ End Sub
 
 Public Sub fillSAPNoServiceNotif()
     Dim SAP As SAP: Set SAP = New SAP
+    Call SAP.extractFromSheet
     
-    SAP.serviceNotifications.Add "N/A"
-    SAP.serviceHouseNumbers.Add "N/A"
-    SAP.serviceDesDocs.Add "N/A"
-    SAP.serviceOrders.Add "N/A"
-    SAP.serviceLongLeadNotifications.Add "N/A"
-    SAP.serviceLongLeadOrders.Add "N/A"
-    SAP.serviceCosts.Add "N/A"
-    SAP.serviceHours.Add "N/A"
+    If SAP.serviceNotifications.count = 0 Then
+        SAP.serviceNotifications.Add "N/A"
+        Set SAP.serviceHouseNumbers = New Collection: SAP.serviceHouseNumbers.Add "N/A"
+        Set SAP.serviceDesDocs = New Collection: SAP.serviceDesDocs.Add "N/A"
+        Set SAP.serviceOrders = New Collection: SAP.serviceOrders.Add "N/A"
+        Set SAP.serviceLongLeadNotifications = New Collection: SAP.serviceLongLeadNotifications.Add "N/A"
+        Set SAP.serviceLongLeadOrders = New Collection: SAP.serviceLongLeadOrders.Add "N/A"
+        Set SAP.serviceCosts = New Collection: SAP.serviceCosts.Add "N/A"
+        Set SAP.serviceHours = New Collection: SAP.serviceHours.Add "N/A"
+    End If
     
     Call SAP.fillSheet
 End Sub
 
 Public Sub fillSAPNoDemoNotif()
     Dim SAP As SAP: Set SAP = New SAP
+    Call SAP.extractFromSheet
     
-    SAP.demoNotification = "N/A"
-    SAP.demoConstructionMeasure = "N/A"
-    SAP.demoDesDoc = "N/A"
-    SAP.demoOrder = "N/A"
-    SAP.demoLongLeadOrder = "N/A"
-    SAP.demoLongLeadNotification = "N/A"
-    SAP.demoCost = "N/A"
-    SAP.demoHours = "N/A"
+    If SAP.demoNotification = "" Or SAP.demoNotification = "N/A" Then
+        SAP.demoNotification = "N/A"
+        SAP.demoConstructionMeasure = "N/A"
+        SAP.demoDesDoc = "N/A"
+        SAP.demoOrder = "N/A"
+        SAP.demoLongLeadOrder = "N/A"
+        SAP.demoLongLeadNotification = "N/A"
+        SAP.demoCost = "N/A"
+        SAP.demoHours = "N/A"
+    End If
     
     Call SAP.fillSheet
 End Sub
@@ -1425,3 +1438,5 @@ Public Function getHDQCode(ByVal hdq As String) As String
         getHDQCode = ""
     End If
 End Function
+
+
