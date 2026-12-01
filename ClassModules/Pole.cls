@@ -996,6 +996,7 @@ Public Sub clearCMRF(sheet As Worksheet)
     
     Dim ROW As Integer: ROW = sheet.Range("COMM1").ROW + 4
     For i = 0 To 50
+        If ROW = sheet.Range("TROWTOP").ROW Then Exit For
         sheet.Rows(ROW).Delete
     Next i
 End Sub
