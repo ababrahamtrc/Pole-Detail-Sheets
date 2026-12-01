@@ -77,14 +77,16 @@ Sub exportCMRF(Optional ignoreMessage As Boolean)
                 
                 If cmrfSlot < 6 Then
                     For j = 1 To 100 Step 2
-                        If cell.offSet(1 + j, 0).value = "" Then Exit For
+                        If Utilities.OnlyNumbers(cell.offSet(1 + j, 0).value) = "-1" Then Exit For
                         If Not heights.exists(cell.offSet(1 + j, 0).value) Then heights.Add cell.offSet(1 + j, 0).value, Nothing
                     Next j
                     For j = 1 To 100 Step 2
-                        If cell.offSet(1 + j, 0).offSet(0, 1).value = "" Then Exit For
-                        If Not modifications.exists(cell.offSet(1 + j, 0).offSet(0, 1).value) Then
-                            If ThisWorkbook.RemoveParentheses(cell.offSet(1 + j, 0).value) <> ThisWorkbook.RemoveParentheses(cell.offSet(1 + j, 0).offSet(0, 1).value) Then
-                                modifications.Add cell.offSet(1 + j, 0).offSet(0, 1).value, Nothing
+                        If Utilities.OnlyNumbers(cell.offSet(1 + j, 0).value) = "-1" Then Exit For
+                        If cell.offSet(1 + j, 0).offSet(0, 1).value <> "" Then
+                            If Not modifications.exists(cell.offSet(1 + j, 0).offSet(0, 1).value) Then
+                                If ThisWorkbook.RemoveParentheses(cell.offSet(1 + j, 0).value) <> ThisWorkbook.RemoveParentheses(cell.offSet(1 + j, 0).offSet(0, 1).value) Then
+                                    modifications.Add cell.offSet(1 + j, 0).offSet(0, 1).value, Nothing
+                                End If
                             End If
                         End If
                     Next j
