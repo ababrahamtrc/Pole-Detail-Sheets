@@ -59,7 +59,7 @@ Sub ExportAllPDS()
             sheet.Copy
             
             For Each wb In Application.Workbooks
-                If wb.FullName = fullPath Then wb.Close savechanges:=True
+                If wb.fullName = fullPath Then wb.Close savechanges:=True
             Next wb
             
             Set tempWb = ActiveWorkbook
@@ -147,7 +147,7 @@ Sub ExportSinglePDS()
         fullPath = outputPath & fileName & ".xlsx"
         
         For Each wb In Application.Workbooks
-            If wb.FullName = fullPath Then wb.Close savechanges:=True
+            If wb.fullName = fullPath Then wb.Close savechanges:=True
         Next wb
         
         Call Figures.clearSheetFigures(sheet)
