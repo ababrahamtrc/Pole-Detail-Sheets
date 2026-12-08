@@ -9,7 +9,7 @@ Private Const STORE_SHEET As String = "_TROW_Sync"
 Private Const version As String = "Tree ROW sync 1.0"
 Private Const SHEET_PASSWORD As String = "" ' Uploaded workbook has no sheet password.
 Private Const FIRST_FORM_ROW As Long = 6
-Private Const MIN_FORM_LINES As Long = 14
+Private Const MIN_FORM_LINES As Long = 15
 Private Const KEY_COLUMN As Long = 20 ' T; hidden, outside the printed form.
 Private Const LINE_PREFIX As String = "_TRW_Line_"
 Private mBusy As Boolean
@@ -270,15 +270,9 @@ Private Sub EndTask(ByRef state As ApplicationState)
 End Sub
 
 Private Sub Fail(ByVal message As String)
+    Application.EnableEvents = True
     Err.Raise vbObjectError + 2101, "Tree ROW sync", message
 End Sub
-
-Private Function IsPaused() As Boolean
-    Dim store As Worksheet
-    Set store = SheetByName(STORE_SHEET)
-    If store Is Nothing Then Exit Function
-    IsPaused = (CStr(store.Range("B2").value2) <> "READY")
-End Function
 
 Private Sub ReportFailure(ByVal description As String)
     Dim store As Worksheet
@@ -581,19 +575,26 @@ Private Sub RebuildForm(Optional ByVal draftKey As String = "")
     form.Range("B6:B" & CStr(lastRow)).NumberFormat = "General"
     form.Range("C6:C" & CStr(lastRow)).NumberFormat = "0000000"
     form.Range("E6:E" & CStr(lastRow)).NumberFormat = "0"
-    form.Range("F6:F" & CStr(lastRow)).NumberFormat = "0.00"
+    form.Range("F6:F" & CStr(lastRow)).NumberFormat = "0"
     form.Range("J6:J" & CStr(lastRow)).NumberFormat = "mm-dd-yy"
     form.Range("K6:K" & CStr(lastRow)).NumberFormat = "0"
     form.Range("M6:N" & CStr(lastRow)).NumberFormat = "@"
     form.Range("O6:P" & CStr(lastRow)).NumberFormat = "@"
     form.Range("Q6:Q" & CStr(lastRow)).NumberFormat = "0.00"
     form.Range("R6:R" & CStr(lastRow)).NumberFormat = "@"
+    
+    For i = 1 To form.Range("FOOTER").row - form.Range("ROWONE").row - 1
+        rowNo = FIRST_FORM_ROW + i - 1
+        
+        form.cells(rowNo, 1).value = i
+    Next i
+    
     For i = 1 To n
         entry = records(i)
         Set ws = SheetByCode(CStr(entry(2)))
         GetLayout ws, layout
         rowNo = FIRST_FORM_ROW + i - 1
-        form.cells(rowNo, 1).Formula = "=ROW()-5"
+        
         form.cells(rowNo, 2).Formula = IdentityFormula(ws, "POLENUM")
         form.cells(rowNo, 3).Formula = IdentityFormula(ws, "CEID")
         form.cells(rowNo, 4).Formula = IdentityFormula(ws, "DL")
@@ -605,12 +606,15 @@ Private Sub RebuildForm(Optional ByVal draftKey As String = "")
         form.cells(rowNo, KEY_COLUMN).value2 = CStr(entry(0))
     Next i
     
-    For i = form.Range("FOOTER").row - 2 To n + form.Range("ROWONE").row Step -1
-        If i <> form.Range("ROWONE").row Then form.Rows(i).Delete
-    Next i
+    Dim project As project: Set project = New project
+    Call project.extractFromSheets
+    
+    form.Range("PERMIT").value = project.Permit
+    form.Range("FS").value = project.fielder
+    form.Range("NOTIF").value = project.notification
+    form.Range("DATE").value = Format(Date, "yyyy-mm-dd")
     
     ' Keep identity formulas visually correct even with manual calculation enabled.
-    form.Range("A6:D" & CStr(lastRow)).Calculate
     ProtectForm form
     SheetByName(STORE_SHEET).Range("B2").value2 = "READY"
     SheetByName(STORE_SHEET).Range("B4").ClearContents
@@ -774,12 +778,6 @@ End Sub
 Private Sub RefreshCore(ByVal automatic As Boolean)
     Dim app As ApplicationState, message As String
     If mBusy Or Not TROW_IsInstalled Then Exit Sub
-    If IsPaused Then
-        If automatic Then Exit Sub
-        If MsgBox("Sync is paused. Rebuild Tree ROW from the individual pole sheets?" & vbCrLf & _
-            "Unsynced form values will be backed up on " & STORE_SHEET & " but will NOT be applied to poles." & _
-            vbCrLf & "Save a separate workbook copy first.", vbOKCancel + vbExclamation, "Recover Tree ROW") <> vbOK Then Exit Sub
-    End If
     StartTask app
     On Error GoTo Failed
     BackupForm SheetByName(FORM_SHEET)
@@ -793,15 +791,6 @@ Failed:
     ReportFailure message
 End Sub
 
-Public Sub TROW_OnOpen()
-    RefreshCore True
-End Sub
-
-Public Sub TROW_BeforeSave()
-    ' A paused workbook may still be saved to preserve the user's current work.
-    RefreshCore True
-End Sub
-
 Public Sub TROW_SheetChanged(ByVal sh As Object, ByVal target As Range)
     Dim ws As Worksheet, layout As LayoutInfo, watched As Range
     Dim app As ApplicationState, message As String
@@ -812,6 +801,7 @@ Public Sub TROW_SheetChanged(ByVal sh As Object, ByVal target As Range)
     If ws.name = FORM_SHEET Then
         If Intersect(target, ws.Range("A6:T" & CStr(LastFormRow(ws)))) Is Nothing Then Exit Sub
     ElseIf IsPole(ws) Then
+        If Not Utilities.RangeExists(sh, "TROWEND") Then Exit Sub
         GetLayout ws, layout
         Set watched = ws.Range(ws.cells(layout.FirstRow, layout.FieldCol(1)), _
             ws.cells(layout.lastRow + layout.BlockHeight - 1, layout.FieldCol(14) + 3))
@@ -821,16 +811,10 @@ Public Sub TROW_SheetChanged(ByVal sh As Object, ByVal target As Range)
     Else
         Exit Sub
     End If
-    If IsPaused Then
-        MsgBox "Tree ROW sync is paused. This edit has not been mirrored." & vbCrLf & _
-            "Resolve the earlier error before editing further; save a copy to preserve both sides.", vbExclamation
-        Exit Sub
-    End If
     StartTask app
     On Error GoTo Failed
     If ws.name = FORM_SHEET Then ApplyFormChanges target
     NormalizeEditedPoles ws, target
-    'RebuildForm
     EndTask app
     Exit Sub
 PreflightFailed:
@@ -899,7 +883,6 @@ Public Sub TROW_AddLine()
     Dim stayOnPole As Boolean
     If mBusy Then Exit Sub
     If Not TROW_IsInstalled Then MsgBox "Run TROW_Setup first.", vbInformation: Exit Sub
-    If IsPaused Then MsgBox "Resolve the sync pause before adding lines.", vbExclamation: Exit Sub
     On Error GoTo PreflightFailed
     Set ws = SelectPole(afterKey)
     If ws Is Nothing Then Exit Sub
@@ -962,7 +945,6 @@ Public Sub TROW_DeleteLine()
     Dim app As ApplicationState, state As ProtectionState, message As String, unlocked As Boolean
     If mBusy Then Exit Sub
     If Not TROW_IsInstalled Then MsgBox "Run TROW_Setup first.", vbInformation: Exit Sub
-    If IsPaused Then MsgBox "Resolve the sync pause before deleting lines.", vbExclamation: Exit Sub
     If Not TypeOf Selection Is Range Then Exit Sub
     If Not (ActiveSheet.Parent Is ThisWorkbook) Then Exit Sub
     On Error GoTo PreflightFailed
