@@ -20,17 +20,17 @@ Public Sub fixAttachmentHeights()
     Application.DisplayAlerts = False
     
     For i = 1 To 12
-        For Each name In sheet.Names
+        For Each name In sheet.names
             If name.name = "'" & sheet.name & "'" & "!" & "TOPOLE" & i Then spans = spans + 1
         Next name
     Next i
     
     Dim comp As Component
-    Dim utilityComponentsDict As Scripting.Dictionary: Set utilityComponentsDict = New Scripting.Dictionary
+    Dim utilityComponentsDict As scripting.Dictionary: Set utilityComponentsDict = New scripting.Dictionary
     Dim utilityComponents As Collection: Set utilityComponents = New Collection
-    Dim commComponentsDict As Scripting.Dictionary: Set commComponentsDict = New Scripting.Dictionary
+    Dim commComponentsDict As scripting.Dictionary: Set commComponentsDict = New scripting.Dictionary
     Dim commComponents As Collection: Set commComponents = New Collection
-    Dim midspans As Scripting.Dictionary
+    Dim midspans As scripting.Dictionary
     
     For i = 1 To 100
         If sheet.Range("UTTYPE").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
@@ -206,7 +206,7 @@ Public Sub fixCommMakeReadyForm()
     If protected Then sheet.Protect _
         Password:="", _
         DrawingObjects:=False, _
-        contents:=True, _
+        Contents:=True, _
         Scenarios:=False, _
         AllowFormattingCells:=True, _
         AllowFormattingColumns:=True, _
