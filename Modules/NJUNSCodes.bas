@@ -1,10 +1,10 @@
 Attribute VB_Name = "NJUNSCodes"
-Public NJUNSCodes As Scripting.Dictionary
+Public NJUNSCodes As scripting.Dictionary
 
 Public Sub generateNJUNSCodes()
     Call clearNJUNSCodes
     
-    Dim companies As Scripting.Dictionary: Set companies = New Scripting.Dictionary
+    Dim companies As scripting.Dictionary: Set companies = New scripting.Dictionary
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     Dim project As project: Set project = New project
     Call project.extractFromSheets
@@ -52,7 +52,7 @@ Public Sub clearNJUNSCodes()
     controlWs.Protect _
         Password:="", _
         DrawingObjects:=False, _
-        contents:=True, _
+        Contents:=True, _
         Scenarios:=False, _
         AllowFormattingCells:=True, _
         AllowFormattingColumns:=True, _
@@ -69,7 +69,7 @@ Private Function getNJUNSNameMapping(project, ByVal key As String) As String
     key = Replace(key, vbLf, "")
     
     If NJUNSCodes Is Nothing Then
-        Set NJUNSCodes = New Scripting.Dictionary
+        Set NJUNSCodes = New scripting.Dictionary
         Call InitializeNJUNSNameCorrecting
     End If
     
