@@ -139,7 +139,7 @@ Public Sub extractFromSheet()
         
         For i = 0 To 2
             If cell.offSet(i, 0).offSet(0, 1).offSet(0, 1).offSet(0, 1).value = "" Then Exit For
-            Me.coordinatorEmails.Add cell.offSet(i, 0).offSet(i, 3).value
+            Me.coordinatorEmails.Add cell.offSet(i, 0).offSet(0, 1).offSet(0, 1).offSet(0, 1).value
         Next i
     End If
     
