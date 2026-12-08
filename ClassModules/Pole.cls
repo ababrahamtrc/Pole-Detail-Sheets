@@ -459,7 +459,7 @@ Public Sub createSheet(project As project, Optional selectedTemplate As Integer)
     End If
                 
     Dim insertSpot As Worksheet: Set insertSpot = Nothing
-    Set existingNames = New Scripting.Dictionary
+    Set existingNames = New scripting.Dictionary
     
     ' copy the template
     For Each sheet In ThisWorkbook.sheets
@@ -763,7 +763,7 @@ Public Sub fillSheet(sheet As Worksheet, maxSpans As Integer, project As project
     sheet.Protect _
         Password:="", _
         DrawingObjects:=False, _
-        contents:=True, _
+        Contents:=True, _
         Scenarios:=False, _
         AllowFormattingCells:=True, _
         AllowFormattingColumns:=True, _
@@ -816,7 +816,7 @@ End Function
 
 Private Function Calculate156MSGCV(components As Collection) As String
     Dim result As String
-    Dim violators As Scripting.Dictionary: Set violators = New Scripting.Dictionary
+    Dim violators As scripting.Dictionary: Set violators = New scripting.Dictionary
     Dim wire As Variant
     Dim midspan As Integer
     Dim direction As String
@@ -857,7 +857,7 @@ End Function
 
 Private Function Calculate30MSSV() As String
     Dim result As String
-    Dim violators As Scripting.Dictionary: Set violators = New Scripting.Dictionary
+    Dim violators As scripting.Dictionary: Set violators = New scripting.Dictionary
     Dim wire As Variant
     Dim lowestMidspan As Integer
     Dim comMidspan As Integer
@@ -895,8 +895,8 @@ End Function
 
 Private Function CalculateCommViolations() As String()
     Dim results(0 To 1) As String
-    Dim separationViolators As Scripting.Dictionary: Set separationViolators = New Scripting.Dictionary
-    Dim midspanViolators As Scripting.Dictionary: Set midspanViolators = New Scripting.Dictionary
+    Dim separationViolators As scripting.Dictionary: Set separationViolators = New scripting.Dictionary
+    Dim midspanViolators As scripting.Dictionary: Set midspanViolators = New scripting.Dictionary
     Dim wire1 As Variant
     Dim wire2 As Variant
     Dim Midspan1 As Integer
@@ -994,17 +994,17 @@ Public Sub clearCMRF(sheet As Worksheet)
         sheet.Range("COMM" & i).offSet(2, 0).offSet(0, 1).value = ""
     Next i
     
-    Dim ROW As Integer: ROW = sheet.Range("COMM1").ROW + 4
+    Dim row As Integer: row = sheet.Range("COMM1").row + 4
     For i = 0 To 50
-        If ROW = sheet.Range("TROWTOP").ROW Then Exit For
-        sheet.Rows(ROW).Delete
+        If row = sheet.Range("TROWTOP").row Then Exit For
+        sheet.Rows(row).Delete
     Next i
 End Sub
 
 Public Sub fillCMRF(sheet As Worksheet)
     Dim wire As wire
-    Dim comms As Scripting.Dictionary
-    Set comms = New Scripting.Dictionary
+    Dim comms As scripting.Dictionary
+    Set comms = New scripting.Dictionary
     
     Set Me.commWires = Utilities.sortComponents(Me.commWires)
     
@@ -1019,7 +1019,7 @@ Public Sub fillCMRF(sheet As Worksheet)
     Next commOwner
     
     If maxComms > 1 Then
-        targetRow = sheet.Range("TROWTOP").ROW
+        targetRow = sheet.Range("TROWTOP").row
         rowsToAdd = 2 * (maxComms - 1)
         sheet.Rows(targetRow).Resize(rowsToAdd).Insert shift:=xlDown
         sheet.Rows(targetRow).Resize(rowsToAdd).ClearFormats
@@ -1142,22 +1142,22 @@ End Function
 
 Public Sub condensePrimaries()
     Dim comp As Variant
-    Dim primaryBundles As Scripting.Dictionary: Set primaryBundles = New Scripting.Dictionary
+    Dim primaryBundles As scripting.Dictionary: Set primaryBundles = New scripting.Dictionary
     Dim i As Integer
     Dim wire As wire
     Dim bundleKey As Variant
     Dim midspanSlot As Variant
     Dim primary As wire
     Dim phase As Integer
-    Dim phaseSizes As Scripting.Dictionary
+    Dim phaseSizes As scripting.Dictionary
     
     For i = 1 To 12
-        Set phaseSizes = New Scripting.Dictionary
+        Set phaseSizes = New scripting.Dictionary
         For Each comp In Me.utilWires
             If comp.componentType = "PRI" And InStr(comp.size, "Ø") = 0 Then
                 If comp.midspans.exists(i) Then
                     If Not phaseSizes.exists(comp.size) Then
-                        Set phaseSizes(comp.size) = New Scripting.Dictionary
+                        Set phaseSizes(comp.size) = New scripting.Dictionary
                         phaseSizes(comp.size)("phase") = 0
                     End If
                     phaseSizes(comp.size)("phase") = phaseSizes(comp.size)("phase") + 1
