@@ -72,7 +72,7 @@ Public alt3Order As String
 
 'SI
 Public totalCost As String
-Public totalHours As String
+Public totalhours As String
 Public mainDesDoc As String
 Public mainOrder As String
 Public mainCost As String
@@ -199,7 +199,7 @@ Public Sub extractFromSheet()
     ElseIf Me.mode = "SYSTEM IMPROVEMENT" Then
         Me.applicant = "LVDE"
         Me.totalCost = Format(sapWs.cells.Find("Total Cost:", LookAt:=xlWhole).offSet(0, 1).value, "$#,##0.00")
-        Me.totalHours = sapWs.cells.Find("Total Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value
+        Me.totalhours = sapWs.cells.Find("Total Planning Hours:", LookAt:=xlWhole).offSet(0, 1).value
         Me.mainDesDoc = sapWs.cells.Find("MAIN Design Document:", LookAt:=xlWhole).offSet(0, 1).value
         Me.mainOrder = sapWs.cells.Find("MAIN Order:", LookAt:=xlWhole).offSet(0, 1).value
         Me.longLeadNotification = sapWs.cells.Find("MAIN LLTM Notification:", LookAt:=xlWhole).offSet(0, 1).value
@@ -273,7 +273,7 @@ Private Function GetCosts(ByVal txt As String, ByVal expectedCount As Long) As V
         GetCosts = Array()
         Exit Function
     End If
-    
+
     raw = Split(txt, ",")
     ReDim result(0 To expectedCount - 1)
 
@@ -542,6 +542,8 @@ Public Sub clearSheets(Optional sheet As Worksheet)
         End If
     Next sapWs
 End Sub
+
+
 
 
 
