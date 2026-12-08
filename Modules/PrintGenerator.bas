@@ -2050,11 +2050,11 @@ Function FindClosestPointOnCenterlines(startPoint As Point3d) As Variant()
     End If
 End Function
 
-Function ClosestPointOnSegment(A As Point3d, B As Point3d, p As Point3d) As Point3d
-    Dim Ax As Double: Ax = A.x
-    Dim Ay As Double: Ay = A.y
-    Dim Bx As Double: Bx = B.x
-    Dim By As Double: By = B.y
+Function ClosestPointOnSegment(a As Point3d, b As Point3d, p As Point3d) As Point3d
+    Dim Ax As Double: Ax = a.x
+    Dim Ay As Double: Ay = a.y
+    Dim Bx As Double: Bx = b.x
+    Dim By As Double: By = b.y
     Dim Px As Double: Px = p.x
     Dim Py As Double: Py = p.y
     
