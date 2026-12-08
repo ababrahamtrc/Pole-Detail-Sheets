@@ -105,8 +105,8 @@ Private Sub ExportMissedLines(missedlines As String, cus As Collection, project 
     If mode = "MAKE READY" Then mode = "MKR"
     If mode = "SYSTEM IMPROVEMENT" Then mode = "SI"
     
-    Dim crewNoteLocations As Scripting.Dictionary: Set crewNoteLocations = New Scripting.Dictionary
-    Dim missedLinesLocations As Scripting.Dictionary: Set missedLinesLocations = New Scripting.Dictionary
+    Dim crewNoteLocations As scripting.Dictionary: Set crewNoteLocations = New scripting.Dictionary
+    Dim missedLinesLocations As scripting.Dictionary: Set missedLinesLocations = New scripting.Dictionary
     
     lines = Split(missedlines, vbLf)
     For Each line In lines
@@ -133,7 +133,7 @@ Private Sub ExportMissedLines(missedlines As String, cus As Collection, project 
     For i = 1 To cus.count
         If TypeOf cus(i) Is cu Then
             Set cu = cus(i)
-            Dim cuDict As Scripting.Dictionary: Set cuDict = New Scripting.Dictionary
+            Dim cuDict As scripting.Dictionary: Set cuDict = New scripting.Dictionary
     
             cuDict.Add "Location", cu.location
             cuDict.Add "Code", cu.code
@@ -150,7 +150,7 @@ Private Sub ExportMissedLines(missedlines As String, cus As Collection, project 
     
     Dim baseUrl As String
 
-    Set payload = New Scripting.Dictionary
+    Set payload = New scripting.Dictionary
     payload.Add "user", userName
     payload.Add "jobType", mode
     payload.Add "Notes", crewNoteLocations
@@ -402,11 +402,11 @@ Private Sub fixCUErrors(cus As Collection, needAdditionalCUs As Collection, miss
 End Sub
 
 Sub condenseAssemblies(cus As Collection)
-    Dim CUAssemblyMapping As Scripting.Dictionary
+    Dim CUAssemblyMapping As scripting.Dictionary
     Dim cuCode As String
     Dim cuQty As Integer
     Dim location As String
-    Dim locationAssemblyMap As Scripting.Dictionary
+    Dim locationAssemblyMap As scripting.Dictionary
     Dim isAssembly As Boolean
     Dim cu As Variant
     Dim childCu As cu
@@ -417,7 +417,7 @@ Sub condenseAssemblies(cus As Collection)
 
     For Each CUAssemblyCode In CUAssemblyMapping
         assembly = CUAssemblyMapping(CUAssemblyCode)
-        Set locationAssemblyMap = New Scripting.Dictionary
+        Set locationAssemblyMap = New scripting.Dictionary
         For i = 0 To UBound(assembly)
             cuCode = assembly(i)
             Dim locationActionAssemblyCus() As Long
@@ -503,10 +503,10 @@ Private Sub findAdditonalCUs(cus As Collection, pole As pole, needAdditionalCUs 
     Dim neutCount As Integer
     Dim secCount As Integer
     Dim owCount As Integer
-    Dim priSizes As Scripting.Dictionary: Set priSizes = New Scripting.Dictionary
-    Dim neutSizes As Scripting.Dictionary: Set neutSizes = New Scripting.Dictionary
-    Dim secSizes As Scripting.Dictionary: Set secSizes = New Scripting.Dictionary
-    Dim owSizes As Scripting.Dictionary: Set owSizes = New Scripting.Dictionary
+    Dim priSizes As scripting.Dictionary: Set priSizes = New scripting.Dictionary
+    Dim neutSizes As scripting.Dictionary: Set neutSizes = New scripting.Dictionary
+    Dim secSizes As scripting.Dictionary: Set secSizes = New scripting.Dictionary
+    Dim owSizes As scripting.Dictionary: Set owSizes = New scripting.Dictionary
     
     Call SortCollectionByAction(needAdditionalCUs)
     
@@ -573,7 +573,7 @@ Private Sub findAdditonalCUs(cus As Collection, pole As pole, needAdditionalCUs 
     Next i
 
     'Find all the lines that would require a spool tie
-    Dim neededSpoolCUs As Scripting.Dictionary: Set neededSpoolCUs = New Scripting.Dictionary
+    Dim neededSpoolCUs As scripting.Dictionary: Set neededSpoolCUs = New scripting.Dictionary
     neededSpoolCUs("INSTALL") = 0
     neededSpoolCUs("RET REM") = 0
     For i = needAdditionalCUs.count To 1 Step -1
@@ -597,7 +597,7 @@ Private Sub findAdditonalCUs(cus As Collection, pole As pole, needAdditionalCUs 
     
     'Prompt user for top/side ties if size can be found
     Dim topSideTie As String
-    Dim uniqueTopSideTieSizes As Scripting.Dictionary: Set uniqueTopSideTieSizes = New Scripting.Dictionary
+    Dim uniqueTopSideTieSizes As scripting.Dictionary: Set uniqueTopSideTieSizes = New scripting.Dictionary
     
     For Each priSize In priSizes
         If Not uniqueTopSideTieSizes.exists(Utilities.OnlyNumbers(CStr(priSize))) Then uniqueTopSideTieSizes.Add Utilities.OnlyNumbers(CStr(priSize)), Nothing
@@ -711,8 +711,8 @@ Public Sub SortCollectionByAction(col As Collection)
     Next i
 End Sub
 
-Private Sub getSpoolTies(cus As Collection, pole As pole, needAdditionalCUs As Collection, neutSizes As Scripting.Dictionary, neutCount As Integer, secSizes As Scripting.Dictionary, secCount As Integer, owSizes As Scripting.Dictionary, owCount As Integer, amount As Integer, action As String)
-    Dim uniqueSizes As Scripting.Dictionary: Set uniqueSizes = New Scripting.Dictionary
+Private Sub getSpoolTies(cus As Collection, pole As pole, needAdditionalCUs As Collection, neutSizes As scripting.Dictionary, neutCount As Integer, secSizes As scripting.Dictionary, secCount As Integer, owSizes As scripting.Dictionary, owCount As Integer, amount As Integer, action As String)
+    Dim uniqueSizes As scripting.Dictionary: Set uniqueSizes = New scripting.Dictionary
     Dim totalWires As Integer
     Dim Failed As Boolean
     
@@ -819,7 +819,7 @@ Private Sub getSpoolTies(cus As Collection, pole As pole, needAdditionalCUs As C
     End If
 End Sub
 
-Private Sub getExtraDECU(cus As Collection, pole As pole, needAdditionalCUs As Collection, index As Integer, sizes As Scripting.Dictionary, sizeCount As Integer, neededCU() As Variant, Optional componentType As String)
+Private Sub getExtraDECU(cus As Collection, pole As pole, needAdditionalCUs As Collection, index As Integer, sizes As scripting.Dictionary, sizeCount As Integer, neededCU() As Variant, Optional componentType As String)
     Dim hardware As String: hardware = neededCU(0)
     Dim amount As Integer: amount = neededCU(1)
     Dim action As String: action = neededCU(2)
@@ -1221,10 +1221,10 @@ Private Sub parseLineToCUs(project As project, needAdditionalCUs As Collection, 
                 Call generateCU(cus, pole.location, "100910", 1, "INSTALL")
                 If project.mode = "SYSTEM IMPROVEMENT" Then
                 
-                    Set polesDict = New Scripting.Dictionary
+                    Set polesDict = New scripting.Dictionary
                     Set cuSortWs = ThisWorkbook.sheets("CUSortOrder")
                     
-                    lastRow = cuSortWs.cells(cuSortWs.Rows.count, "A").End(xlUp).ROW
+                    lastRow = cuSortWs.cells(cuSortWs.Rows.count, "A").End(xlUp).row
                     
                     For i = 1 To lastRow
                         If cuSortWs.cells(i, "B").value = "5" Then
@@ -1324,7 +1324,7 @@ End Sub
 Private Sub generateTransferServiceCU(cus As Collection, pole As pole, amount As Integer)
     Dim cuCode As String
     Dim totalServices As Integer
-    Dim serviceDict As Scripting.Dictionary: Set serviceDict = New Scripting.Dictionary
+    Dim serviceDict As scripting.Dictionary: Set serviceDict = New scripting.Dictionary
     
     For Each Service In pole.services
         For Each midspan In Service.midspans
@@ -1365,7 +1365,7 @@ Private Sub generateReconductorCUs(cus As Collection, pole As pole, line1 As Str
         
         parts = Split(owSizes, "-")
         
-        Set cuCodeDistanceMap = New Scripting.Dictionary
+        Set cuCodeDistanceMap = New scripting.Dictionary
         For i = 0 To UBound(parts)
             owSize = Left(Trim(parts(i)), 1)
             cuCode = CUNameMapping.getOWNameMapping(owSize)
