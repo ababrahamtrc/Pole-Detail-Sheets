@@ -21,7 +21,7 @@ Attribute VB_Exposed = False
 
 Dim colWs As Worksheet
 Dim colWsLastRow As Integer
-Dim colWsHeaders As Scripting.Dictionary
+Dim colWsHeaders As scripting.Dictionary
 Dim downloaded As Boolean
 
 Public Sub Initialize()
@@ -33,9 +33,9 @@ Public Sub Initialize()
     
     Dim header As String
     Set colWs = ThisWorkbook.sheets("Collection")
-    colWsLastRow = colWs.cells(colWs.Rows.count, "A").End(xlUp).ROW
-    Dim colWsLastCol As Integer: colWsLastCol = colWs.cells(1, colWs.Columns.count).End(xlToLeft).column
-    Set colWsHeaders = New Scripting.Dictionary
+    colWsLastRow = colWs.cells(colWs.Rows.count, "A").End(xlUp).row
+    Dim colWsLastCol As Integer: colWsLastCol = colWs.cells(1, colWs.Columns.count).End(xlToLeft).Column
+    Set colWsHeaders = New scripting.Dictionary
     For i = 1 To colWsLastCol
         header = Trim(colWs.cells(1, i).value)
         If header <> "" Then
@@ -44,9 +44,9 @@ Public Sub Initialize()
     Next i
     
     Dim jobInfoWs As Worksheet: Set jobInfoWs = ThisWorkbook.sheets("Job Info")
-    Dim jobInfoWsLastRow As Integer: jobInfoWsLastRow = jobInfoWs.cells(jobInfoWs.Rows.count, "A").End(xlUp).ROW
-    Dim jobInfoWsLastCol As Integer: jobInfoWsLastCol = jobInfoWs.cells(1, jobInfoWs.Columns.count).End(xlToLeft).column
-    Dim jobInfoWsHeaders As Scripting.Dictionary: Set jobInfoWsHeaders = New Scripting.Dictionary
+    Dim jobInfoWsLastRow As Integer: jobInfoWsLastRow = jobInfoWs.cells(jobInfoWs.Rows.count, "A").End(xlUp).row
+    Dim jobInfoWsLastCol As Integer: jobInfoWsLastCol = jobInfoWs.cells(1, jobInfoWs.Columns.count).End(xlToLeft).Column
+    Dim jobInfoWsHeaders As scripting.Dictionary: Set jobInfoWsHeaders = New scripting.Dictionary
     For i = 1 To jobInfoWsLastCol
         header = Trim(jobInfoWs.cells(1, i).value)
         If header <> "" Then
@@ -174,9 +174,9 @@ Private Sub CommandButton4_click()
     End If
     
     Dim colWs As Worksheet: Set colWs = ThisWorkbook.sheets("Collection")
-    Dim colWsLastRow As Integer: colWsLastRow = colWs.cells(colWs.Rows.count, "A").End(xlUp).ROW
-    Dim colWsLastCol As Integer: colWsLastCol = colWs.cells(1, colWs.Columns.count).End(xlToLeft).column
-    Dim colWsHeaders As Scripting.Dictionary: Set colWsHeaders = New Scripting.Dictionary
+    Dim colWsLastRow As Integer: colWsLastRow = colWs.cells(colWs.Rows.count, "A").End(xlUp).row
+    Dim colWsLastCol As Integer: colWsLastCol = colWs.cells(1, colWs.Columns.count).End(xlToLeft).Column
+    Dim colWsHeaders As scripting.Dictionary: Set colWsHeaders = New scripting.Dictionary
     For i = 1 To colWsLastCol
         header = Trim(colWs.cells(1, i).value)
         If header <> "" Then
@@ -185,9 +185,9 @@ Private Sub CommandButton4_click()
     Next i
     
     Dim imageWs As Worksheet: Set imageWs = ThisWorkbook.sheets("Images")
-    Dim imageWsLastRow As Integer: imageWsLastRow = imageWs.cells(imageWs.Rows.count, "A").End(xlUp).ROW
-    Dim imageWsLastCol As Integer: imageWsLastCol = imageWs.cells(1, imageWs.Columns.count).End(xlToLeft).column
-    Dim imageWsHeaders As Scripting.Dictionary: Set imageWsHeaders = New Scripting.Dictionary
+    Dim imageWsLastRow As Integer: imageWsLastRow = imageWs.cells(imageWs.Rows.count, "A").End(xlUp).row
+    Dim imageWsLastCol As Integer: imageWsLastCol = imageWs.cells(1, imageWs.Columns.count).End(xlToLeft).Column
+    Dim imageWsHeaders As scripting.Dictionary: Set imageWsHeaders = New scripting.Dictionary
     For i = 1 To imageWsLastCol
         header = Trim(imageWs.cells(1, i).value)
         If header <> "" Then
@@ -214,8 +214,8 @@ Private Sub CommandButton4_click()
             ceid = ""
             poleNum = imageWs.cells(i, imageWsHeaders("ID"))
             Set cell = poleNumRange.Find(What:=poleNum, LookIn:=xlValues, LookAt:=xlWhole)
-            If colWsHeaders.exists("New CE ID Tag") Then ceid = colWs.cells(cell.ROW, colWsHeaders("New CE ID Tag"))
-            If ceid = "" Then ceid = colWs.cells(cell.ROW, colWsHeaders("CE ID Tag"))
+            If colWsHeaders.exists("New CE ID Tag") Then ceid = colWs.cells(cell.row, colWsHeaders("New CE ID Tag"))
+            If ceid = "" Then ceid = colWs.cells(cell.row, colWsHeaders("CE ID Tag"))
             If ceid = "" Then ceid = "FOREIGN"
             photoCounter = 1
         End If
