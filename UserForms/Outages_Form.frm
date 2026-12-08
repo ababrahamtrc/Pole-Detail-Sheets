@@ -13,11 +13,11 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-Private locationTLMs As Scripting.Dictionary
+Private locationTLMs As scripting.Dictionary
 Dim TextBoxInstances As Collection
 Public finished As Boolean
 
-Sub Initialize(ByRef locationTLMs_ As Scripting.Dictionary)
+Sub Initialize(ByRef locationTLMs_ As scripting.Dictionary)
     Set locationTLMs = locationTLMs_
     
     Me.StartUpPosition = 0
@@ -35,13 +35,13 @@ Sub Initialize(ByRef locationTLMs_ As Scripting.Dictionary)
         location = locationTLMs.keys(i - 1)
         Set tlms = locationTLMs(location)
         
-        Dim ROW As Integer: ROW = ((i - 1) Mod 10)
+        Dim row As Integer: row = ((i - 1) Mod 10)
         Dim col As Integer: col = ((i - 1) \ 10)
         
         Dim newBox As MSForms.TextBox: Set newBox = Me.Controls.Add("Forms.TextBox.1", "TextBox" & i, True)
         With newBox
             .Left = TextBox1.Left + (col * colUnitHeight)
-            .top = TextBox1.top + (ROW * rowUnitHeight)
+            .top = TextBox1.top + (row * rowUnitHeight)
             .width = TextBox1.width
             .height = TextBox1.height
             .text = Utilities.JoinCollection(tlms, ",")
@@ -50,7 +50,7 @@ Sub Initialize(ByRef locationTLMs_ As Scripting.Dictionary)
         Dim newLabel1 As MSForms.label: Set newLabel1 = Me.Controls.Add("Forms.Label.1", "TLM" & i, True)
         With newLabel1
             .Left = TLM1.Left + (col * colUnitHeight)
-            .top = TLM1.top + (ROW * rowUnitHeight)
+            .top = TLM1.top + (row * rowUnitHeight)
             .width = TLM1.width
             .height = TLM1.height
             .caption = "TLM"
@@ -59,7 +59,7 @@ Sub Initialize(ByRef locationTLMs_ As Scripting.Dictionary)
         Dim newLabel2 As MSForms.label: Set newLabel2 = Me.Controls.Add("Forms.Label.1", "LOC" & i, True)
         With newLabel2
             .Left = LOC1.Left + (col * colUnitHeight)
-            .top = LOC1.top + (ROW * rowUnitHeight)
+            .top = LOC1.top + (row * rowUnitHeight)
             .width = LOC1.width
             .height = LOC1.height
             .caption = "LOC " & location
@@ -104,7 +104,7 @@ Private Sub CommandButton1_Click()
                 index = Utilities.OnlyNumbers(ctrl.name)
                 location = Replace(Me.Controls("LOC" & index).caption, "LOC ", "")
                 tlms = Split(ctrl.text, ",")
-                Dim tlmsUsed As Scripting.Dictionary: Set tlmsUsed = New Scripting.Dictionary
+                Dim tlmsUsed As scripting.Dictionary: Set tlmsUsed = New scripting.Dictionary
                 Set locationTLMs(location) = New Collection
                 For Each tlm In tlms
                     If Not tlmsUsed.exists(tlm) Then
