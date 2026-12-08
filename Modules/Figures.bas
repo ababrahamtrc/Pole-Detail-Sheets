@@ -31,7 +31,7 @@ Public Sub getSheetFigures(sheet As Worksheet)
     Dim lines() As String
     Dim i As Integer
     Dim col As Integer
-    col = sheet.Range("DL").column + 43
+    col = sheet.Range("DL").Column + 43
     
     edemPath = "C:\Distrib\CE Standard Work\doc\edem\EDEM_"
     edmPath = "C:\Distrib\CE Standard Work\doc\edm\EDM_"
@@ -76,7 +76,7 @@ Public Sub getSheetFigures(sheet As Worksheet)
     sheet.Protect _
         Password:="", _
         DrawingObjects:=False, _
-        contents:=True, _
+        Contents:=True, _
         Scenarios:=False, _
         AllowFormattingCells:=True, _
         AllowFormattingColumns:=True, _
