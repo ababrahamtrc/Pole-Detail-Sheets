@@ -20,14 +20,14 @@
   "DATA": {
     "visible": false
   },
-  "MKR SAP": {
+  "Tree ROW": {
     "visible": false
   },
   "SI SAP": {
-    "visible": true
-  },
-  "Tree ROW": {
     "visible": false
+  },
+  "MKR SAP": {
+    "visible": true
   },
   "Control": {
     "visible": true
@@ -36,6 +36,9 @@
     "visible": false
   },
   "SS": {
+    "visible": false
+  },
+  "_TROW_Sync": {
     "visible": false
   }
 }
