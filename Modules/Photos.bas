@@ -28,7 +28,7 @@ Public Sub photoNameValidate()
     Dim photoCounter As String
     Dim newName As String
     Dim deleteCounter As Integer
-    Dim photoCounts As Scripting.Dictionary: Set photoCounts = New Scripting.Dictionary
+    Dim photoCounts As scripting.Dictionary: Set photoCounts = New scripting.Dictionary
     
     regex.Pattern = "M1P([^-]*)-([^_]+)_([^_]+)_([^.]*)\.(jpg|png)"
     regex.Global = True
