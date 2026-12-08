@@ -96,6 +96,17 @@ Public Function isCEID(text As String) As Boolean
     End If
 End Function
 
+Public Function isMKRPermit(text As String) As Boolean
+    isMKRPermit = False
+    If Len(text) > 4 Then
+        If Not IsNumeric(Left(text, 1)) Then Exit Function
+        If InStr(text, "-") = 0 Then Exit Function
+        If InStr(text, " ") > 0 Then Exit Function
+        If InStr(text, "NAR") Then isMKRPermit = True
+        If InStr(text, "SC") Then isMKRPermit = True
+    End If
+End Function
+
 Public Function OnlyNumbers(text As String, Optional slashes As Boolean = False) As String
     Dim result As String
     Dim i As Long
@@ -225,7 +236,7 @@ Public Function sortComponents(components As Variant) As Collection
         For i = 0 To components.count - 1
             Set arr(i) = components(i + 1)
         Next i
-    ElseIf TypeOf components Is Scripting.Dictionary Then
+    ElseIf TypeOf components Is scripting.Dictionary Then
         If components.count < 2 Then
             For Each v In components.Items: sortedcomponents.Add v: Next
             Set sortComponents = sortedcomponents
@@ -353,7 +364,7 @@ Public Function IsPDS(sheet As Worksheet) As Boolean
     End If
 End Function
 
-Function ShareAKey(dict1 As Scripting.Dictionary, dict2 As Scripting.Dictionary) As Boolean
+Function ShareAKey(dict1 As scripting.Dictionary, dict2 As scripting.Dictionary) As Boolean
     Dim key As Variant
     
     ShareAKey = False
