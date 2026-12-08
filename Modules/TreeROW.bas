@@ -2,7 +2,7 @@ Attribute VB_Name = "TreeROW"
 Public Sub ExportTree()
     On Error Resume Next
     
-    Call SendLogMessage("Tree ExportTree")
+    Call SendLogMessage("ExportTree")
     
     Application.ScreenUpdating = False
     Application.EnableEvents = False
@@ -14,21 +14,9 @@ Public Sub ExportTree()
     
     Call project.extractFromSheets
     
-    Dim fileSaveName As Variant
-    fileSaveName = Application.GetSaveAsFilename( _
-        InitialFileName:=project.notification & " - Tree Work ROW Control Form", _
-        filefilter:="Excel Files (*.xlsx), *.xlsx", _
-        Title:="Select Location To Save Tree Work ROW Control Form")
+    filePath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - Tree Work ROW Control Form.xlsx"
+    If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - Tree Work ROW Control Form.xlsx"
         
-    If fileSaveName = "False" Then
-        MsgBox "Save operation was canceled."
-        Exit Sub
-    End If
-    
-    If Right(fileSaveName, 5) <> ".xlsx" Then
-        fileSaveName = fileSaveName & ".xlsx"
-    End If
-    
     Set tree_ws = ThisWorkbook.sheets("Tree ROW")
     
     Dim lastRow, lastCol As Long
@@ -50,7 +38,7 @@ Public Sub ExportTree()
         destWs.Rows(i).RowHeight = tree_ws.Rows(i).RowHeight
     Next i
     
-    newWorkBook.SaveAs fileSaveName
+    newWorkBook.SaveAs filePath
     newWorkBook.Close savechanges:=True
 
     Application.ScreenUpdating = True
