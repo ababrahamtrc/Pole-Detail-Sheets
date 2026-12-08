@@ -194,7 +194,7 @@ Public Sub createAndFillSheets()
     Application.ScreenUpdating = False
     Application.DisplayAlerts = False
     
-    Dim sheetsCreated As Scripting.Dictionary: Set sheetsCreated = New Scripting.Dictionary
+    Dim sheetsCreated As scripting.Dictionary: Set sheetsCreated = New scripting.Dictionary
     
     For i = 1 To Me.poles.count
         Set pole = Me.poles(i)
@@ -252,33 +252,33 @@ End Function
 
 Public Sub extractImportDataFormat()
     Set jobWs = ThisWorkbook.sheets("Job Info")
-    jobWsLastRow = jobWs.cells(jobWs.Rows.count, "A").End(xlUp).ROW
+    jobWsLastRow = jobWs.cells(jobWs.Rows.count, "A").End(xlUp).row
 
     Set colWs = ThisWorkbook.sheets("Collection")
-    colWsLastRow = colWs.cells(colWs.Rows.count, "A").End(xlUp).ROW
+    colWsLastRow = colWs.cells(colWs.Rows.count, "A").End(xlUp).row
     
     Set spanWs = ThisWorkbook.sheets("Span")
-    spanWsLastRow = spanWs.cells(spanWs.Rows.count, "A").End(xlUp).ROW
+    spanWsLastRow = spanWs.cells(spanWs.Rows.count, "A").End(xlUp).row
     spanWsRow = 2
     
     Set spanComWs = ThisWorkbook.sheets("Span.Communication")
-    spanComWsLastRow = spanComWs.cells(spanComWs.Rows.count, "A").End(xlUp).ROW
+    spanComWsLastRow = spanComWs.cells(spanComWs.Rows.count, "A").End(xlUp).row
     spanComWsRow = 2
     
     Set spanPowWs = ThisWorkbook.sheets("Span.Power Circuit")
-    spanPowWsLastRow = spanPowWs.cells(spanPowWs.Rows.count, "A").End(xlUp).ROW
+    spanPowWsLastRow = spanPowWs.cells(spanPowWs.Rows.count, "A").End(xlUp).row
     spanPowWsRow = 2
     
     Set anchorWs = ThisWorkbook.sheets("Anchor")
-    anchorWsLastRow = anchorWs.cells(anchorWs.Rows.count, "A").End(xlUp).ROW
+    anchorWsLastRow = anchorWs.cells(anchorWs.Rows.count, "A").End(xlUp).row
     anchorWsRow = 2
     
     Set guyWs = ThisWorkbook.sheets("Anchor.Guys")
-    guyWsLastRow = guyWs.cells(guyWs.Rows.count, "A").End(xlUp).ROW
+    guyWsLastRow = guyWs.cells(guyWs.Rows.count, "A").End(xlUp).row
     guyWsRow = 2
     
     Set equipmentWs = ThisWorkbook.sheets("Equipment")
-    equipmentWsLastRow = equipmentWs.cells(equipmentWs.Rows.count, "A").End(xlUp).ROW
+    equipmentWsLastRow = equipmentWs.cells(equipmentWs.Rows.count, "A").End(xlUp).row
     equipmentWsRow = 2
     
     Me.jobLocation = jobWs.cells(2, 2)
@@ -345,7 +345,7 @@ Public Sub extractImportDataFormat()
         Next spanWsRow
         
         'Communication wire section
-        Dim wireDict As Scripting.Dictionary: Set wireDict = New Scripting.Dictionary
+        Dim wireDict As scripting.Dictionary: Set wireDict = New scripting.Dictionary
         For spanComWsRow = spanComWsRow To spanComWsLastRow
             If spanComWs.cells(spanComWsRow, 1) <> pole.poleNumber Then Exit For
             
@@ -418,7 +418,7 @@ Public Sub extractImportDataFormat()
         Next key
         
         'Utility Wire Section
-        Set wireDict = New Scripting.Dictionary
+        Set wireDict = New scripting.Dictionary
         For spanPowWsRow = spanPowWsRow To spanPowWsLastRow
             If spanPowWs.cells(spanPowWsRow, 1) <> pole.poleNumber Then Exit For
             
@@ -553,7 +553,7 @@ Public Sub fillImportDataFormat()
     Dim anchor As anchor
     Dim guy As guy
     Dim Equipment As Equipment
-    Dim primaryBundles As Scripting.Dictionary
+    Dim primaryBundles As scripting.Dictionary
     
     Set colWs = ThisWorkbook.sheets("Collection")
     colWs.cells(1, 1).value = "ID"
@@ -689,7 +689,7 @@ Public Sub fillImportDataFormat()
             spanWs.cells(spanRow, 6).value = Span.treeWork
             
             spanRow = spanRow + 1
-            Set primaryBundles = New Scripting.Dictionary
+            Set primaryBundles = New scripting.Dictionary
             For Each wire In Span.utilWires
                 spanPowWs.cells(spanPowRow, 1).value = pole.poleNumber
                 spanPowWs.cells(spanPowRow, 2).value = Span.spanId
