@@ -1,13 +1,13 @@
 Attribute VB_Name = "CUNameMapping"
-Private CUNameCorrecting As Scripting.Dictionary
-Private CUNameMapping As Scripting.Dictionary
-Private CUExtraCUsNeeded As Scripting.Dictionary
-Private CUOpenWireNameMapping As Scripting.Dictionary
-Private CUSecNameMapping As Scripting.Dictionary
-Private CUPriNameMapping As Scripting.Dictionary
-Private CUAssemblyMapping As Scripting.Dictionary
+Private CUNameCorrecting As scripting.Dictionary
+Private CUNameMapping As scripting.Dictionary
+Private CUExtraCUsNeeded As scripting.Dictionary
+Private CUOpenWireNameMapping As scripting.Dictionary
+Private CUSecNameMapping As scripting.Dictionary
+Private CUPriNameMapping As scripting.Dictionary
+Private CUAssemblyMapping As scripting.Dictionary
 
-Public Function getCUAssemblyMapping() As Scripting.Dictionary
+Public Function getCUAssemblyMapping() As scripting.Dictionary
     Call InitializeCUAssemblyMapping
     
     Set getCUAssemblyMapping = CUAssemblyMapping
@@ -15,7 +15,7 @@ End Function
 
 Sub InitializeCUAssemblyMapping()
     If CUAssemblyMapping Is Nothing Then
-        Set CUAssemblyMapping = New Scripting.Dictionary
+        Set CUAssemblyMapping = New scripting.Dictionary
     Else
         Exit Sub
     End If
@@ -32,12 +32,12 @@ Public Function getCUNameMapping(ByVal key As String) As String
     cleansedKey = cleanseKey(key)
     
     If CUNameCorrecting Is Nothing Then
-        Set CUNameCorrecting = New Scripting.Dictionary
+        Set CUNameCorrecting = New scripting.Dictionary
         Call InitializeCUNameCorrecting
     End If
     
     If CUNameMapping Is Nothing Then
-        Set CUNameMapping = New Scripting.Dictionary
+        Set CUNameMapping = New scripting.Dictionary
         Call InitializeCUNameMapping
     End If
     
@@ -57,12 +57,12 @@ Public Function CheckForAdditionalCUs(ByVal key As String) As Boolean
     key = cleanseKey(key)
     
     If CUNameCorrecting Is Nothing Then
-        Set CUNameCorrecting = New Scripting.Dictionary
+        Set CUNameCorrecting = New scripting.Dictionary
         Call InitializeCUNameCorrecting
     End If
     
     If CUExtraCUsNeeded Is Nothing Then
-        Set CUExtraCUsNeeded = New Scripting.Dictionary
+        Set CUExtraCUsNeeded = New scripting.Dictionary
         Call InitializeCUExtraCUsNeeded
     End If
     
@@ -74,7 +74,7 @@ Public Function getOWNameMapping(ByVal key As String) As String
     key = Replace(key, " ", "")
     
     If CUOpenWireNameMapping Is Nothing Then
-        Set CUOpenWireNameMapping = New Scripting.Dictionary
+        Set CUOpenWireNameMapping = New scripting.Dictionary
         Call InitializeCUOpenWireNameMapping
     End If
     
@@ -90,7 +90,7 @@ Public Function getSecNameMapping(ByVal key As String) As String
     key = Replace(key, "OF", "")
     
     If CUSecNameMapping Is Nothing Then
-        Set CUSecNameMapping = New Scripting.Dictionary
+        Set CUSecNameMapping = New scripting.Dictionary
         Call InitializeCUSecNameMapping
     End If
     
@@ -105,7 +105,7 @@ Public Function getPriNameMapping(ByVal key As String) As String
     key = Replace(key, " ", "")
     
     If CUPriNameMapping Is Nothing Then
-        Set CUPriNameMapping = New Scripting.Dictionary
+        Set CUPriNameMapping = New scripting.Dictionary
         Call InitializeCUPriNameMapping
     End If
     
