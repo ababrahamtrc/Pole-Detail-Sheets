@@ -36,7 +36,7 @@ Private Sub Class_Initialize()
     Set drops = New Collection
     Set services = New Collection
     
-    Set lowestPowerWires = New Scripting.Dictionary
+    Set lowestPowerWires = New scripting.Dictionary
     For i = 1 To 12
         lowestPowerWires.Add i, Nothing
     Next i
