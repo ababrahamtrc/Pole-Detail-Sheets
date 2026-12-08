@@ -5,14 +5,14 @@ Sub RemedyGenerator()
     Call LogMessage.SendLogMessage("RemedyGenerator")
     
     Dim modificationCells As Collection
-    Dim otherModificationCells As Scripting.Dictionary
+    Dim otherModificationCells As scripting.Dictionary
     
     Dim wires As Collection: Set wires = New Collection
     Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet
     Dim spans As Integer: spans = 0
-    Dim weps As Scripting.Dictionary: Set weps = New Scripting.Dictionary
+    Dim weps As scripting.Dictionary: Set weps = New scripting.Dictionary
     Dim i, j As Integer
-    Dim midspans As Scripting.Dictionary
+    Dim midspans As scripting.Dictionary
     Dim overlash As Boolean
     
     If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
@@ -40,7 +40,7 @@ Sub RemedyGenerator()
     Dim found As Boolean
     For i = 1 To 12
         found = False
-        For Each name In sheet.Names
+        For Each name In sheet.names
             If name.name = "'" & sheet.name & "'" & "!" & "TOPOLE" & i Then
                 found = True
                 spans = i
@@ -51,8 +51,8 @@ Sub RemedyGenerator()
     Next i
     
     Dim applicant As wire: Set applicant = Nothing
-    Set adjacentHeights = New Scripting.Dictionary
-    Set midspans = New Scripting.Dictionary
+    Set adjacentHeights = New scripting.Dictionary
+    Set midspans = New scripting.Dictionary
     Set applicant = New wire
     applicant.owner = Trim(UCase(sheet.Range("APPLICANT")))
     applicant.height = Utilities.convertToInches(sheet.Range("PROPOSEDHEIGHT"))
@@ -92,7 +92,7 @@ Sub RemedyGenerator()
     
     overlash = False
     Set modificationCells = New Collection
-    Set otherModificationCells = New Scripting.Dictionary
+    Set otherModificationCells = New scripting.Dictionary
     For i = 0 To 50
         If sheet.Range("CMOWNER").offSet(i, 0).Interior.color = 16777215 Then Exit For
         If sheet.Range("CMOWNER").offSet(i, 0) = "" Then Exit For
@@ -113,8 +113,8 @@ Sub RemedyGenerator()
             Next j
         End If
         If addComm Then
-            Set midspans = New Scripting.Dictionary
-            Set adjacentHeights = New Scripting.Dictionary
+            Set midspans = New scripting.Dictionary
+            Set adjacentHeights = New scripting.Dictionary
             For j = 1 To spans
                 midspan = Utilities.convertToInches(sheet.Range("CMMIDSPAN" & j).offSet(i, 0).text)
                 If midspan > 0 Then
@@ -287,8 +287,8 @@ Sub RemedyGenerator()
         End If
     End If
     
-    Dim clearanceMidspans As Scripting.Dictionary: Set clearanceMidspans = New Scripting.Dictionary
-    Dim OGClearanceMidspans As Scripting.Dictionary: Set OGClearanceMidspans = New Scripting.Dictionary
+    Dim clearanceMidspans As scripting.Dictionary: Set clearanceMidspans = New scripting.Dictionary
+    Dim OGClearanceMidspans As scripting.Dictionary: Set OGClearanceMidspans = New scripting.Dictionary
     
     For Each wep In weps
         If sheet.Range("CMMIDSPAN" & wep).offSet(-2, 0).text <> "" Then
