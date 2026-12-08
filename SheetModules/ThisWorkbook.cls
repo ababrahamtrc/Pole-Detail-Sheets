@@ -7,158 +7,115 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = True
-Private Sub Workbook_SheetChange(ByVal Sh As Object, ByVal Target As Range)
-    On Error Resume Next
-    
-    Application.EnableEvents = True
-    
-    If Sh.name <> "4 Spans" And Sh.name <> "8 Spans" And Sh.name <> "12 Spans" Then
-        If Sh.cells(2, 2).value = "Notification:" Then
-            If Not Intersect(Target, Sh.Range("DL")) Is Nothing Or Not Intersect(Target, Sh.Range("SUMSHEET9")) Is Nothing Or Not Intersect(Target, Sh.Range("SUMSHEET8")) Is Nothing Or Not Intersect(Target, Sh.Range("SUMSHEET4")) Is Nothing Or Not Intersect(Target, Sh.Range("SUMSHEET1")) Is Nothing Or Not Intersect(Target, Sh.Range("SUMSHEET7")) Is Nothing Or Not Intersect(Target, Sh.Range("NJUNS")) Is Nothing Then
-                Call decideTabColor(Sh)
-            ElseIf Not Intersect(Target, Sh.Range("SUMSHEET3")) Is Nothing Or Not Intersect(Target, Sh.Range("SUMSHEET6")) Is Nothing Then
-                If Sh.Range("SUMSHEET3").value Then
-                    If Sh.Range("SUMSHEET6") Then
-                        Sh.Range("SUMSHEET11").value = "1" & Chr(44) & "2" & Chr(44) & "3"
+Option Explicit
+
+Private Sub Workbook_SheetChange(ByVal sh As Object, ByVal target As Range)
+    Dim priorEvents As Boolean, message As String
+    Dim ws As Worksheet
+    If modTreeROWSync.TROW_IsBusy Then Exit Sub
+    If Not TypeOf sh Is Worksheet Then Exit Sub
+    Set ws = sh
+    priorEvents = Application.EnableEvents
+    On Error GoTo Failed
+    Application.EnableEvents = False
+
+    If ws.name <> "4 Spans" And ws.name <> "8 Spans" And ws.name <> "12 Spans" Then
+        If CStr(ws.cells(2, 2).value2) = "Notification:" Then
+            If Workbook_Hits(ws, target, "POLENUM", "DL", "SUMSHEET9", "SUMSHEET8", _
+                "SUMSHEET4", "SUMSHEET1", "SUMSHEET7", "NJUNS") Then
+                decideTabColor ws
+            End If
+            If Workbook_Hits(ws, target, "SUMSHEET3", "SUMSHEET6") Then
+                If ws.Range("SUMSHEET3").value Then
+                    If ws.Range("SUMSHEET6").value Then
+                        ws.Range("SUMSHEET11").value = "1,2,3"
                     Else
-                        Sh.Range("SUMSHEET11").value = "1" & Chr(44) & "2"
+                        ws.Range("SUMSHEET11").value = "1,2"
                     End If
-                ElseIf Sh.Range("SUMSHEET6") Then
-                    Sh.Range("SUMSHEET11").value = "1" & Chr(44) & "3"
+                ElseIf ws.Range("SUMSHEET6").value Then
+                    ws.Range("SUMSHEET11").value = "1,3"
                 Else
-                    Sh.Range("SUMSHEET11").value = ""
+                    ws.Range("SUMSHEET11").value = ""
                 End If
             End If
         End If
     End If
-    
-    If Sh.name = "Control" Then
-        If Not Intersect(Target, Sh.Range("MODE")) Is Nothing Then
-            If Sh.Range("MODE") = "MAKE READY" Then
-                ThisWorkbook.sheets("MKR SAP").visible = True
-                ThisWorkbook.sheets("SI SAP").visible = False
-            ElseIf Sh.Range("MODE") = "SYSTEM IMPROVEMENT" Then
-                ThisWorkbook.sheets("MKR SAP").visible = False
-                ThisWorkbook.sheets("SI SAP").visible = True
+
+    If ws.name = "Control" Then
+        If Workbook_Hits(ws, target, "MODE") Then
+            If ws.Range("MODE").value = "MAKE READY" Then
+                ThisWorkbook.Worksheets("MKR SAP").visible = xlSheetVisible
+                ThisWorkbook.Worksheets("SI SAP").visible = xlSheetHidden
+            ElseIf ws.Range("MODE").value = "SYSTEM IMPROVEMENT" Then
+                ThisWorkbook.Worksheets("MKR SAP").visible = xlSheetHidden
+                ThisWorkbook.Worksheets("SI SAP").visible = xlSheetVisible
             End If
         End If
     End If
-    
-    If Sh.name <> "4 Spans" And Sh.name <> "8 Spans" And Sh.name <> "12 Spans" Then
-        If Sh.cells(2, 2).value = "Notification:" Then
-            If Utilities.RangeExists(Sh, "TROWSTART") And Utilities.RangeExists(Sh, "TROWEND") Then
-                Set endrange = Sh.Range("TROWEND").MergeArea
-                Dim insideRange As Range
-                startrow = Sh.Range("TROWSTART").ROW + Sh.Range("TROWSTART").Rows.count
-                endRow = Sh.Range("TROWEND").ROW - 2
-                If startrow <= endRow Then
-                    Set insideRange = Sh.Rows(startrow & ":" & endRow)
-                Else
-                    Set insideRange = Nothing
-                End If
-                If Not endrange Is Nothing Then
-                    If Not Intersect(Target.EntireRow, endrange.EntireRow) Is Nothing Then
-                        If Target.value = False Or Target.value = "" Then Exit Sub
-                        Sh.Unprotect
-                        
-                        Application.EnableEvents = False
-                        Application.ScreenUpdating = False
-                        
-                        pasteRow = endrange.ROW + endrange.Rows.count
-                        Set targetRows = Sh.Rows(pasteRow).Resize(endrange.Rows.count)
-                        
-                        endrange.EntireRow.Copy Destination:=targetRows
-                        
-                        Set activeCells = Intersect(targetRows, ActiveSheet.UsedRange)
-                        
-                        For Each cell In activeCells.cells
-                            If VarType(cell.value) <> vbBoolean Then
-                                If cell.value <> "" Then cell.value = ""
-                            Else
-                                If cell.value <> False Then cell.value = False
-                                Exit For
-                            End If
-                        Next cell
-                        
-                        Set newEndRange = endrange.offSet(endrange.Rows.count, 0)
-                        Sh.Names("TROWEND").RefersTo = newEndRange
-                        
-                        Sh.Protect
-                        
-                        Application.CutCopyMode = False
-                        Target.Select
-                        Application.EnableEvents = True
-                        Application.ScreenUpdating = True
-                    ElseIf Not Intersect(Target.EntireRow, insideRange.EntireRow) Is Nothing Then
-                        Sh.Unprotect
-                        
-                        Application.EnableEvents = False
-                        Application.ScreenUpdating = False
-                        
-                        For i = endRow To startrow Step -2
-                            Set targetRows = Sh.Rows(i - 1).Resize(2)
-                            Set activeCells = Intersect(targetRows, ActiveSheet.UsedRange)
-                            
-                            Dim emptyRow As Boolean: emptyRow = True
-                            For Each cell In activeCells.cells
-                                If VarType(cell.value) <> vbBoolean Then
-                                    If cell.value <> "" Then
-                                        emptyRow = False
-                                        Exit For
-                                    End If
-                                Else
-                                    If cell.value <> False Then emptyRow = False
-                                    Exit For
-                                End If
-                            Next cell
-                            
-                            If emptyRow Then
-                                Call Sh.Rows(i).Delete
-                                Call Sh.Rows(i - 1).Delete
-                            End If
-                        Next i
-                        Sh.Protect
-                        
-                        Application.EnableEvents = True
-                        Application.ScreenUpdating = True
-                    End If
-                End If
-            End If
-        End If
-    End If
+
+    Application.EnableEvents = priorEvents
+    modTreeROWSync.TROW_SheetChanged sh, target
+    Exit Sub
+Failed:
+    message = Err.description
+    Application.EnableEvents = priorEvents
+    MsgBox "An existing workbook update failed: " & message & vbCrLf & _
+        "Check the changed cells before continuing. Tree ROW sync has not run for this edit.", _
+        vbExclamation, "Workbook update"
 End Sub
 
-Public Sub decideTabColor(Sh As Worksheet)
+Private Function Workbook_Hits(ByVal ws As Worksheet, ByVal target As Range, _
+                               ParamArray names() As Variant) As Boolean
+    Dim item As Variant, watched As Range
+    For Each item In names
+        Set watched = ws.Range(CStr(item))
+        If watched.cells.CountLarge = 1 Then Set watched = watched.MergeArea
+        If Not Intersect(target, watched) Is Nothing Then
+            Workbook_Hits = True
+            Exit Function
+        End If
+    Next item
+End Function
+
+Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    'modTreeROWSync.TROW_BeforeSave
+End Sub
+
+Private Sub Workbook_Open()
+    Call UpdatePoleDetailSheets.CheckVersion(True)
+    modTreeROWSync.TROW_OnOpen
+End Sub
+
+Public Sub decideTabColor(sh As Worksheet)
     On Error Resume Next
     
-    If Trim(Sh.Range("DL")) <> "" Then
-        If Sh.name <> Trim(Sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(Sh.Range("DL"))) & ")" Then Sh.name = Trim(Sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(Sh.Range("DL"))) & ")"
+    If Trim(sh.Range("DL")) <> "" Then
+        If sh.name <> Trim(sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(sh.Range("DL"))) & ")" Then sh.name = Trim(sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(sh.Range("DL"))) & ")"
     Else
-        If Sh.name <> Trim(Sh.Range("POLENUM")) Then Sh.name = Trim(Sh.Range("POLENUM"))
+        If sh.name <> Trim(sh.Range("POLENUM")) Then sh.name = Trim(sh.Range("POLENUM"))
     End If
 
-    If Trim(Sh.Range("DL")) <> "" And (Sh.Range("SUMSHEET4") = True Or Sh.Range("NJUNS") <> "") And Sh.Range("NJUNS") <> "COMM MAKE READY WORK" And ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color
-    ElseIf Trim(Sh.Range("DL")) <> "" And ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color
-    ElseIf Sh.Range("SUMSHEET9") = True And ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color
-    ElseIf Sh.Range("SUMSHEET8") = True And Sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color
-    ElseIf Sh.Range("SUMSHEET8") = True And ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color
-    ElseIf Sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color
-    ElseIf (Sh.Range("SUMSHEET1") = True Or Sh.Range("SUMSHEET7") = True) And ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color
-    ElseIf InStr(Sh.Range("DET").offSet(0, 1), "Hammer Test") > 0 Then
-        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color
+    If Trim(sh.Range("DL")) <> "" And (sh.Range("SUMSHEET4") = True Or sh.Range("NJUNS") <> "") And sh.Range("NJUNS") <> "COMM MAKE READY WORK" And ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color
+    ElseIf Trim(sh.Range("DL")) <> "" And ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color
+    ElseIf sh.Range("SUMSHEET9") = True And ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color
+    ElseIf sh.Range("SUMSHEET8") = True And sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color
+    ElseIf sh.Range("SUMSHEET8") = True And ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color
+    ElseIf sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color
+    ElseIf (sh.Range("SUMSHEET1") = True Or sh.Range("SUMSHEET7") = True) And ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color
+    ElseIf InStr(sh.Range("DET").offSet(0, 1), "Hammer Test") > 0 Then
+        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color
     Else
-        If Sh.Tab.color <> False Then Sh.Tab.color = False
+        If sh.Tab.color <> False Then sh.Tab.color = False
     End If
     
 End Sub
-
 
 Public Function RemoveParentheses(ByVal inputStr As String) As String
     Dim regex As Object
@@ -198,15 +155,5 @@ Public Function fixSpecialCharacters(ByVal inputStr As String) As String
 
     fixSpecialCharacters = inputStr
 End Function
-
-Private Sub Workbook_Open()
-    Call UpdatePoleDetailSheets.CheckVersion(True)
-End Sub
-
-
-
-
-
-
 
 
