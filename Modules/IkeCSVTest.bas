@@ -1,8 +1,8 @@
 Attribute VB_Name = "IkeCSVTest"
-Public globalPoleCsv As Scripting.Dictionary
+Public globalPoleCsv As scripting.Dictionary
 Public globalAnchorCsv As Collection
 Public globalSpanCsv As Collection
-Public polesUsed As Scripting.Dictionary
+Public polesUsed As scripting.Dictionary
 
 Sub exportIkeCSV()
     Application.EnableEvents = False
@@ -12,17 +12,17 @@ Sub exportIkeCSV()
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     
-    Set polesUsed = New Scripting.Dictionary
+    Set polesUsed = New scripting.Dictionary
     
     Set poleCollections = findPoleGroups(project.poles)
     Dim poleCollection As Collection
     Dim i As Integer: i = 1
     For Each poleCollection In poleCollections
-        Set globalPoleCsv = New Scripting.Dictionary
+        Set globalPoleCsv = New scripting.Dictionary
         Set globalAnchorCsv = New Collection
         Set globalSpanCsv = New Collection
         
-        Call recurTest(project, poleCollection(1), New Scripting.Dictionary, New Collection, New Collection, poleCollection, True)
+        Call recurTest(project, poleCollection(1), New scripting.Dictionary, New Collection, New Collection, poleCollection, True)
         
         If poleCollection.count > 1 Then
             Call generateCsv("polegroup" & i, globalPoleCsv, globalAnchorCsv, globalSpanCsv, project.notification)
@@ -35,7 +35,7 @@ Sub exportIkeCSV()
     Application.DisplayAlerts = True
 End Sub
 
-Sub recurTest(project As project, pole As pole, poleCsv As Scripting.Dictionary, anchorCSV As Collection, spanCsv As Collection, poles As Collection, createCSV As Boolean)
+Sub recurTest(project As project, pole As pole, poleCsv As scripting.Dictionary, anchorCSV As Collection, spanCsv As Collection, poles As Collection, createCSV As Boolean)
     Dim poleLabel As String: poleLabel = pole.poleNumber
     
     If polesUsed.exists(poleLabel) Then Exit Sub
@@ -111,7 +111,7 @@ Sub recurTest(project As project, pole As pole, poleCsv As Scripting.Dictionary,
                     End If
                     If Not poleCsv.exists(otherLabel) Then poleCsv.Add otherLabel, poleValues
                     
-                    Call recurTest(project, otherPole, New Scripting.Dictionary, New Collection, New Collection, poles, True)
+                    Call recurTest(project, otherPole, New scripting.Dictionary, New Collection, New Collection, poles, True)
                 End If
             Else
                 results = latLonOffsetPoint(pole.latitude, pole.longitude, Span.angle, Span.distance)
@@ -128,7 +128,7 @@ Sub recurTest(project As project, pole As pole, poleCsv As Scripting.Dictionary,
     If createCSV Then Call generateCsv("", poleCsv, anchorCSV, spanCsv, project.notification, True)
 End Sub
 
-Sub generateCsv(fileName As String, poleCsv As Scripting.Dictionary, anchorCSV As Collection, spanCsv As Collection, notification As String, Optional group As Boolean)
+Sub generateCsv(fileName As String, poleCsv As scripting.Dictionary, anchorCSV As Collection, spanCsv As Collection, notification As String, Optional group As Boolean)
     If group Then
         fileName = ""
         Dim poleNumberCol As Collection: Set poleNumberCol = New Collection
