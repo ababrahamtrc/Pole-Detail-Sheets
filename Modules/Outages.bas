@@ -1,5 +1,5 @@
 Attribute VB_Name = "Outages"
-Public ignoreIds As Scripting.Dictionary
+Public ignoreIds As scripting.Dictionary
 Const OUTAGECARDNAME = "Outage Card2.docx"
 Const secondaryOffsetMaxDistance As Integer = 35
 
@@ -9,7 +9,7 @@ End Function
 
 Function FindTLMFromSec(jsonSecondary As Variant, secondaryJson As Object, transformerJson As Object, Optional first As Boolean) As String
     Dim x As Double, y As Double
-    If first Then Set ignoreIds = New Scripting.Dictionary
+    If first Then Set ignoreIds = New scripting.Dictionary
         
     For Each Path In jsonSecondary("geometry")("paths")
         For Each Point In Path
@@ -120,7 +120,7 @@ Sub DownloadOutageLists()
         Exit Sub
     End If
     
-    Dim locationTLMs As Scripting.Dictionary: Set locationTLMs = New Scripting.Dictionary
+    Dim locationTLMs As scripting.Dictionary: Set locationTLMs = New scripting.Dictionary
     Dim serviceJsons As Collection: Set serviceJsons = New Collection
     For Each poleCollection In poleCollections
         outageInPoleCollection = False
@@ -204,7 +204,7 @@ Sub DownloadOutageLists()
                             Next Path
                         Next jsonFeature
                         
-                        Dim attributes As Scripting.Dictionary: Set attributes = New Scripting.Dictionary
+                        Dim attributes As scripting.Dictionary: Set attributes = New scripting.Dictionary
                         Set attributes("SUBTYPECD") = New Collection
                         attributes("SUBTYPECD").Add 8
                         attributes("SUBTYPECD").Add 7
@@ -354,10 +354,10 @@ Sub DownloadOutageLists()
     End If
     
     Set objNetwork = CreateObject("WScript.Network")
-    Dim designerName As String: designerName = GetObject("WinNT://" & objNetwork.UserDomain & "/" & objNetwork.userName & ",user").FullName
+    Dim designerName As String: designerName = GetObject("WinNT://" & objNetwork.UserDomain & "/" & objNetwork.userName & ",user").fullName
     If ThisWorkbook.sheets("Control").Range("NAME") <> "" Then designerName = ThisWorkbook.sheets("Control").Range("NAME")
     
-    Dim phases As Scripting.Dictionary: Set phases = New Scripting.Dictionary
+    Dim phases As scripting.Dictionary: Set phases = New scripting.Dictionary
     phases(1) = "Z"
     phases(2) = "Y"
     phases(3) = "YZ"
@@ -374,7 +374,7 @@ Sub DownloadOutageLists()
     
     Call LoadingBar_Form2.InitProgress(locationTLMs.count, True, 1)
     
-    Dim usedPoles As New Scripting.Dictionary
+    Dim usedPoles As New scripting.Dictionary
     Dim tlms1 As Collection, tlms2 As Collection
     
     Application.EnableEvents = False
@@ -411,7 +411,7 @@ Sub DownloadOutageLists()
                 Dim city As String: city = ""
                 Dim substation As String: substation = ""
                 Dim circuit As String: circuit = ""
-                Dim streets As New Scripting.Dictionary
+                Dim streets As New scripting.Dictionary
                 Dim priorityCount As Integer: priorityCount = 0
                 Dim multiPhaseCount As Integer: multiPhaseCount = 0
                 Dim otherCount As Integer: otherCount = 0
@@ -420,14 +420,14 @@ Sub DownloadOutageLists()
                 Dim disconnectedCount As Integer: disconnectedCount = 0
     
                 If Not serviceJson Is Nothing Then
-                    Dim accountNumbers As Scripting.Dictionary: Set accountNumbers = New Scripting.Dictionary
+                    Dim accountNumbers As scripting.Dictionary: Set accountNumbers = New scripting.Dictionary
                     For Each tlm In locationTLMs(pole.location)
                         If LoadingBar_Form2.gTotal = 0 Then Exit Sub
                         For Each jsonFeature In serviceJson("features")
                             If LoadingBar_Form2.gTotal = 0 Then Exit Sub
                             serviceTLM = jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServicePoint.TLM")
                             If serviceTLM = tlm Then
-                                Dim ROW As Collection: Set ROW = New Collection
+                                Dim row As Collection: Set row = New Collection
                                 
                                 If Not IsNull(jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServicePoint.FEEDERID")) Then feederId = jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServicePoint.FEEDERID")
                                 If Not IsNull(jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServicePoint.FEEDERID2")) Then feederId2 = jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServicePoint.FEEDERID2")
@@ -465,7 +465,7 @@ Sub DownloadOutageLists()
                                     End If
                                     Dim postalCode As String: If Not IsNull(jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServiceAddress.POSTALCODE")) Then postalCode = jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServiceAddress.POSTALCODE") Else postalCode = ""
                                     
-                                    Dim telephones As Scripting.Dictionary: Set telephones = New Scripting.Dictionary
+                                    Dim telephones As scripting.Dictionary: Set telephones = New scripting.Dictionary
                                     For i = 1 To 4
                                         telephone = jsonFeature("attributes")("geoAIM_ElecDist.ELECDIST.ServiceAddress.TELEPHONE" & i)
                                         If Not IsNull(telephone) Then
@@ -519,28 +519,28 @@ Sub DownloadOutageLists()
                                         If connectStatus = "Connected" Then connectedCount = connectedCount + 1
                                         If connectStatus = "Disconnected" Then disconnectedCount = disconnectedCount + 1
                                         
-                                        ROW.Add accountNumber
-                                        ROW.Add accountType
-                                        ROW.Add lastName
-                                        ROW.Add firstName
-                                        ROW.Add street
-                                        ROW.Add city
-                                        ROW.Add "MI"
-                                        ROW.Add postalCode
-                                        ROW.Add telephone1
-                                        ROW.Add telephone2
-                                        ROW.Add telephone3
-                                        ROW.Add telephone4
-                                        ROW.Add ""
-                                        ROW.Add criticalCustomer
-                                        ROW.Add connectStatus
-                                        ROW.Add meter
-                                        ROW.Add ""
-                                        ROW.Add serviceTLM
-                                        ROW.Add phase
-                                        ROW.Add group
+                                        row.Add accountNumber
+                                        row.Add accountType
+                                        row.Add lastName
+                                        row.Add firstName
+                                        row.Add street
+                                        row.Add city
+                                        row.Add "MI"
+                                        row.Add postalCode
+                                        row.Add telephone1
+                                        row.Add telephone2
+                                        row.Add telephone3
+                                        row.Add telephone4
+                                        row.Add ""
+                                        row.Add criticalCustomer
+                                        row.Add connectStatus
+                                        row.Add meter
+                                        row.Add ""
+                                        row.Add serviceTLM
+                                        row.Add phase
+                                        row.Add group
                                          
-                                        outageList.Add ROW
+                                        outageList.Add row
                                     End If
                                 End If
                             End If
@@ -620,13 +620,13 @@ Sub DownloadOutageLists()
                 
                 For Each cell In sheet.UsedRange
                     cell.WrapText = False
-                    If (cell.ROW < 3 And cell.column < 23) Or (cell.column < 21 And cell.ROW > 4) Then
+                    If (cell.row < 3 And cell.Column < 23) Or (cell.Column < 21 And cell.row > 4) Then
                         With cell.Borders
                             .LineStyle = xlContinuous
                             .Weight = xlThin
                         End With
                     End If
-                    If cell.ROW = 1 Or cell.ROW = 5 Then
+                    If cell.row = 1 Or cell.row = 5 Then
                         cell.Font.Bold = True
                     End If
                 Next cell
