@@ -16,7 +16,7 @@ Private Sub Workbook_SheetChange(ByVal sh As Object, ByVal target As Range)
     If Not TypeOf sh Is Worksheet Then Exit Sub
     Set ws = sh
     priorEvents = Application.EnableEvents
-    On Error GoTo Failed
+    On Error Resume Next
     Application.EnableEvents = False
 
     If ws.name <> "4 Spans" And ws.name <> "8 Spans" And ws.name <> "12 Spans" Then
