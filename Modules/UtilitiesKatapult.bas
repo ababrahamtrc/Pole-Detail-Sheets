@@ -26,9 +26,9 @@ Public Function InitProjectFromKatapultJson(ByVal json As Object) As project
         If json("metadata").exists("CE_MKR_fielder") Then project.fielder = Trim(json("metadata")("CE_MKR_fielder"))
     End If
 
-    Dim nodeKeys As Scripting.Dictionary: Set nodeKeys = New Scripting.Dictionary
-    Dim insulators As Scripting.Dictionary: Set insulators = New Scripting.Dictionary
-    Dim wires As Scripting.Dictionary: Set wires = New Scripting.Dictionary
+    Dim nodeKeys As scripting.Dictionary: Set nodeKeys = New scripting.Dictionary
+    Dim insulators As scripting.Dictionary: Set insulators = New scripting.Dictionary
+    Dim wires As scripting.Dictionary: Set wires = New scripting.Dictionary
     Dim noScidCount As Integer: noScidCount = 1
     
     If json.exists("nodes") Then
@@ -284,7 +284,7 @@ Public Function InitProjectFromKatapultJson(ByVal json As Object) As project
     Set InitProjectFromKatapultJson = project
 End Function
 
-Private Sub addConnections(ByVal json As Object, connectionKey As String, ByVal jsonConnection As Object, nodeKeys As Scripting.Dictionary, nodeType As String, nodeId1 As String, nodeId2 As String)
+Private Sub addConnections(ByVal json As Object, connectionKey As String, ByVal jsonConnection As Object, nodeKeys As scripting.Dictionary, nodeType As String, nodeId1 As String, nodeId2 As String)
     Dim pole As pole
     Dim otherPole As pole
     Dim latitude As Double
@@ -665,7 +665,7 @@ Private Function DistanceAngleFromLatLong(lat1 As Double, long1 As Double, lat2 
     
     Dim phi1 As Double, phi2 As Double
     Dim dPhi As Double, dLambda As Double
-    Dim A As Double, c As Double
+    Dim a As Double, c As Double
     Dim distance As Double
     Dim y As Double, x As Double
     Dim bearing As Double
@@ -675,9 +675,9 @@ Private Function DistanceAngleFromLatLong(lat1 As Double, long1 As Double, lat2 
     dPhi = (lat2 - lat1) * PI / 180
     dLambda = (long2 - long1) * PI / 180
     
-    A = (Sin(dPhi / 2) * Sin(dPhi / 2)) + (Cos(phi1) * Cos(phi2) * Sin(dLambda / 2) * Sin(dLambda / 2))
+    a = (Sin(dPhi / 2) * Sin(dPhi / 2)) + (Cos(phi1) * Cos(phi2) * Sin(dLambda / 2) * Sin(dLambda / 2))
     
-    c = 2 * Atn2(Sqr(A), Sqr(1 - A))
+    c = 2 * Atn2(Sqr(a), Sqr(1 - a))
     
     distance = r * c
     
