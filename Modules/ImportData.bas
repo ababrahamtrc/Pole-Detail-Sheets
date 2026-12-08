@@ -10,7 +10,7 @@ Public Sub ImportJSONData()
     With fileDiag
         .AllowMultiSelect = False
         .Filters.Clear
-        .Filters.Add Description:="Import Files", Extensions:="*.json"
+        .Filters.Add description:="Import Files", Extensions:="*.json"
         .Title = "Select the File ... "
         .InitialFileName = GetLocalPath(ThisWorkbook.Path) & Application.PathSeparator
         If .Show = -1 Then Path = Application.FileDialog(msoFileDialogFilePicker).SelectedItems.item(1) Else Exit Sub
@@ -76,6 +76,17 @@ Public Sub ImportJSONData()
             Set project = UtilitiesKatapult.InitProjectFromKatapultJson(json)
             Call project.fillImportDataFormat
         End If
+    End If
+    
+    
+    If Utilities.isMKRPermit(project.Permit) Then
+        ThisWorkbook.sheets("Control").Range("MODE").value = "MAKE READY"
+        ThisWorkbook.sheets("MKR SAP").visible = True
+        ThisWorkbook.sheets("SI SAP").visible = False
+    Else
+        ThisWorkbook.sheets("Control").Range("MODE").value = "SYSTEM IMPROVEMENT"
+        ThisWorkbook.sheets("MKR SAP").visible = False
+        ThisWorkbook.sheets("SI SAP").visible = True
     End If
     
     ProgressBar_Form.Hide
