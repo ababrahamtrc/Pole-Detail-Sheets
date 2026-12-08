@@ -36,7 +36,7 @@ Public Sub exportSAPTxt()
         SapTxt = SapTxt & "Design Document: " & SAP.alt3DesDoc & vbLf
         SapTxt = SapTxt & "Order: " & SAP.alt3Order & vbLf & vbLf
     ElseIf SAP.mode = "SYSTEM IMPROVEMENT" Then
-        SapTxt = SapTxt & "Total Planning Hours: " & SAP.totalHours & vbLf
+        SapTxt = SapTxt & "Total Planning Hours: " & SAP.totalhours & vbLf
         SapTxt = SapTxt & "Total Cost: " & SAP.totalCost & vbLf & vbLf
         
         SapTxt = SapTxt & "Design Document: " & SAP.mainDesDoc & vbLf
@@ -221,7 +221,7 @@ Public Sub fillSAPInfoFromPDS()
     Dim missdigLocations As Collection: Set missdigLocations = New Collection
     Dim stakedLocations As Collection: Set stakedLocations = New Collection
     Dim outageLocations As Collection: Set outageLocations = New Collection
-    Dim ttcLocations As Scripting.Dictionary: Set ttcLocations = New Scripting.Dictionary
+    Dim ttcLocations As scripting.Dictionary: Set ttcLocations = New scripting.Dictionary
     
     Dim pole As pole
     For Each pole In project.poles
@@ -384,9 +384,9 @@ Public Sub generateTitleBlockJson()
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     
-    Dim json As Scripting.Dictionary: Set json = New Scripting.Dictionary
+    Dim json As scripting.Dictionary: Set json = New scripting.Dictionary
     Dim locations As Collection: Set locations = New Collection
-    Dim staking As Scripting.Dictionary: Set staking = New Scripting.Dictionary
+    Dim staking As scripting.Dictionary: Set staking = New scripting.Dictionary
     Dim pole As pole
     For Each pole In project.poles
         If pole.location <> "" Then
@@ -430,9 +430,9 @@ Public Sub generateTitleBlockJson()
     MsgBox "Press '8' to autofill all titleblocks. If autofill goes wrong, you can press Ctrl+Z to undo the autofill."
 End Sub
 
-Private Function splitValuesByLoc(value As String, ByVal locations As Collection) As Scripting.Dictionary
+Private Function splitValuesByLoc(value As String, ByVal locations As Collection) As scripting.Dictionary
     Dim splitValue As String
-    Dim results As Scripting.Dictionary: Set results = New Scripting.Dictionary
+    Dim results As scripting.Dictionary: Set results = New scripting.Dictionary
     
     lines = Split(value, vbLf)
     For Each line In lines
@@ -443,7 +443,12 @@ Private Function splitValuesByLoc(value As String, ByVal locations As Collection
                 Next location
             End If
             splitValue = ""
-            Set locations = GetNumbers(Replace(line, "LOC ", ""))
+            s = Replace(line, "LOC ", "")
+            Set locations = GetNumbers(s)
+            fa = FirstAlphaPos(s)
+            If fa > 1 Then
+                splitValue = Mid(s, fa, Len(s) - fa + 1)
+            End If
         Else
             If splitValue <> "" Then splitValue = splitValue & vbLf
             splitValue = splitValue & UCase(line)
@@ -467,6 +472,12 @@ Private Function GetNumbers(ByVal s As String) As Collection
     Dim i As Long, n As Long
     
     s = Replace(s, " and ", ",")
+    
+    fa = FirstAlphaPos(s)
+    If fa > 1 Then
+        s = Left(s, fa - 1)
+    End If
+    
     parts = Split(s, ",")
     
     For Each p In parts
@@ -474,11 +485,12 @@ Private Function GetNumbers(ByVal s As String) As Collection
         
         If InStr(p, "-") > 0 Then
             bounds = Split(p, "-")
-            
-            For i = CLng(bounds(0)) To CLng(bounds(1))
-                result.Add i
-                n = n + 1
-            Next i
+            If Utilities.OnlyNumbers(bounds(0)) <> "-1" And Utilities.OnlyNumbers(bounds(1)) <> "-1" Then
+                For i = CLng(Utilities.OnlyNumbers(bounds(0))) To CLng(Utilities.OnlyNumbers(bounds(1)))
+                    result.Add i
+                    n = n + 1
+                Next i
+            End If
         Else
             result.Add CLng(p)
             n = n + 1
@@ -486,6 +498,19 @@ Private Function GetNumbers(ByVal s As String) As Collection
     Next p
     
    Set GetNumbers = result
+End Function
+
+Function FirstAlphaPos(ByVal txt As String) As Long
+    Dim i As Long
+    
+    For i = 1 To Len(txt)
+        If Mid$(txt, i, 1) Like "[A-Za-z]" Then
+            FirstAlphaPos = i
+            Exit Function
+        End If
+    Next i
+    
+    FirstAlphaPos = -1
 End Function
 
 Public Sub fillSAPNoPermits()
@@ -553,16 +578,16 @@ Public Sub fillSAPInfoFromGIS()
         Exit Sub
     End If
     
-    Dim substationLocations As Scripting.Dictionary: Set substationLocations = New Scripting.Dictionary
-    Dim circuitLocations As Scripting.Dictionary: Set circuitLocations = New Scripting.Dictionary
-    Dim hdqLocations As Scripting.Dictionary: Set hdqLocations = New Scripting.Dictionary
-    Dim systemOwnerLocations As Scripting.Dictionary: Set systemOwnerLocations = New Scripting.Dictionary
-    Dim voltageLocations As Scripting.Dictionary: Set voltageLocations = New Scripting.Dictionary
-    Dim upstreamDeviceLocastions As Scripting.Dictionary: Set upstreamDeviceLocastions = New Scripting.Dictionary
-    Dim trsLocations As Scripting.Dictionary: Set trsLocations = New Scripting.Dictionary
-    Dim taxLocations As Scripting.Dictionary: Set taxLocations = New Scripting.Dictionary
-    Dim countyLocations As Scripting.Dictionary: Set countyLocations = New Scripting.Dictionary
-    Dim townLocations As Scripting.Dictionary: Set townLocations = New Scripting.Dictionary
+    Dim substationLocations As scripting.Dictionary: Set substationLocations = New scripting.Dictionary
+    Dim circuitLocations As scripting.Dictionary: Set circuitLocations = New scripting.Dictionary
+    Dim hdqLocations As scripting.Dictionary: Set hdqLocations = New scripting.Dictionary
+    Dim systemOwnerLocations As scripting.Dictionary: Set systemOwnerLocations = New scripting.Dictionary
+    Dim voltageLocations As scripting.Dictionary: Set voltageLocations = New scripting.Dictionary
+    Dim upstreamDeviceLocastions As scripting.Dictionary: Set upstreamDeviceLocastions = New scripting.Dictionary
+    Dim trsLocations As scripting.Dictionary: Set trsLocations = New scripting.Dictionary
+    Dim taxLocations As scripting.Dictionary: Set taxLocations = New scripting.Dictionary
+    Dim countyLocations As scripting.Dictionary: Set countyLocations = New scripting.Dictionary
+    Dim townLocations As scripting.Dictionary: Set townLocations = New scripting.Dictionary
     Dim hotLineTaggingLocations As Collection: Set hotLineTaggingLocations = New Collection
     Dim tlm As String
     Dim transformerJson As Object
@@ -743,7 +768,7 @@ Public Sub fillSAPInfoFromGIS()
                         
                         If tlm <> "" Then Exit For
                         
-                        Dim attributes As Scripting.Dictionary: Set attributes = New Scripting.Dictionary
+                        Dim attributes As scripting.Dictionary: Set attributes = New scripting.Dictionary
                         Set attributes("SUBTYPECD") = New Collection
                         attributes("SUBTYPECD").Add 8
                         attributes("SUBTYPECD").Add 7
@@ -1080,8 +1105,8 @@ Public Sub ExportDesDoc()
     Dim functionalLocation As String
     Dim Permit As String
     
-    Dim planningPlant As Scripting.Dictionary
-    Set planningPlant = New Scripting.Dictionary
+    Dim planningPlant As scripting.Dictionary
+    Set planningPlant = New scripting.Dictionary
     planningPlant.Add "0011", "Alma - 0011"
     planningPlant.Add "0012", "Clare - 0012"
     planningPlant.Add "0013", "Greenville - 0013"
@@ -1257,7 +1282,7 @@ Public Sub clipboardJobPurpose()
     DataObj.PutInClipboard
 End Sub
 
-Public Function compactLocations(dict As Scripting.Dictionary) As String
+Public Function compactLocations(dict As scripting.Dictionary) As String
     Dim result As String
     
     If dict.count > 1 Then
@@ -1277,7 +1302,7 @@ Public Function compactLocations(dict As Scripting.Dictionary) As String
 End Function
 
 Public Function getCountyCode(ByVal county As String) As String
-    Dim counties As Scripting.Dictionary: Set counties = New Scripting.Dictionary
+    Dim counties As scripting.Dictionary: Set counties = New scripting.Dictionary
     counties.Add "Alcona", 1
     counties.Add "Allegan", 2
     counties.Add "Alpena", 4
@@ -1355,7 +1380,7 @@ Public Function getCountyCode(ByVal county As String) As String
 End Function
 
 Public Function getHDQCode(ByVal hdq As String) As String
-    Dim headquarters As Scripting.Dictionary: Set headquarters = New Scripting.Dictionary
+    Dim headquarters As scripting.Dictionary: Set headquarters = New scripting.Dictionary
     headquarters.Add "ADR", 82
     headquarters.Add "ALM", 11
     headquarters.Add "BCK", 21
@@ -1438,5 +1463,7 @@ Public Function getHDQCode(ByVal hdq As String) As String
         getHDQCode = ""
     End If
 End Function
+
+
 
 
