@@ -17,7 +17,7 @@ Public Sub EmailFielderRequest()
     Set project = New ProjectData
     project.ExtractExcel
     
-    Dim locationWork As Scripting.Dictionary: Set locationWork = New Scripting.Dictionary
+    Dim locationWork As scripting.Dictionary: Set locationWork = New scripting.Dictionary
     
     Dim stakeNumber As Long: stakeNumber = 0
     Dim pole As pole
@@ -40,8 +40,8 @@ Public Sub EmailFielderRequest()
     Dim tagNumber As Long
     tagNumber = 0
     Dim cell As Range
-    Dim treeLocations As Scripting.Dictionary
-    Set treeLocations = New Scripting.Dictionary
+    Dim treeLocations As scripting.Dictionary
+    Set treeLocations = New scripting.Dictionary
     For Each cell In tree_ws.Range("L6:L" & 100)
         If LCase(Trim(cell.value)) <> "yes" And LCase(Trim(cell.value)) <> "y" And cell.offSet(0, -10).value <> "" And cell.offSet(0, 7).value = True Then
             Set pole = Nothing
@@ -244,7 +244,7 @@ Public Sub EmailSIInternalReview()
         & "Designed by: " & SAP.designerName & Chr(32) & SAP.designerNumber & "<br>" _
         & "Due Date: " & SAP.dueDate & "<br>" _
         & "# of CE Locations: " & locationCount & "<br>" _
-        & "Total Planning Hours: " & SAP.totalHours & "<br>" _
+        & "Total Planning Hours: " & SAP.totalhours & "<br>" _
         & "Total Cost: " & SAP.totalCost & "<br><br>" _
         & "<u>Main Notification</u><br>" _
         & "Notification: " & SAP.notification & "<br>" _
@@ -353,7 +353,7 @@ Public Sub EmailSICEReview()
         & "Designed by: " & SAP.designerName & Chr(32) & SAP.designerNumber & "<br>" _
         & "Due Date: " & SAP.dueDate & "<br>" _
         & "# of CE Locations: " & locationCount & "<br>" _
-        & "Total Planning Hours: " & SAP.totalHours & "<br>" _
+        & "Total Planning Hours: " & SAP.totalhours & "<br>" _
         & "Total Cost: " & SAP.totalCost & "<br><br>" _
         & "<u>Main Notification</u><br>" _
         & "Notification: " & SAP.notification & "<br>" _
@@ -462,7 +462,7 @@ Public Sub EmailSIDesignComplete()
         & "Designed by: " & SAP.designerName & Chr(32) & SAP.designerNumber & "<br>" _
         & "Due Date: " & SAP.dueDate & "<br>" _
         & "# of CE Locations: " & locationCount & "<br>" _
-        & "Total Planning Hours: " & SAP.totalHours & "<br>" _
+        & "Total Planning Hours: " & SAP.totalhours & "<br>" _
         & "Total Cost: " & SAP.totalCost & "<br><br>" _
         & "<u>Main Notification</u><br>" _
         & "Notification: " & SAP.notification & "<br>" _
@@ -731,7 +731,7 @@ Public Sub EmailMKRDesignComplete()
     Dim ceWork As String: ceWork = "is not "
     Dim pole As pole
     Dim streetName As String
-    Dim streetNames As Scripting.Dictionary: Set streetNames = New Scripting.Dictionary
+    Dim streetNames As scripting.Dictionary: Set streetNames = New scripting.Dictionary
     For Each pole In project.poles
         If pole.location <> "" Then ceWork = "is "
         If InStr(pole.address, " ") > 0 And InStr(pole.address, ",") > 0 Then
@@ -861,5 +861,7 @@ Private Sub initEmail()
     outlookMail.Display
     signiture = outlookMail.htmlbody
 End Sub
+
+
 
 
