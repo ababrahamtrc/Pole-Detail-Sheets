@@ -66,7 +66,7 @@ Public Sub Initialize()
         Conductor5.value = json("ConductorInitOffset")
         Conductor6.value = json("ConductorOffsetAmount")
         
-        ROW.value = json("DrawROW")
+        row.value = json("DrawROW")
         ROW1.value = json("DrawCenterLines")
         ROW1a.value = json("DrawCenterLineDistances")
         
@@ -113,7 +113,7 @@ Private Sub CommandButton1_Click()
     ConductorInitOffset = Conductor5.value
     ConductorOffsetAmount = Conductor6.value
     
-    DrawROW = ROW.value
+    DrawROW = row.value
     DrawCenterLines = ROW1.value And ROW1.Enabled
     DrawCenterLineDistances = ROW1a.value And ROW1a.Enabled
     
@@ -154,7 +154,7 @@ Private Sub CommandButton1_Click()
     varDict.Add "ConductorInitOffset", Conductor5.value
     varDict.Add "ConductorOffsetAmount", Conductor6.value
     
-    varDict.Add "DrawROW", ROW.value
+    varDict.Add "DrawROW", row.value
     varDict.Add "DrawCenterLines", ROW1.value
     varDict.Add "DrawCenterLineDistances", ROW1a.value
     
@@ -216,7 +216,7 @@ End Sub
 Private Sub ROW_Click()
     For Each ctrl In Me.Controls
         If InStr(ctrl.name, "ROW") > 0 And ctrl.name <> "ROW" Then
-            ctrl.Enabled = ROW.value
+            ctrl.Enabled = row.value
         End If
     Next ctrl
 End Sub
