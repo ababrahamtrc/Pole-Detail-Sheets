@@ -1,6 +1,6 @@
 Attribute VB_Name = "ExportStudio"
 Sub ExportStudioJson()
-    Dim json As Scripting.Dictionary: Set json = New Scripting.Dictionary
+    Dim json As scripting.Dictionary: Set json = New scripting.Dictionary
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     
@@ -9,12 +9,12 @@ Sub ExportStudioJson()
     json("Applicant") = project.applicant
     json("Data Collection Date") = project.dataCollectionDate
     json("Inspected By") = project.fielder
-    Set json("Poles") = New Scripting.Dictionary
+    Set json("Poles") = New scripting.Dictionary
     
     Dim pole As pole
     For Each pole In project.poles
         If Not json("Poles").exists(pole.poleNumber) Then
-            Dim jsonPole As Scripting.Dictionary: Set jsonPole = New Scripting.Dictionary
+            Dim jsonPole As scripting.Dictionary: Set jsonPole = New scripting.Dictionary
             jsonPole("Pole Number") = pole.poleNumber
             jsonPole("Location") = pole.location
             jsonPole("Pole CEID") = pole.existingCEID
@@ -198,7 +198,7 @@ Private Function getCommBundles(pole As pole) As Collection
         commOwner = cell.value
         If InStr(commOwner, "COMM #") > 0 Then Exit For
         
-        Dim heights As Scripting.Dictionary: Set heights = New Scripting.Dictionary
+        Dim heights As scripting.Dictionary: Set heights = New scripting.Dictionary
         Dim heightBundle As String: heightBundle = ""
         For j = 1 To 100 Step 2
             If cell.offSet(1 + j, 0).value = "" Then Exit For
@@ -206,7 +206,7 @@ Private Function getCommBundles(pole As pole) As Collection
         Next j
         If heights.count > 0 Then heightBundle = Utilities.JoinCollection(heights, ", ")
         
-        Dim modifications As Scripting.Dictionary: Set modifications = New Scripting.Dictionary
+        Dim modifications As scripting.Dictionary: Set modifications = New scripting.Dictionary
         Dim modificationBundle As String: modificationBundle = ""
         For j = 1 To 100 Step 2
             If cell.offSet(1 + j, 0).offSet(0, 1).value = "" Then Exit For
