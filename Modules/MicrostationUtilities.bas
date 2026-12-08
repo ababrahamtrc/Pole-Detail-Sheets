@@ -86,7 +86,7 @@ Function getElectricJson(poles As Collection, layer As Integer, token As String,
 errorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
-           "Description: " & Err.Description, vbCritical
+           "Description: " & Err.description, vbCritical
     
 End Function
 
@@ -124,7 +124,7 @@ Function getOtherPole(x As Double, y As Double, radius As Integer, token) As Obj
 errorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
-           "Description: " & Err.Description, vbCritical
+           "Description: " & Err.description, vbCritical
 End Function
 
 Function getROWJSON(poles As Collection, layer As Integer, token As String, Optional radius_ As Double) As Object
@@ -185,7 +185,7 @@ Function getROWJSON(poles As Collection, layer As Integer, token As String, Opti
 errorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
-           "Description: " & Err.Description, vbCritical
+           "Description: " & Err.description, vbCritical
 End Function
 
 Public Function getDistanceAngle(sheet As Worksheet, ByVal i As String) As Collection
@@ -206,7 +206,7 @@ Public Function getClosestAngle(sheet As Worksheet, ByVal k As Integer, ByVal an
     size = ""
     
     For i = 1 To 12
-        For Each name In sheet.Names
+        For Each name In sheet.names
             If name.name = "'" & sheet.name & "'" & "!TOPOLE" & i Then
                 If Trim(Replace(sheet.Range("TOPOLE" & i), "-", "")) <> "" Then
                     If Replace(sheet.Range("UTMIDSPAN" & i).offSet(k, 0), "-", "") <> "" Then
@@ -253,11 +253,11 @@ End Function
 Function LatLonToMI2253(latDeg As Double, lonDeg As Double) As Variant
     Const PI As Double = 3.14159265358979
  
-    Const A As Double = 6378137#
-    Const F As Double = 1# / 298.257222101
+    Const a As Double = 6378137#
+    Const f As Double = 1# / 298.257222101
  
     Dim e As Double
-    e = Sqr(2 * F - F * F)
+    e = Sqr(2 * f - f * f)
  
     Dim lat0 As Double
     Dim lon0 As Double
@@ -303,8 +303,8 @@ Function LatLonToMI2253(latDeg As Double, lonDeg As Double) As Variant
     Dim rho As Double
     Dim rho0 As Double
  
-    rho = A * lccF * t ^ n
-    rho0 = A * lccF * t0 ^ n
+    rho = a * lccF * t ^ n
+    rho0 = a * lccF * t0 ^ n
  
     Dim xMeters As Double
     Dim yMeters As Double
