@@ -75,13 +75,13 @@ Sub ClipboardGISTokenURL()
 End Sub
 
 Function generateJSON() As Boolean
-    Dim json As Scripting.Dictionary: Set json = New Scripting.Dictionary
+    Dim json As scripting.Dictionary: Set json = New scripting.Dictionary
     Dim project As project: Set project = New project
     Call project.extractFromSheets(True)
     
-    Dim jsonPole As Scripting.Dictionary
+    Dim jsonPole As scripting.Dictionary
     Dim jsonPoles As Object
-    Dim jsonStreetlight As Scripting.Dictionary
+    Dim jsonStreetlight As scripting.Dictionary
     Dim pole As pole
     Dim otherPole As pole
     Dim Service As wire
@@ -123,7 +123,7 @@ Function generateJSON() As Boolean
     Dim poleCollections As Collection: Set poleCollections = findPoleGroups(project.poles)
     Dim poleCollection As Collection
     
-    Dim usedPoles As Scripting.Dictionary: Set usedPoles = New Scripting.Dictionary
+    Dim usedPoles As scripting.Dictionary: Set usedPoles = New scripting.Dictionary
     
     Dim groupNumber As Integer: groupNumber = 1
     Dim lowestLatitude As Double
@@ -145,8 +145,8 @@ Function generateJSON() As Boolean
     neutRegex.Global = True
     neutRegex.IgnoreCase = True
     
-    Dim primaryReconductoringDict As Scripting.Dictionary
-    Set primaryReconductoringDict = New Scripting.Dictionary
+    Dim primaryReconductoringDict As scripting.Dictionary
+    Set primaryReconductoringDict = New scripting.Dictionary
     Dim crewNotes As String
     
     For Each pole In project.poles
@@ -161,7 +161,7 @@ Function generateJSON() As Boolean
                         pole.alt1 = Replace(pole.alt1, line & vbLf, "")
                     
                         Set matches = priRegex.Execute(line)
-                        Dim primaryReconductored As Scripting.Dictionary: Set primaryReconductored = New Scripting.Dictionary
+                        Dim primaryReconductored As scripting.Dictionary: Set primaryReconductored = New scripting.Dictionary
                         primaryReconductored("distance") = CInt(matches(0).SubMatches(0))
                         primaryReconductored("phase") = CInt(matches(0).SubMatches(1))
                         primaryReconductored("size1") = Utilities.OnlyNumbers(matches(0).SubMatches(2), True)
@@ -195,12 +195,12 @@ Function generateJSON() As Boolean
                                                 End If
                                             Next line2
                                             
-                                            If Not primaryReconductoringDict.exists(pole.poleNumber) Then Set primaryReconductoringDict(pole.poleNumber) = New Scripting.Dictionary
+                                            If Not primaryReconductoringDict.exists(pole.poleNumber) Then Set primaryReconductoringDict(pole.poleNumber) = New scripting.Dictionary
                                             If Not primaryReconductoringDict(pole.poleNumber).exists(Span.spanSlot) Then Set primaryReconductoringDict(pole.poleNumber)(Span.spanSlot) = New Collection
                                             primaryReconductoringDict(pole.poleNumber)(Span.spanSlot).Add primaryReconductored
                                             For Each otherSpan In otherPole.spans
                                                 If pole.poleNumber = otherSpan.otherPole Then
-                                                    If Not primaryReconductoringDict.exists(otherPole.poleNumber) Then Set primaryReconductoringDict(otherPole.poleNumber) = New Scripting.Dictionary
+                                                    If Not primaryReconductoringDict.exists(otherPole.poleNumber) Then Set primaryReconductoringDict(otherPole.poleNumber) = New scripting.Dictionary
                                                     If Not primaryReconductoringDict(otherPole.poleNumber).exists(otherSpan.spanSlot) Then Set primaryReconductoringDict(otherPole.poleNumber)(otherSpan.spanSlot) = New Collection
                                                     primaryReconductoringDict(otherPole.poleNumber)(otherSpan.spanSlot).Add primaryReconductored
                                                     Exit For
@@ -224,8 +224,8 @@ Function generateJSON() As Boolean
     secRegex.Global = True
     secRegex.IgnoreCase = True
     
-    Dim secReconductoringDict As Scripting.Dictionary
-    Set secReconductoringDict = New Scripting.Dictionary
+    Dim secReconductoringDict As scripting.Dictionary
+    Set secReconductoringDict = New scripting.Dictionary
     
     For Each pole In project.poles
         If LoadingBar_Form2.gTotal = 0 Then Exit Function
@@ -239,7 +239,7 @@ Function generateJSON() As Boolean
                         pole.alt1 = Replace(pole.alt1, line & vbLf, "")
                     
                         Set matches = secRegex.Execute(line)
-                        Set secReconductored = New Scripting.Dictionary
+                        Set secReconductored = New scripting.Dictionary
                         secReconductored("distance") = CInt(matches(0).SubMatches(0))
                         secReconductored("size1") = Replace(matches(0).SubMatches(1), " ", "")
                         secReconductored("size2") = Replace(matches(0).SubMatches(2), " ", "")
@@ -260,12 +260,12 @@ Function generateJSON() As Boolean
                                         If lengthCount = 1 Or Left(Span.direction, 1) = Left(matches(0).SubMatches(3), 1) Then
                                             secReconductored("otherPole") = Span.otherPole
                                             
-                                            If Not secReconductoringDict.exists(pole.poleNumber) Then Set secReconductoringDict(pole.poleNumber) = New Scripting.Dictionary
+                                            If Not secReconductoringDict.exists(pole.poleNumber) Then Set secReconductoringDict(pole.poleNumber) = New scripting.Dictionary
                                             If Not secReconductoringDict(pole.poleNumber).exists(Span.spanSlot) Then Set secReconductoringDict(pole.poleNumber)(Span.spanSlot) = New Collection
                                             secReconductoringDict(pole.poleNumber)(Span.spanSlot).Add secReconductored
                                             For Each otherSpan In otherPole.spans
                                                 If pole.poleNumber = otherSpan.otherPole Then
-                                                    If Not secReconductoringDict.exists(otherPole.poleNumber) Then Set secReconductoringDict(otherPole.poleNumber) = New Scripting.Dictionary
+                                                    If Not secReconductoringDict.exists(otherPole.poleNumber) Then Set secReconductoringDict(otherPole.poleNumber) = New scripting.Dictionary
                                                     If Not secReconductoringDict(otherPole.poleNumber).exists(otherSpan.spanSlot) Then Set secReconductoringDict(otherPole.poleNumber)(otherSpan.spanSlot) = New Collection
                                                     secReconductoringDict(otherPole.poleNumber)(otherSpan.spanSlot).Add secReconductored
                                                     Exit For
@@ -290,8 +290,8 @@ Function generateJSON() As Boolean
     owRegex.Global = True
     owRegex.IgnoreCase = True
     
-    Dim owReconductoringDict As Scripting.Dictionary
-    Set owReconductoringDict = New Scripting.Dictionary
+    Dim owReconductoringDict As scripting.Dictionary
+    Set owReconductoringDict = New scripting.Dictionary
     
     For Each pole In project.poles
         If LoadingBar_Form2.gTotal = 0 Then Exit Function
@@ -305,7 +305,7 @@ Function generateJSON() As Boolean
                         pole.alt1 = Replace(pole.alt1, line & vbLf, "")
                     
                         Set matches = owRegex.Execute(line)
-                        Set owReconductored = New Scripting.Dictionary
+                        Set owReconductored = New scripting.Dictionary
                         owReconductored("distance") = CInt(matches(0).SubMatches(0))
                         owReconductored("size1") = Trim(matches(0).SubMatches(1))
                         owReconductored("size2") = Trim(matches(0).SubMatches(2))
@@ -326,12 +326,12 @@ Function generateJSON() As Boolean
                                         If lengthCount = 1 Or Left(Span.direction, 1) = Left(matches(0).SubMatches(3), 1) Then
                                             owReconductored("otherPole") = Span.otherPole
                                             
-                                            If Not owReconductoringDict.exists(pole.poleNumber) Then Set owReconductoringDict(pole.poleNumber) = New Scripting.Dictionary
+                                            If Not owReconductoringDict.exists(pole.poleNumber) Then Set owReconductoringDict(pole.poleNumber) = New scripting.Dictionary
                                             If Not owReconductoringDict(pole.poleNumber).exists(Span.spanSlot) Then Set owReconductoringDict(pole.poleNumber)(Span.spanSlot) = New Collection
                                             owReconductoringDict(pole.poleNumber)(Span.spanSlot).Add owReconductored
                                             For Each otherSpan In otherPole.spans
                                                 If pole.poleNumber = otherSpan.otherPole Then
-                                                    If Not owReconductoringDict.exists(otherPole.poleNumber) Then Set owReconductoringDict(otherPole.poleNumber) = New Scripting.Dictionary
+                                                    If Not owReconductoringDict.exists(otherPole.poleNumber) Then Set owReconductoringDict(otherPole.poleNumber) = New scripting.Dictionary
                                                     If Not owReconductoringDict(otherPole.poleNumber).exists(otherSpan.spanSlot) Then Set owReconductoringDict(otherPole.poleNumber)(otherSpan.spanSlot) = New Collection
                                                     owReconductoringDict(otherPole.poleNumber)(otherSpan.spanSlot).Add owReconductored
                                                     Exit For
@@ -348,7 +348,7 @@ Function generateJSON() As Boolean
         End If
     Next pole
     
-    Set json("groups") = New Scripting.Dictionary
+    Set json("groups") = New scripting.Dictionary
     
     For Each poleCollection In poleCollections
         If LoadingBar_Form2.gTotal = 0 Then Exit Function
@@ -366,7 +366,7 @@ Function generateJSON() As Boolean
             pole.groupNumber = groupNumber
         Next i
         
-        Dim jsonGroup As Scripting.Dictionary: Set jsonGroup = New Scripting.Dictionary
+        Dim jsonGroup As scripting.Dictionary: Set jsonGroup = New scripting.Dictionary
         results = LatLonToMI2253(lowestLatitude, lowestLongitude)
         jsonGroup("minX") = results(0)
         jsonGroup("minY") = results(1)
@@ -429,10 +429,10 @@ Function generateJSON() As Boolean
         Call LoadingBar_Form2.UpdateProgress("Generating Print JSON", "Generating Pole Information for JSON", True)
     
         Set jsonPoles = getElectricJson(poleCollection, 3, token)
-        Dim priLayers As Scripting.Dictionary: Set priLayers = New Scripting.Dictionary
+        Dim priLayers As scripting.Dictionary: Set priLayers = New scripting.Dictionary
         For Each pole In poleCollection
             If LoadingBar_Form2.gTotal = 0 Then Exit Function
-            Set jsonPole = New Scripting.Dictionary
+            Set jsonPole = New scripting.Dictionary
             jsonPole("ceid") = pole.existingCEID
             results = LatLonToMI2253(pole.latitude, pole.longitude)
             jsonPole("x") = pole.x
@@ -459,7 +459,7 @@ Function generateJSON() As Boolean
             If pole.locationAdjacent Then
                 For Each Service In pole.services
                     For Each midspan In Service.midspans
-                        Set jsonService = New Scripting.Dictionary
+                        Set jsonService = New scripting.Dictionary
                         Set Span = pole.spans(midspan)
                         If Not Span Is Nothing Then
                             jsonService("adjacent") = False
@@ -478,7 +478,7 @@ Function generateJSON() As Boolean
             Set jsonPole("guys") = New Collection
             For Each anchor In pole.anchors
                 If anchor.owner = "Consumers Energy" Then
-                    Set jsonGuy = New Scripting.Dictionary
+                    Set jsonGuy = New scripting.Dictionary
                     jsonGuy("angle") = anchor.angle
                     jsonGuy("count") = anchor.ceCount
                     jsonGuy("replace") = pole.ReplacePole
@@ -489,7 +489,7 @@ Function generateJSON() As Boolean
             json("poles").Add jsonPole
             
             If pole.slBottomBracketHeight > 0 Then
-                Set jsonStreetlight = New Scripting.Dictionary
+                Set jsonStreetlight = New scripting.Dictionary
                 jsonStreetlight("adjacent") = False
                 jsonStreetlight("x") = results(0)
                 jsonStreetlight("y") = results(1)
@@ -532,7 +532,7 @@ Function generateJSON() As Boolean
                                 Set wire = Span.utilWires(i)
                                 
                                 If wire.componentType = "SEC" Then
-                                    Set jsonsecWire = New Scripting.Dictionary
+                                    Set jsonsecWire = New scripting.Dictionary
                                     jsonsecWire("length") = Round(Span.distance, 0)
                                     jsonsecWire("angle") = Span.angle
                                     jsonsecWire("layer") = layerNumber
@@ -629,7 +629,7 @@ Function generateJSON() As Boolean
                                     
                                     For Each owWires In owWiresCollections
                                         If owWires.count > 0 Then
-                                            Set jsonOpenwire = New Scripting.Dictionary
+                                            Set jsonOpenwire = New scripting.Dictionary
                                             jsonOpenwire("length") = Round(Span.distance, 0)
                                             jsonOpenwire("angle") = Span.angle
                                             jsonOpenwire("layer") = layerNumber
@@ -725,7 +725,7 @@ Function generateJSON() As Boolean
                                 End If
                                 
                                 If wire.componentType = "PRI" Then
-                                    Set jsonPriWire = New Scripting.Dictionary
+                                    Set jsonPriWire = New scripting.Dictionary
                                     
                                     jsonPriWire("size") = Utilities.OnlyNumbers(wire.size, True)
                                     jsonPriWire("size2") = ""
@@ -864,7 +864,7 @@ Function generateJSON() As Boolean
                             
                             
                             If spgCount > 0 Then
-                                Set jsonSpanguy = New Scripting.Dictionary
+                                Set jsonSpanguy = New scripting.Dictionary
                                 jsonSpanguy("length") = Round(Span.distance, 0)
                                 jsonSpanguy("count") = spgCount
                                 jsonSpanguy("angle") = Span.angle
@@ -1024,7 +1024,7 @@ Function generateJSON() As Boolean
                         otherPole.slBottomBracketHeight = -1
                         
                     
-                        Set jsonPole = New Scripting.Dictionary
+                        Set jsonPole = New scripting.Dictionary
                         radAngle = (90 - Span.angle) * (3.14159265358979 / 180)
                         x = pole.x + (Span.distance * Cos(radAngle))
                         y = pole.y + (Span.distance * Sin(radAngle))
@@ -1089,7 +1089,7 @@ Function generateJSON() As Boolean
         Next pole
     Next poleCollection
     
-    Dim phases As Scripting.Dictionary: Set phases = New Scripting.Dictionary
+    Dim phases As scripting.Dictionary: Set phases = New scripting.Dictionary
     phases(1) = "Z"
     phases(2) = "Y"
     phases(3) = "YZ"
@@ -1098,7 +1098,7 @@ Function generateJSON() As Boolean
     phases(6) = "XY"
     phases(7) = "3P"
     
-    Dim lowSideVoltages As Scripting.Dictionary: Set lowSideVoltages = New Scripting.Dictionary
+    Dim lowSideVoltages As scripting.Dictionary: Set lowSideVoltages = New scripting.Dictionary
     lowSideVoltages(10) = "120"
     lowSideVoltages(20) = "120/208"
     lowSideVoltages(30) = "120/240"
@@ -1173,7 +1173,7 @@ Function generateJSON() As Boolean
             y = jsonFeature("geometry")("y")
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonFuse = New Scripting.Dictionary
+                Set jsonFuse = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonFuse("adjacent") = True
@@ -1199,7 +1199,7 @@ Function generateJSON() As Boolean
             
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonRecloser = New Scripting.Dictionary
+                Set jsonRecloser = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonRecloser("adjacent") = True
@@ -1225,7 +1225,7 @@ Function generateJSON() As Boolean
             
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonSectionalizer = New Scripting.Dictionary
+                Set jsonSectionalizer = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonSectionalizer("adjacent") = True
@@ -1251,7 +1251,7 @@ Function generateJSON() As Boolean
             
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonSwitch = New Scripting.Dictionary
+                Set jsonSwitch = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonSwitch("adjacent") = True
@@ -1284,7 +1284,7 @@ Function generateJSON() As Boolean
 
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonSensor = New Scripting.Dictionary
+                Set jsonSensor = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonSensor("adjacent") = True
@@ -1314,7 +1314,7 @@ Function generateJSON() As Boolean
             
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonRiser = New Scripting.Dictionary
+                Set jsonRiser = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonRiser("adjacent") = True
@@ -1370,7 +1370,7 @@ Function generateJSON() As Boolean
                         If LoadingBar_Form2.gTotal = 0 Then Exit Function
                         If jsonServicePointFeature("geometry")("x") = x2 And jsonServicePointFeature("geometry")("y") = y2 Then
                             If closestPole.poleNumber = "NEWGISPOLE" Or closestPole.locationAdjacent Then
-                                Set jsonService = New Scripting.Dictionary
+                                Set jsonService = New scripting.Dictionary
                                 
                                 If closestPole.poleNumber = "NEWGISPOLE" Then
                                     jsonService("adjacent") = True
@@ -1410,7 +1410,7 @@ Function generateJSON() As Boolean
                 End If
                 
                 If Not serviceRiser Then
-                    Set jsonRiser = New Scripting.Dictionary
+                    Set jsonRiser = New scripting.Dictionary
                     
                     If closestPole.poleNumber = "NEWGISPOLE" Then
                         jsonRiser("adjacent") = True
@@ -1451,7 +1451,7 @@ Function generateJSON() As Boolean
                 Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x2, y2)
                 If Not closestPole Is Nothing Then
                     If closestPole.poleNumber = "NEWGISPOLE" Then
-                        Set jsonService = New Scripting.Dictionary
+                        Set jsonService = New scripting.Dictionary
                         
                         If closestPole.poleNumber = "NEWGISPOLE" Then
                             jsonService("adjacent") = True
@@ -1503,7 +1503,7 @@ Function generateJSON() As Boolean
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
                 If closestPole.poleNumber = "NEWGISPOLE" Or closestPole.slBottomBracketHeight < 1 Then
-                    Set jsonStreetlight = New Scripting.Dictionary
+                    Set jsonStreetlight = New scripting.Dictionary
                     jsonStreetlight("adjacent") = True
                     
                     jsonStreetlight("x") = closestPole.x
@@ -1520,7 +1520,7 @@ Function generateJSON() As Boolean
 
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonCapacitor = New Scripting.Dictionary
+                Set jsonCapacitor = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonCapacitor("adjacent") = True
@@ -1551,7 +1551,7 @@ Function generateJSON() As Boolean
 
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonRegulator = New Scripting.Dictionary
+                Set jsonRegulator = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonRegulator("adjacent") = True
@@ -1586,7 +1586,7 @@ Function generateJSON() As Boolean
 
             Set closestPole = isClosestPoleOnJob(jsonPoles, poleCollection, x, y)
             If Not closestPole Is Nothing Then
-                Set jsonIsolator = New Scripting.Dictionary
+                Set jsonIsolator = New scripting.Dictionary
                 
                 If closestPole.poleNumber = "NEWGISPOLE" Then
                     jsonIsolator("adjacent") = True
@@ -1609,7 +1609,7 @@ Function generateJSON() As Boolean
             If LoadingBar_Form2.gTotal = 0 Then Exit Function
             ' Get Transformers
             If pole.transformerSizes <> 0 Then
-                Set jsonxfmr = New Scripting.Dictionary
+                Set jsonxfmr = New scripting.Dictionary
                 If pole.poleNumber = "NEWGISPOLE" Then
                     jsonxfmr("adjacent") = True
                 Else
@@ -1750,7 +1750,7 @@ Function generateJSON() As Boolean
     Call LoadingBar_Form2.FinishProgress
 End Function
 
-Function getClosestPole(jsonPoles As Object, x As Double, y As Double, Optional attributes As Scripting.Dictionary, Optional ignoreZeros As Boolean) As Variant()
+Function getClosestPole(jsonPoles As Object, x As Double, y As Double, Optional attributes As scripting.Dictionary, Optional ignoreZeros As Boolean) As Variant()
     Dim closestFeature As Object: Set closestFeature = Nothing
     Dim closestDistance As Double: closestDistance = -1
     Dim jsonFeature As Object
@@ -1817,7 +1817,7 @@ End Function
             
 Function findPoleGroups(poles As Collection) As Collection
     Dim pole As pole
-    Dim found As Scripting.Dictionary: Set found = New Scripting.Dictionary
+    Dim found As scripting.Dictionary: Set found = New scripting.Dictionary
     Dim poleGroups As Collection: Set poleGroups = New Collection
     
     Dim poleGroup As Collection
@@ -1839,7 +1839,7 @@ Function findPoleGroups(poles As Collection) As Collection
     Set findPoleGroups = poleGroups
 End Function
 
-Sub getAllConnectedPoles(pole As pole, found As Scripting.Dictionary, poleGroup As Collection, poles As Collection)
+Sub getAllConnectedPoles(pole As pole, found As scripting.Dictionary, poleGroup As Collection, poles As Collection)
     Dim Span As Span
     Dim otherPole As pole
     For Each Span In pole.spans
