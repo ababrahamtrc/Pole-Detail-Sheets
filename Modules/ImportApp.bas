@@ -6,7 +6,7 @@ Sub ImportApplication()
     With fileDiag
         .AllowMultiSelect = False
         .Filters.Clear
-        .Filters.Add Description:="Excel Files", Extensions:="*.xls,*.xlsx,*.csv"
+        .Filters.Add description:="Excel Files", Extensions:="*.xls,*.xlsx,*.csv"
         .Title = "Select the File ... "
         .InitialFileName = GetLocalPath(ThisWorkbook.Path) & Application.PathSeparator
         If .Show = -1 Then Path = Application.FileDialog(msoFileDialogFilePicker).SelectedItems.item(1) Else Exit Sub
@@ -36,9 +36,9 @@ Sub ImportApplication()
     Dim applicationWs As Worksheet: Set applicationWs = applicationWb.sheets(1)
     
     Dim i As Integer
-    Dim applicationWsLastRow As Integer: applicationWsLastRow = applicationWs.cells(applicationWs.Rows.count, "A").End(xlUp).ROW
-    Dim applicationWsLastCol As Integer: applicationWsLastCol = applicationWs.cells(1, applicationWs.Columns.count).End(xlToLeft).column
-    Dim applicationWsHeaders As Scripting.Dictionary: Set applicationWsHeaders = New Scripting.Dictionary
+    Dim applicationWsLastRow As Integer: applicationWsLastRow = applicationWs.cells(applicationWs.Rows.count, "A").End(xlUp).row
+    Dim applicationWsLastCol As Integer: applicationWsLastCol = applicationWs.cells(1, applicationWs.Columns.count).End(xlToLeft).Column
+    Dim applicationWsHeaders As scripting.Dictionary: Set applicationWsHeaders = New scripting.Dictionary
     For i = 1 To applicationWsLastCol
         header = Trim(applicationWs.cells(1, i).value)
         If header <> "" Then
