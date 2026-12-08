@@ -511,7 +511,7 @@ Public Function GetLocalPath(ByVal Path As String, _
     End If
 
     'If execution reaches this point, the cache will be fully rebuilt...
-    Dim fileNum As Long, syncID As String, B() As Byte, j As Long, k As Long
+    Dim fileNum As Long, syncID As String, b() As Byte, j As Long, k As Long
     'Variables for manual decoding of UTF-8, UTF-32 and ANSI
     Dim m As Long, ansi() As Byte, sAnsi As String
     Dim utf16() As Byte, sUtf16 As String, utf32() As Byte
@@ -604,7 +604,7 @@ Public Function GetLocalPath(ByVal Path As String, _
                     Dim readSucceeded As Boolean: readSucceeded = False
                     On Error GoTo ReadFailed
                     Open vFile For Binary Access Read As #fileNum
-                        ReDim B(0 To LOF(fileNum)): Get fileNum, , B: s = B
+                        ReDim b(0 To LOF(fileNum)): Get fileNum, , b: s = b
                         readSucceeded = True
 ReadFailed:             On Error GoTo -1
                     Close #fileNum: fileNum = 0
@@ -677,13 +677,13 @@ ReadFailed:             On Error GoTo -1
         If Dir(vDir & "global.ini", vbNormal) = "" Then GoTo NextFolder
         fileNum = FreeFile()
         Open vDir & "global.ini" For Binary Access Read As #fileNum
-            ReDim B(0 To LOF(fileNum)): Get fileNum, , B
+            ReDim b(0 To LOF(fileNum)): Get fileNum, , b
         Close #fileNum: fileNum = 0
         #If Mac Then 'On Mac, the OneDrive settings files use UTF-8 encoding
-            sUtf8 = B: GoSub DecodeUTF8
-            B = sUtf16
+            sUtf8 = b: GoSub DecodeUTF8
+            b = sUtf16
         #End If
-        For Each line In Split(B, vbNewLine)
+        For Each line In Split(b, vbNewLine)
             If line Like "cid = *" Then cid = Mid$(line, 7): Exit For
         Next line
 
@@ -740,14 +740,14 @@ ReadFailed:             On Error GoTo -1
             If fileName Like "ClientPolicy*.ini" Then
                 fileNum = FreeFile()
                 Open vDir & fileName For Binary Access Read As #fileNum
-                    ReDim B(0 To LOF(fileNum)): Get fileNum, , B
+                    ReDim b(0 To LOF(fileNum)): Get fileNum, , b
                 Close #fileNum: fileNum = 0
                 #If Mac Then 'On Mac, OneDrive settings files use UTF-8 encoding
-                    sUtf8 = B: GoSub DecodeUTF8
-                    B = sUtf16
+                    sUtf8 = b: GoSub DecodeUTF8
+                    b = sUtf16
                 #End If
                 cliPolColl.Add key:=fileName, item:=New Collection
-                For Each line In Split(B, vbNewLine)
+                For Each line In Split(b, vbNewLine)
                     If InStr(1, line, " = ", vbBinaryCompare) Then
                         tag = Left$(line, InStr(1, line, " = ", 0) - 1)
                         s = Mid$(line, InStr(1, line, " = ", 0) + 3)
@@ -787,8 +787,8 @@ Try:    On Error GoTo Catch
                 Dim lenDatFile As Long: lenDatFile = LOF(fileNum)
                 If buffSize = -1 Then buffSize = lenDatFile 'Initialize buffer
                 'Overallocate a bit so read chunks overlap to recognize all dirs
-                ReDim B(0 To buffSize + chunkOverlap)
-                Get fileNum, lastChunkEndPos, B: s = B
+                ReDim b(0 To buffSize + chunkOverlap)
+                Get fileNum, lastChunkEndPos, b: s = b
                 Dim size As Long: size = LenB(s)
             Close #fileNum: fileNum = 0
             lastChunkEndPos = lastChunkEndPos + buffSize
@@ -936,7 +936,7 @@ Continue:
         End If
 
         lastFileUpdate = 0
-        ReDim B(1 To chunkSize)
+        ReDim b(1 To chunkSize)
         Dim t As Single: t = Timer
         Do
             If Timer - t > 0.1! Then
@@ -951,14 +951,14 @@ Continue:
                 lastFileUpdate = FileDateTime(vDir & "SyncEngineDatabase.db")
                 lastRecord = 1
             End If
-            Get fileNum, lastRecord, B
-            s = B
+            Get fileNum, lastRecord, b
+            s = b
             i = InStrB(1, s, sig)
             Do While i > 0
                 If isPersonal Then
                     For j = i - 1 To i - maxIDSize Step -1
                         If j = 0 Then GoTo NextSig
-                        If B(j) < bangCode Then Exit For
+                        If b(j) < bangCode Then Exit For
                     Next j
                     If (j < maxHeader) Or (i - j < minIDSize) Then GoTo NextSig
                 Else
@@ -968,7 +968,7 @@ Continue:
                     If idSize(4) > maxIDSize Then GoTo NextSig
                     For j = i - 1 To i - maxThreeIDSizes Step -1
                         If j = 0 Then GoTo NextSig
-                        If B(j) < bangCode Then Exit For
+                        If b(j) < bangCode Then Exit For
                     Next j
                     If j < maxHeader Then GoTo NextSig
                     idSize(1) = i - j - 1 'ID 1+2+3
@@ -977,30 +977,30 @@ Continue:
                 
                 k = j + 1 'ID1 Start
                 For j = j To j - headBytesOffset + 1 Step -1
-                    If B(j) > maxSigByte Then GoTo NextSig
+                    If b(j) > maxSigByte Then GoTo NextSig
                 Next j
-                If (B(j) <= maxSigByte) And (B(j - 1) < &H80) Then j = j - 1
-                If B(j) < minName Then j = j - 1
+                If (b(j) <= maxSigByte) And (b(j - 1) < &H80) Then j = j - 1
+                If b(j) < minName Then j = j - 1
                 
-                nameSize = B(j)
+                nameSize = b(j)
                 If nameSize Mod 2 = 0 Then GoTo NextSig
                 nameSize = (nameSize - 13) / 2
-                If B(j - 1) > &H7F Then
-                    nameSize = (B(j - 1) - &H80) * &H40 + nameSize
+                If b(j - 1) > &H7F Then
+                    nameSize = (b(j - 1) - &H80) * &H40 + nameSize
                     j = j - 1
                 End If
-                If (nameSize < 1) Or (B(j - 4) = 0) Then GoTo NextSig
+                If (nameSize < 1) Or (b(j - 4) = 0) Then GoTo NextSig
                 
                 If isPersonal Then
-                    idSize(4) = (B(j - 1) - 13) / 2
-                    idSize(3) = (B(j - 2) - 13) / 2
-                    idSize(2) = (B(j - 3) - 13) / 2
-                    idSize(1) = (B(j - 4) - 13) / 2
+                    idSize(4) = (b(j - 1) - 13) / 2
+                    idSize(3) = (b(j - 2) - 13) / 2
+                    idSize(2) = (b(j - 3) - 13) / 2
+                    idSize(1) = (b(j - 4) - 13) / 2
                     nameStart = k + idSize(1) + idSize(2) + idSize(3) + idSize(4)
                 Else
-                    If B(j - 1) <> idSize(4) * 2 + 13 Then GoTo NextSig
-                    idSize(3) = (B(j - 2) - 13) / 2
-                    idSize(2) = (B(j - 3) - 13) / 2
+                    If b(j - 1) <> idSize(4) * 2 + 13 Then GoTo NextSig
+                    idSize(3) = (b(j - 2) - 13) / 2
+                    idSize(2) = (b(j - 3) - 13) / 2
                     idSize(1) = idSize(1) - idSize(2) - idSize(3)
                     nameStart = i + idSize(4)
                 End If
@@ -1057,7 +1057,7 @@ Continue:
                     folderName = MidB$(s, nameStart, nameSize)
                     isASCII = True
                     For k = nameStart To nameEnd
-                        If B(k) > &H7F Then
+                        If b(k) > &H7F Then
                             isASCII = False
                             Exit For
                         End If
@@ -1080,7 +1080,7 @@ Continue:
                         folderName = MidB$(s, nameStart, nameSize)
                         isASCII = True
                         For k = nameStart To nameEnd
-                            If B(k) > &H7F Then
+                            If b(k) > &H7F Then
                                 isASCII = False
                                 Exit For
                             End If
@@ -1120,11 +1120,11 @@ SkipDbFile:
         'Read cid.ini file
         fileNum = FreeFile()
         Open vDir & cid & ".ini" For Binary Access Read As #fileNum
-            ReDim B(0 To LOF(fileNum)): Get fileNum, , B
+            ReDim b(0 To LOF(fileNum)): Get fileNum, , b
         Close #fileNum: fileNum = 0
         #If Mac Then 'On Mac, the OneDrive settings files use UTF-8 encoding
-            sUtf8 = B: GoSub DecodeUTF8:
-            B = sUtf16
+            sUtf8 = b: GoSub DecodeUTF8:
+            b = sUtf16
         #End If 'The lines from cid.ini are out of order on some systems:
         Dim sortedLines As Collection: Set sortedLines = New Collection
         Dim possTags As Variant 'Must be ordered correctly in the Array!
@@ -1133,7 +1133,7 @@ SkipDbFile:
         For Each vItem In possTags
             bucketColl.Add New Collection, CStr(vItem)
         Next vItem
-        For Each line In Split(B, vbNewLine)
+        For Each line In Split(b, vbNewLine)
             If InStr(1, line, " = ", vbBinaryCompare) = 0 Then Exit For
             tag = Left$(line, InStr(1, line, " = ", 0) - 1)
             Select Case tag: Case "libraryScope", "libraryFolder", "AddedScope"
@@ -1246,7 +1246,7 @@ SkipDbFile:
             Next line
         ElseIf dirName = "Personal" Then 'Settings files for personal OD account
         'Only one Personal OneDrive account can be signed in at a time.
-            For Each line In Split(B, vbNewLine) 'Loop should exit at first line
+            For Each line In Split(b, vbNewLine) 'Loop should exit at first line
                 If line Like "library = *" Then
                     parts = Split(line, """"): locRoot = parts(3)
                     syncFind = locRoot: syncID = Split(parts(4), " ")(2)
@@ -1267,13 +1267,13 @@ SkipDbFile:
             'Read GroupFolders.ini file
             cid = vbNullString: fileNum = FreeFile()
             Open vDir & "GroupFolders.ini" For Binary Access Read As #fileNum
-                ReDim B(0 To LOF(fileNum)): Get fileNum, , B
+                ReDim b(0 To LOF(fileNum)): Get fileNum, , b
             Close #fileNum: fileNum = 0
             #If Mac Then 'On Mac, the OneDrive settings files use UTF-8 encoding
-                sUtf8 = B: GoSub DecodeUTF8
-                B = sUtf16
+                sUtf8 = b: GoSub DecodeUTF8
+                b = sUtf16
             #End If 'Two lines per synced folder from other peoples personal ODs
-            For Each line In Split(B, vbNewLine)
+            For Each line In Split(b, vbNewLine)
                 If line Like "*_BaseUri = *" And cid = vbNullString Then
                     cid = LCase$(Mid$(line, InStrRev(line, "/", , 0) + 1, _
                        InStrRev(line, "!", , 0) - InStrRev(line, "/", , 0) - 1))
