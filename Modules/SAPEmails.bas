@@ -723,7 +723,7 @@ Public Sub EmailMKRDesignComplete()
         End If
     Next leadEmail
 
-    additionalCC = Utilities.JoinCollection(SAP.coordinatorEmails, ";")
+    recipient = recipient & Utilities.JoinCollection(SAP.coordinatorEmails, ";")
     
     If InStr(LCase(SAP.treeWork), "n/a") > 0 Or InStr(LCase(SAP.treeWork), "na") > 0 Or InStr(LCase(SAP.treeWork), "no") > 0 Then SAP.treeWork = "No"
     If InStr(LCase(SAP.treeWork), "yes") = 0 And InStr(SAP.treeWork, "no") = 0 Then SAP.treeWork = "Yes" & "<br>" & SAP.treeWork
