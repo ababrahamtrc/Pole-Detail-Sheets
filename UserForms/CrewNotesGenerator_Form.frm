@@ -36,8 +36,8 @@ Dim PreviousValueRMSNC1 As Integer, PreviousValueRMSNC2 As Integer, PreviousValu
 Dim previousValueRPMHC1 As Integer, previousValueINMHC1 As Integer, previousValueRMMHC1 As Integer, previousValueRPMHC2 As Integer, previousValueINMHC2 As Integer, previousValueRMMHC2 As Integer
 Dim PreviousValueRECA1 As Integer, PreviousValueRECA2 As Integer, PreviousValueRECA3 As Integer, PreviousValueRECA4 As Integer
 Dim mhRP1 As Boolean, mhIN1 As Boolean, mhRM1 As Boolean, mhRP2 As Boolean, mhIN2 As Boolean, mhRM2 As Boolean
-Dim figuresUsed As Scripting.Dictionary
-Dim comms As Scripting.Dictionary
+Dim figuresUsed As scripting.Dictionary
+Dim comms As scripting.Dictionary
 Dim commTransfers As Collection
 
 Public Sub Initialize(sheet As Worksheet)
@@ -51,7 +51,7 @@ Public Sub Initialize(sheet As Worksheet)
     Me.Left = Application.Left + (0.5 * Application.width) - (0.5 * Me.width)
     Me.top = Application.top + (0.5 * Application.height) - (0.5 * Me.height)
     
-    Set figuresUsed = New Scripting.Dictionary
+    Set figuresUsed = New scripting.Dictionary
     
     priBool = Not pds.Range("SECONLY")
     neutBool = False
@@ -202,7 +202,7 @@ Public Sub Initialize(sheet As Worksheet)
     PreviousValueRMSNC6 = 1
     PreviousValueRMSNC7 = 1
     
-    Set comms = New Scripting.Dictionary
+    Set comms = New scripting.Dictionary
     
     Dim name As Variant
     
@@ -228,7 +228,7 @@ Public Sub Initialize(sheet As Worksheet)
         If InStr(pds.Range("UTTYPE").offSet(i, 0).text, "DG") > 0 And InStr(pds.Range("UTSIZE").offSet(i, 0).text, "20K") Then dg20KCount = dg20KCount + 1
         If InStr(pds.Range("UTTYPE").offSet(i, 0).text, "SVC") > 0 Then
             For j = 1 To 12
-                For Each name In pds.Names
+                For Each name In pds.names
                     If name.name = "'" & pds.name & "'" & "!" & "TOPOLE" & j Then
                         If Trim(Replace(pds.Range("UTMIDSPAN" & j).offSet(i, 0), "-", "")) <> "" Then
                             ohsCount = ohsCount + 1
@@ -239,7 +239,7 @@ Public Sub Initialize(sheet As Worksheet)
         End If
         If InStr(pds.Range("UTTYPE").offSet(i, 0).text, "SPG") > 0 Then
             For j = 1 To 12
-                For Each name In pds.Names
+                For Each name In pds.names
                     If name.name = "'" & pds.name & "'" & "!" & "TOPOLE" & j Then
                         If Trim(Replace(pds.Range("UTMIDSPAN" & j).offSet(i, 0), "-", "")) <> "" And InStr(pds.Range("UTSIZE").offSet(i, 0).text, "11K") Then spg11KCount = spg11KCount + 1
                         If Trim(Replace(pds.Range("UTMIDSPAN" & j).offSet(i, 0), "-", "")) <> "" And InStr(pds.Range("UTSIZE").offSet(i, 0).text, "20K") Then spg20KCount = spg20KCount + 1
@@ -249,7 +249,7 @@ Public Sub Initialize(sheet As Worksheet)
         End If
         If InStr(pds.Range("UTTYPE").offSet(i, 0).text, "OW") > 0 Or InStr(pds.Range("UTTYPE").offSet(i, 0).text, "SEC") > 0 Or InStr(pds.Range("UTTYPE").offSet(i, 0).text, "NEUT") > 0 Then
             For j = 1 To 12
-                For Each name In pds.Names
+                For Each name In pds.names
                     If name.name = "'" & pds.name & "'" & "!" & "TOPOLE" & j Then
                         If Trim(Replace(pds.Range("UTMIDSPAN" & j).offSet(i, 0), "-", "")) <> "" Then snC = snC + 1
                     End If
@@ -753,7 +753,7 @@ Private Function getOpenWireSizeFromSpan(Span As String) As String
     Dim name As Variant
     Dim openWireSizes As String: output = ""
     For i = 1 To 12
-        For Each name In pds.Names
+        For Each name In pds.names
             If name.name = "'" & pds.name & "'" & "!" & "TOPOLE" & i Then
                 If pds.Range("TOPOLE" & i).value = Span Then found = i
                 Exit For
@@ -1594,7 +1594,7 @@ Private Sub TSDL_Click()
 End Sub
 
 Private Sub CommandButton1_Click()
-    Set figuresUsed = New Scripting.Dictionary
+    Set figuresUsed = New scripting.Dictionary
 
     crewNotes = ""
     installNotes = ""
@@ -1812,9 +1812,9 @@ Private Sub generateReplacePoleSection()
         End If
     End If
     
-    Dim rpDict As Scripting.Dictionary: Set rpDict = New Scripting.Dictionary
-    Dim inDict As Scripting.Dictionary: Set inDict = New Scripting.Dictionary
-    Dim rmDict As Scripting.Dictionary: Set rmDict = New Scripting.Dictionary
+    Dim rpDict As scripting.Dictionary: Set rpDict = New scripting.Dictionary
+    Dim inDict As scripting.Dictionary: Set inDict = New scripting.Dictionary
+    Dim rmDict As scripting.Dictionary: Set rmDict = New scripting.Dictionary
     
     If fuRP1 Then rpDict("S8S") = PreviousValueRPFUC1
     If fuIN1 Then inDict("S8S") = PreviousValueINFUC1
@@ -1949,7 +1949,7 @@ Private Sub generateReplacePoleSection()
     If ohsCount > 0 Then
         If conductors <> "" Then conductors = conductors & ","
         conductors = conductors & "SVC"
-        Dim serviceSizes As Scripting.Dictionary: Set serviceSizes = New Scripting.Dictionary
+        Dim serviceSizes As scripting.Dictionary: Set serviceSizes = New scripting.Dictionary
         For Each Service In pole.services
             For Each midspan In Service.midspans
                 If Not serviceSizes.exists(Service.size) Then serviceSizes(Service.size) = 0
@@ -2036,7 +2036,7 @@ Private Sub generateReplacePoleSection()
     replaceNotes = replacePoleSection & replaceNotes
 End Sub
 
-Private Sub extractFromRPINRMDicts(ByRef replacePoleSection As String, rpDict As Scripting.Dictionary, inDict As Scripting.Dictionary, rmDict As Scripting.Dictionary)
+Private Sub extractFromRPINRMDicts(ByRef replacePoleSection As String, rpDict As scripting.Dictionary, inDict As scripting.Dictionary, rmDict As scripting.Dictionary)
     For Each key In inDict
         If rmDict.exists(key) Then
             If inDict(key) >= rmDict(key) Then
@@ -2093,9 +2093,9 @@ Private Sub extractFromRPINRMDicts(ByRef replacePoleSection As String, rpDict As
         removeNotes = removeNotes & secondaryFigures(key)
     Next key
     
-    Call rpDict.RemoveAll: Set rpDict = New Scripting.Dictionary
-    Call inDict.RemoveAll: Set inDict = New Scripting.Dictionary
-    Call rmDict.RemoveAll: Set rmDict = New Scripting.Dictionary
+    Call rpDict.RemoveAll: Set rpDict = New scripting.Dictionary
+    Call inDict.RemoveAll: Set inDict = New scripting.Dictionary
+    Call rmDict.RemoveAll: Set rmDict = New scripting.Dictionary
 End Sub
 
 Private Function secondaryFigures(hardware As Variant) As String
@@ -2623,7 +2623,7 @@ Private Sub Initialize_Reconductor()
     spanAray(0) = ""
     Dim name As Variant
     For i = 1 To 12
-        For Each name In pds.Names
+        For Each name In pds.names
             If name.name = "'" & pds.name & "'" & "!" & "TOPOLE" & i Then
                 If Trim(Replace(pds.Range("TOPOLE" & i).value, "-", "")) <> "" Then
                     For j = 1 To 50
