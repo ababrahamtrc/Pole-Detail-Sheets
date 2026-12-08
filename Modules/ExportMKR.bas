@@ -44,30 +44,30 @@ Sub exportCMRF(Optional ignoreMessage As Boolean)
     newWorkBook.sheets(1).Delete
     newWorkBook.sheets(1).name = "Sheet 1"
     
-    Dim cmrfOwners As Scripting.Dictionary: Set cmrfOwners = New Scripting.Dictionary
+    Dim cmrfOwners As scripting.Dictionary: Set cmrfOwners = New scripting.Dictionary
     Dim pole As pole
-    Dim ROW As Integer: ROW = 4
+    Dim row As Integer: row = 4
     For Each pole In project.poles
         
         For col = 1 To 22
-            newWorkBook.sheets(1).cells(ROW, col).value = blankUsed
+            newWorkBook.sheets(1).cells(row, col).value = blankUsed
         Next col
 
-        If pole.njunsTicket <> "" Then newWorkBook.sheets(1).cells(ROW, 1).value = pole.njunsTicket
-        If pole.address <> "" Then newWorkBook.sheets(1).cells(ROW, 2).value = pole.address
-        If pole.existingCEID <> "" Then newWorkBook.sheets(1).cells(ROW, 3).value = pole.existingCEID
-        If pole.location <> "" Then newWorkBook.sheets(1).cells(ROW, 4).value = pole.location
-        If pole.poleNumber <> "" Then newWorkBook.sheets(1).cells(ROW, 5).value = "M1P" & pole.poleNumber
-        If pole.sheet.Range("CMRF1") <> "" Then newWorkBook.sheets(1).cells(ROW, 6).value = pole.sheet.Range("CMRF1")
-        If pole.sheet.Range("CMRF2") <> "" Then newWorkBook.sheets(1).cells(ROW, 7).value = pole.sheet.Range("CMRF2")
-        If pole.sheet.Range("CMRF3") <> "" Then newWorkBook.sheets(1).cells(ROW, 8).value = pole.sheet.Range("CMRF3")
+        If pole.njunsTicket <> "" Then newWorkBook.sheets(1).cells(row, 1).value = pole.njunsTicket
+        If pole.address <> "" Then newWorkBook.sheets(1).cells(row, 2).value = pole.address
+        If pole.existingCEID <> "" Then newWorkBook.sheets(1).cells(row, 3).value = pole.existingCEID
+        If pole.location <> "" Then newWorkBook.sheets(1).cells(row, 4).value = pole.location
+        If pole.poleNumber <> "" Then newWorkBook.sheets(1).cells(row, 5).value = "M1P" & pole.poleNumber
+        If pole.sheet.Range("CMRF1") <> "" Then newWorkBook.sheets(1).cells(row, 6).value = pole.sheet.Range("CMRF1")
+        If pole.sheet.Range("CMRF2") <> "" Then newWorkBook.sheets(1).cells(row, 7).value = pole.sheet.Range("CMRF2")
+        If pole.sheet.Range("CMRF3") <> "" Then newWorkBook.sheets(1).cells(row, 8).value = pole.sheet.Range("CMRF3")
                 
         Dim cell As Range
         For i = 1 To 8
             Set cell = pole.sheet.Range("COMM" & i)
             If Not InStr(cell, "COMM #") > 0 Then
-                Dim heights As Scripting.Dictionary: Set heights = New Scripting.Dictionary
-                Dim modifications As Scripting.Dictionary: Set modifications = New Scripting.Dictionary
+                Dim heights As scripting.Dictionary: Set heights = New scripting.Dictionary
+                Dim modifications As scripting.Dictionary: Set modifications = New scripting.Dictionary
                 
                 If Not cmrfOwners.exists(cell.value) Then
                     If cmrfOwners.count < 6 Then newWorkBook.sheets(1).cells(2, 9 + (cmrfOwners.count * 2)) = cell.value
@@ -91,13 +91,13 @@ Sub exportCMRF(Optional ignoreMessage As Boolean)
                         End If
                     Next j
                     
-                    If heights.count > 0 Then newWorkBook.sheets(1).cells(ROW, 9 + (cmrfSlot * 2)) = Utilities.JoinCollection(heights, vbLf)
-                    If modifications.count > 0 And Utilities.JoinCollection(heights, vbLf) <> Utilities.JoinCollection(modifications, vbLf) Then newWorkBook.sheets(1).cells(ROW, 10 + (cmrfSlot * 2)) = Utilities.JoinCollection(modifications, vbLf)
+                    If heights.count > 0 Then newWorkBook.sheets(1).cells(row, 9 + (cmrfSlot * 2)) = Utilities.JoinCollection(heights, vbLf)
+                    If modifications.count > 0 And Utilities.JoinCollection(heights, vbLf) <> Utilities.JoinCollection(modifications, vbLf) Then newWorkBook.sheets(1).cells(row, 10 + (cmrfSlot * 2)) = Utilities.JoinCollection(modifications, vbLf)
                 End If
             End If
         Next i
         
-        ROW = ROW + 1
+        row = row + 1
     Next pole
     
     With newWorkBook.sheets(1).UsedRange
@@ -107,12 +107,12 @@ Sub exportCMRF(Optional ignoreMessage As Boolean)
     
     newWorkBook.sheets(1).PageSetup.LeftHeader = "Notification: " & project.notification & vbLf & "Permit: " & project.Permit & vbLf & "Date: " & Date & vbLf & "New Attacher: " & project.applicant
     
-    lastRow = newWorkBook.sheets(1).cells.Find("*", searchorder:=xlByRows, searchdirection:=xlPrevious).ROW
-    lastCol = newWorkBook.sheets(1).cells.Find("*", searchorder:=xlByColumns, searchdirection:=xlPrevious).column
+    lastRow = newWorkBook.sheets(1).cells.Find("*", searchorder:=xlByRows, searchdirection:=xlPrevious).row
+    lastCol = newWorkBook.sheets(1).cells.Find("*", searchorder:=xlByColumns, searchdirection:=xlPrevious).Column
     
     For Each cell In newWorkBook.sheets(1).Rows(2).cells
         If InStr(cell.value, "COMM #") > 0 Then
-            lastCol = cell.column - 1
+            lastCol = cell.Column - 1
             Exit For
         End If
     Next cell
@@ -134,7 +134,7 @@ Sub exportCMRF(Optional ignoreMessage As Boolean)
     newWorkBook.sheets(1).Range(newWorkBook.sheets(1).cells(1, 9), newWorkBook.sheets(1).cells(1, lastCol)).Merge
     
     Dim dataRange As Range
-    Set dataRange = newWorkBook.sheets(1).Range("A4:A" & newWorkBook.sheets(1).cells(newWorkBook.sheets(1).Rows.count, "A").End(xlUp).ROW)
+    Set dataRange = newWorkBook.sheets(1).Range("A4:A" & newWorkBook.sheets(1).cells(newWorkBook.sheets(1).Rows.count, "A").End(xlUp).row)
     dataRange.Columns.ColumnWidth = 200
     dataRange.Columns.AutoFit
     dataRange.Columns.AutoFit
@@ -228,29 +228,29 @@ Sub exportSS(Optional ignoreMessage As Boolean)
     newWorkBook.sheets(1).cells(5, 30) = Date
     
     Dim pole As pole
-    Dim ROW As Integer: ROW = 11
+    Dim row As Integer: row = 11
     For Each pole In project.poles
-        newWorkBook.sheets(1).cells(ROW, 3).value = pole.poleNumber
-        newWorkBook.sheets(1).cells(ROW, 5).value = pole.existingCEID
+        newWorkBook.sheets(1).cells(row, 3).value = pole.poleNumber
+        newWorkBook.sheets(1).cells(row, 5).value = pole.existingCEID
         
-        newWorkBook.sheets(1).cells(ROW, 9).value = pole.sheet.Range("SUMSHEET1")
-        newWorkBook.sheets(1).cells(ROW, 10).value = pole.sheet.Range("SUMSHEET2")
-        newWorkBook.sheets(1).cells(ROW, 11).value = pole.sheet.Range("SUMSHEET3")
-        newWorkBook.sheets(1).cells(ROW, 12).value = pole.sheet.Range("SUMSHEET4")
-        newWorkBook.sheets(1).cells(ROW, 13).value = pole.sheet.Range("SUMSHEET5")
-        newWorkBook.sheets(1).cells(ROW, 14).value = pole.sheet.Range("SUMSHEET6")
-        newWorkBook.sheets(1).cells(ROW, 15).value = pole.sheet.Range("SUMSHEET7")
-        newWorkBook.sheets(1).cells(ROW, 16).value = pole.sheet.Range("SUMSHEET8")
-        newWorkBook.sheets(1).cells(ROW, 17).value = pole.sheet.Range("SUMSHEET9")
-        newWorkBook.sheets(1).cells(ROW, 18).value = pole.sheet.Range("SUMSHEET10")
-        newWorkBook.sheets(1).cells(ROW, 19).value = pole.sheet.Range("SUMSHEET14")
+        newWorkBook.sheets(1).cells(row, 9).value = pole.sheet.Range("SUMSHEET1")
+        newWorkBook.sheets(1).cells(row, 10).value = pole.sheet.Range("SUMSHEET2")
+        newWorkBook.sheets(1).cells(row, 11).value = pole.sheet.Range("SUMSHEET3")
+        newWorkBook.sheets(1).cells(row, 12).value = pole.sheet.Range("SUMSHEET4")
+        newWorkBook.sheets(1).cells(row, 13).value = pole.sheet.Range("SUMSHEET5")
+        newWorkBook.sheets(1).cells(row, 14).value = pole.sheet.Range("SUMSHEET6")
+        newWorkBook.sheets(1).cells(row, 15).value = pole.sheet.Range("SUMSHEET7")
+        newWorkBook.sheets(1).cells(row, 16).value = pole.sheet.Range("SUMSHEET8")
+        newWorkBook.sheets(1).cells(row, 17).value = pole.sheet.Range("SUMSHEET9")
+        newWorkBook.sheets(1).cells(row, 18).value = pole.sheet.Range("SUMSHEET10")
+        newWorkBook.sheets(1).cells(row, 19).value = pole.sheet.Range("SUMSHEET14")
         
-        newWorkBook.sheets(1).cells(ROW, 38).value = IIf(pole.sheet.Range("SUMSHEET11") <> "-", pole.sheet.Range("SUMSHEET11"), "N/A")
-        newWorkBook.sheets(1).cells(ROW, 39).value = IIf(pole.sheet.Range("SUMSHEET12") <> "-", pole.sheet.Range("SUMSHEET12"), "N/A")
-        newWorkBook.sheets(1).cells(ROW, 40).value = IIf(pole.location <> "", pole.location, "N/A")
-        newWorkBook.sheets(1).cells(ROW, 41).value = pole.sheet.Range("SUMSHEET13")
+        newWorkBook.sheets(1).cells(row, 38).value = IIf(pole.sheet.Range("SUMSHEET11") <> "-", pole.sheet.Range("SUMSHEET11"), "N/A")
+        newWorkBook.sheets(1).cells(row, 39).value = IIf(pole.sheet.Range("SUMSHEET12") <> "-", pole.sheet.Range("SUMSHEET12"), "N/A")
+        newWorkBook.sheets(1).cells(row, 40).value = IIf(pole.location <> "", pole.location, "N/A")
+        newWorkBook.sheets(1).cells(row, 41).value = pole.sheet.Range("SUMSHEET13")
         
-        ROW = ROW + 1
+        row = row + 1
     Next pole
     
     newWorkBook.SaveAs fileSaveName
@@ -298,7 +298,7 @@ Sub exportCS(Optional ignoreMessage As Boolean)
     
     Const hourlyCost = 68.63
     
-    Dim mkrCosts As Scripting.Dictionary: Set mkrCosts = New Scripting.Dictionary
+    Dim mkrCosts As scripting.Dictionary: Set mkrCosts = New scripting.Dictionary
     mkrCosts("Basic Make Ready Work Order") = Round(2.46 * hourlyCost, 2)
     mkrCosts("Secondary Pole") = Round(2.25 * hourlyCost, 2)
     mkrCosts("Single Phase Pole") = Round(3.45 * hourlyCost, 2)
@@ -310,22 +310,22 @@ Sub exportCS(Optional ignoreMessage As Boolean)
     mkrCosts("New/Midspan Pole") = Round(3 * hourlyCost, 2)
     
     Dim pole As pole
-    Dim ROW As Integer: ROW = 6
+    Dim row As Integer: row = 6
     For Each pole In project.poles
         If pole.location <> "" Then
-            newWorkBook.sheets(1).cells(ROW, 1).value = pole.location
+            newWorkBook.sheets(1).cells(row, 1).value = pole.location
             Dim alt2 As Boolean: alt2 = False
             Dim alt3 As Boolean: alt3 = False
             
             alt2 = pole.sheet.Range("SUMSHEET3") Or (InStr(pole.sheet.Range("SUMSHEET11"), "2") > 0)
             alt3 = pole.sheet.Range("SUMSHEET6") Or (InStr(pole.sheet.Range("SUMSHEET11"), "3") > 0)
-            newWorkBook.sheets(1).cells(ROW, 2).value = IIf(alt2 And alt3, "ALT 2 AND 3", IIf(alt2, "ALT 2", IIf(alt3, "ALT 3", "")))
+            newWorkBook.sheets(1).cells(row, 2).value = IIf(alt2 And alt3, "ALT 2 AND 3", IIf(alt2, "ALT 2", IIf(alt3, "ALT 3", "")))
             
             Set results = determineEngineeringCost(pole)
-            newWorkBook.sheets(1).cells(ROW, 3).value = results(1)
-            newWorkBook.sheets(1).cells(ROW, 4).value = "$" & results(2)
+            newWorkBook.sheets(1).cells(row, 3).value = results(1)
+            newWorkBook.sheets(1).cells(row, 4).value = "$" & results(2)
             
-            Set cell = newWorkBook.sheets(1).cells(ROW, 1)
+            Set cell = newWorkBook.sheets(1).cells(row, 1)
             Set targetRange = cell.Resize(1, 4)
             With targetRange.Borders
                 .LineStyle = xlContinuous
@@ -333,7 +333,7 @@ Sub exportCS(Optional ignoreMessage As Boolean)
                 .ColorIndex = xlAutomatic
             End With
             
-            ROW = ROW + 1
+            row = row + 1
         End If
     Next pole
     
@@ -355,7 +355,7 @@ End Sub
 Public Function determineEngineeringCost(pole As pole) As Collection
     Const hourlyCost = 68.63
     
-    Dim mkrCosts As Scripting.Dictionary: Set mkrCosts = New Scripting.Dictionary
+    Dim mkrCosts As scripting.Dictionary: Set mkrCosts = New scripting.Dictionary
     mkrCosts("Basic Make Ready Work Order") = Round(2.46 * hourlyCost, 2)
     mkrCosts("Secondary Pole") = Round(2.25 * hourlyCost, 2)
     mkrCosts("Single Phase Pole") = Round(3.45 * hourlyCost, 2)
@@ -403,3 +403,5 @@ Sub ExportPDF(ws As Worksheet, pdfPath As String)
         IgnorePrintAreas:=False, _
         OpenAfterPublish:=False
 End Sub
+
+
