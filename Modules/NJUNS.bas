@@ -2,8 +2,8 @@ Attribute VB_Name = "NJUNS"
 Public Sub createNJUNS()
         Call LogMessage.SendLogMessage("createNJUNS")
         
-        Set sheet = Application.ActiveSheet
-        If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
+        Set Sheet = Application.ActiveSheet
+        If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
             MsgBox "You need to have a pole detail sheet active to run this script."
             Exit Sub
         End If
