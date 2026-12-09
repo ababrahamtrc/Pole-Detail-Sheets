@@ -44,7 +44,7 @@ Public Sub ExportAllNJUNS()
     njunsSheets.Add "PT", New Collection
     
     Dim pole As pole
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     For Each pole In project.poles
         If Utilities.OnlyNumbers(pole.njunsTicket) = -1 And pole.NJUNS <> "" Then
             If InStr(pole.njunsTicket, "NOTIFY") > 0 Then njunsSheets("NOTIFY").Add pole
@@ -126,14 +126,14 @@ Public Sub ExportSingleNJUNS()
         contactEmail = """holly.webb@cmsenergy.com"""
     End If
     
-    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
-    If Not Utilities.IsPDS(sheet) Then
+    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
+    If Not Utilities.IsPDS(Sheet) Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
     
     Dim pole As pole: Set pole = New pole
-    Call pole.extractFromSheet(sheet)
+    Call pole.extractFromSheet(Sheet)
     
     If Utilities.OnlyNumbers(pole.njunsTicket) = -1 And pole.NJUNS <> "" Then
         Dim result As VbMsgBoxResult
@@ -309,8 +309,8 @@ Private Function checkCodes() As Boolean
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     If controlWs.Range("NJUNSCODES").value = "" Then Call NJUNSCodes.generateNJUNSCodes
     Dim codeRange As Range: Set codeRange = controlWs.Range("NJUNSCODES").EntireColumn
-    lastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
-    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(lastRow, controlWs.Range("NJUNSCODES").Column))
+    LastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
+    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(LastRow, controlWs.Range("NJUNSCODES").Column))
     
     Dim cell As Range
     For Each cell In codeRange
@@ -331,8 +331,8 @@ Private Function getSheetNJUNSCode(project As project, pole As pole, Optional pr
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     If controlWs.Range("NJUNSCODES").value = "" Then Call NJUNSCodes.generateNJUNSCodes
     Dim codeRange As Range: Set codeRange = controlWs.Range("NJUNSCODES").EntireColumn
-    lastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
-    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(lastRow, controlWs.Range("NJUNSCODES").Column))
+    LastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
+    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(LastRow, controlWs.Range("NJUNSCODES").Column))
     
     If pole.njunsSteps.count = 0 Then
         Exit Function
@@ -520,8 +520,8 @@ Private Function getDuplicateSheetNJUNSCode(project As project, pole As pole) As
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     If controlWs.Range("NJUNSCODES").value = "" Then Call NJUNSCodes.generateNJUNSCodes
     Dim codeRange As Range: Set codeRange = controlWs.Range("NJUNSCODES").EntireColumn
-    lastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
-    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(lastRow, controlWs.Range("NJUNSCODES").Column))
+    LastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
+    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(LastRow, controlWs.Range("NJUNSCODES").Column))
     
     If pole.njunsSteps.count = 0 Then
         Exit Function
@@ -621,8 +621,8 @@ Private Function getAlmostDuplicateSheetNJUNSCode(project As project, pole As po
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     If controlWs.Range("NJUNSCODES").value = "" Then Call NJUNSCodes.generateNJUNSCodes
     Dim codeRange As Range: Set codeRange = controlWs.Range("NJUNSCODES").EntireColumn
-    lastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
-    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(lastRow, controlWs.Range("NJUNSCODES").Column))
+    LastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
+    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(LastRow, controlWs.Range("NJUNSCODES").Column))
     
     If pole.njunsSteps.count = 0 Then
         Exit Function
@@ -758,8 +758,8 @@ End Function
 Private Function findNJUNSCode(ByVal company As String) As String
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     Dim codeRange As Range: Set codeRange = controlWs.Range("NJUNSCODES").EntireColumn
-    lastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
-    Set codeRange = controlWs.Range(controlWs.cells(controlWs.Range("NJUNSCODES").row, controlWs.Range("NJUNSCODES").Column), controlWs.cells(lastRow, controlWs.Range("NJUNSCODES").Column))
+    LastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
+    Set codeRange = controlWs.Range(controlWs.cells(controlWs.Range("NJUNSCODES").row, controlWs.Range("NJUNSCODES").Column), controlWs.cells(LastRow, controlWs.Range("NJUNSCODES").Column))
 
     company = UCase(Replace(company, " ", ""))
     company = Replace(company, ":", "")
@@ -806,7 +806,7 @@ Public Sub ExportUpdateAllNJUNS()
     njunsSheets.Add "PT", New Collection
     
     Dim pole As pole
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     For Each pole In project.poles
         If Utilities.OnlyNumbers(pole.njunsTicket) <> -1 Then
             If InStr(pole.njunsTicket, "NOTIFY") > 0 Then njunsSheets("NOTIFY").Add pole
@@ -845,8 +845,8 @@ Private Function getUpdateSheetNJUNSCode(project As project, pole As pole) As St
     Dim controlWs As Worksheet: Set controlWs = ThisWorkbook.sheets("Control")
     If controlWs.Range("NJUNSCODES").value = "" Then Call NJUNSCodes.generateNJUNSCodes
     Dim codeRange As Range: Set codeRange = controlWs.Range("NJUNSCODES").EntireColumn
-    lastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
-    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(lastRow, controlWs.Range("NJUNSCODES").Column))
+    LastRow = controlWs.cells(controlWs.Rows.count, controlWs.Range("NJUNSCODES").Column).End(xlUp).row
+    Set codeRange = controlWs.Range(controlWs.cells(3, controlWs.Range("NJUNSCODES").Column), controlWs.cells(LastRow, controlWs.Range("NJUNSCODES").Column))
     
     If pole.njunsSteps.count = 0 Then
         Exit Function
