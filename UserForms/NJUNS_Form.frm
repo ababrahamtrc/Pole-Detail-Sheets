@@ -31,7 +31,7 @@ Private Bracket As Collection
 Private InstallAnchor As Collection
 Private reasonForMovement As Collection
 Private reasonForAnchorMovement As Collection
-Private sheet As Worksheet
+Private Sheet As Worksheet
 
 Private comms As Collection
 Private ticketType As String
@@ -232,7 +232,7 @@ Sub Initialize()
         reasonForAnchorMovement(i).ListIndex = 0
     Next i
     
-    Set sheet = Application.ActiveSheet()
+    Set Sheet = Application.ActiveSheet()
     Set comms = New Collection
     
     Call InitComms
@@ -242,14 +242,14 @@ Private Sub InitComms()
     On Error Resume Next
 
     Dim pole As pole: Set pole = New pole
-    Call pole.extractFromSheet(sheet)
+    Call pole.extractFromSheet(Sheet)
 
-    If Not sheet.Range("CEPOLE") Is Nothing Then
-        If sheet.Range("CEPOLE").value = True Then
+    If Not Sheet.Range("CEPOLE") Is Nothing Then
+        If Sheet.Range("CEPOLE").value = True Then
             TextBox1.value = "Consumers Energy"
         Else
-            If Not sheet.Range("OTHERPOLEOWNER") Is Nothing Then
-                TextBox1.value = sheet.Range("OTHERPOLEOWNER").value
+            If Not Sheet.Range("OTHERPOLEOWNER") Is Nothing Then
+                TextBox1.value = Sheet.Range("OTHERPOLEOWNER").value
             Else
                 TextBox1.value = "Unknown"
             End If
@@ -265,11 +265,11 @@ Private Sub InitComms()
     Dim commCount As Integer: commCount = 0
     For i = 1 To 8
         If commCount > 8 Then Exit For
-        If Not sheet.Range("COMM" & i) Is Nothing Then
-            If sheet.Range("COMM" & i).value <> "COMM #" & i Then
+        If Not Sheet.Range("COMM" & i) Is Nothing Then
+            If Sheet.Range("COMM" & i).value <> "COMM #" & i Then
                 For j = 0 To 7
                     If commCount > 8 Then Exit For
-                    modificationString = sheet.Range("COMM" & i).offSet(2 + (j * 2), 0).offSet(0, 1)
+                    modificationString = Sheet.Range("COMM" & i).offSet(2 + (j * 2), 0).offSet(0, 1)
                     If Len(modificationString) > 0 Then
                         If Not IsNumeric(Left(modificationString, 1)) Then
                             modificationString = ""
@@ -283,7 +283,7 @@ Private Sub InitComms()
                     If j = 0 Or modificationString <> "" Then
                         commCount = commCount + 1
                         modifications(commCount).value = modificationString
-                        companies(commCount).value = sheet.Range("COMM" & i).value
+                        companies(commCount).value = Sheet.Range("COMM" & i).value
                         
                         Dim anchorDistance As String: anchorDistance = ""
                         For Each anchor In pole.anchors
@@ -300,7 +300,7 @@ Private Sub InitComms()
                         Next anchor
                         If anchorDistance <> "" Then dgaprevious(i).text = anchorDistance
                         
-                        heights(commCount).value = Utilities.inchesToFeetInches(Utilities.convertToInches(sheet.Range("COMM" & i).offSet(2 + (j * 2), 0)))
+                        heights(commCount).value = Utilities.inchesToFeetInches(Utilities.convertToInches(Sheet.Range("COMM" & i).offSet(2 + (j * 2), 0)))
                         
                         If modifications(commCount).value = "" Then modifications(commCount).value = heights(commCount).value
                     End If
@@ -444,8 +444,8 @@ Private Sub CommandButton1_Click()
     DataObj.SetText NJUNSStringCondensed
     DataObj.PutInClipboard
     
-    If Not sheet.Range("NJUNS") Is Nothing Then
-        If Trim(sheet.Range("NJUNS").value) = "" Then sheet.Range("NJUNS").value = NJUNSStringCondensed
+    If Not Sheet.Range("NJUNS") Is Nothing Then
+        If Trim(Sheet.Range("NJUNS").value) = "" Then Sheet.Range("NJUNS").value = NJUNSStringCondensed
     End If
     
     MsgBox NJUNSStringCondensed
@@ -499,8 +499,8 @@ Private Sub CommandButton2_Click()
     DataObj.SetText NJUNSStringCondensed
     DataObj.PutInClipboard
     
-    If Not sheet.Range("NJUNS") Is Nothing Then
-        If Trim(sheet.Range("NJUNS").value) = "" Then sheet.Range("NJUNS").value = NJUNSStringCondensed
+    If Not Sheet.Range("NJUNS") Is Nothing Then
+        If Trim(Sheet.Range("NJUNS").value) = "" Then Sheet.Range("NJUNS").value = NJUNSStringCondensed
     End If
     
     MsgBox NJUNSStringCondensed
@@ -522,8 +522,8 @@ Private Sub CommandButton3_click()
     DataObj.SetText NJUNSString
     DataObj.PutInClipboard
     
-    If Not sheet.Range("NJUNS") Is Nothing Then
-        If Trim(sheet.Range("NJUNS").value) = "" Then sheet.Range("NJUNS").value = NJUNSString
+    If Not Sheet.Range("NJUNS") Is Nothing Then
+        If Trim(Sheet.Range("NJUNS").value) = "" Then Sheet.Range("NJUNS").value = NJUNSString
     End If
     
     MsgBox NJUNSString
