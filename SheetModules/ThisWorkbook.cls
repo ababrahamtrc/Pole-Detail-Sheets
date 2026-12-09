@@ -77,13 +77,13 @@ Private Function Workbook_Hits(ByVal ws As Worksheet, ByVal target As Range, _
     Next item
 End Function
 
-Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
-    'modTreeROWSync.TROW_BeforeSave
-End Sub
-
 Private Sub Workbook_Open()
     Call UpdatePoleDetailSheets.CheckVersion(True)
-    modTreeROWSync.TROW_OnOpen
+    Call fixWorkbook
+End Sub
+
+Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    Call fixWorkbook
 End Sub
 
 Public Sub decideTabColor(sh As Worksheet)
@@ -115,6 +115,80 @@ Public Sub decideTabColor(sh As Worksheet)
         If sh.Tab.color <> False Then sh.Tab.color = False
     End If
     
+End Sub
+
+Public Sub fixWorkbook()
+    Call fixModuleNames
+    Call fixUpdateModule
+End Sub
+
+Public Sub fixUpdateModule()
+    On Error GoTo ErrorHandler
+    
+    Dim originalCode As Object
+    Dim updatedCode As Object
+    Dim originalText As String
+    Dim updatedText As String
+
+    If Environ$("USERNAME") = "aabraham" Then
+        Set originalCode = ThisWorkbook.VBProject.VBComponents("UpdatePoleDetailSheetsFixed").CodeModule
+        Set updatedCode = ThisWorkbook.VBProject.VBComponents("UpdatePoleDetailSheets").CodeModule
+    Else
+        Set originalCode = ThisWorkbook.VBProject.VBComponents("UpdatePoleDetailSheets").CodeModule
+        Set updatedCode = ThisWorkbook.VBProject.VBComponents("UpdatePoleDetailSheetsFixed").CodeModule
+    End If
+
+    If originalCode.CountOfLines > 0 Then
+        originalText = originalCode.lines(1, originalCode.CountOfLines)
+    End If
+
+    If updatedCode.CountOfLines > 0 Then
+        updatedText = updatedCode.lines(1, updatedCode.CountOfLines)
+    End If
+
+    If Environ$("USERNAME") = "aabraham" Then
+        updatedText = Replace(updatedText, "Private Sub ", "Private Sub Fixed")
+        updatedText = Replace(updatedText, "Public Sub ", "Public Sub Fixed")
+        updatedText = Replace(updatedText, "Private Function ", "Private Function Fixed")
+        updatedText = Replace(updatedText, "Public Function ", "Public Function Fixed")
+    Else
+        updatedText = Replace(updatedText, "Private Sub Fixed", "Private Sub ")
+        updatedText = Replace(updatedText, "Public Sub Fixed", "Public Sub ")
+        updatedText = Replace(updatedText, "Private Function Fixed", "Private Function ")
+        updatedText = Replace(updatedText, "Public Function Fixed", "Public Function ")
+    End If
+    
+    If Replace(Replace(originalText, vbCr, ""), vbLf, "") <> Replace(Replace(updatedText, vbCr, ""), vbLf, "") Then
+        If originalCode.CountOfLines > 0 Then
+            originalCode.DeleteLines 1, originalCode.CountOfLines
+        End If
+
+        If Len(updatedText) > 0 Then
+            originalCode.InsertLines 1, updatedText
+        End If
+    End If
+
+    On Error GoTo 0
+ErrorHandler:
+    Exit Sub
+End Sub
+
+Public Sub fixModuleNames()
+    Dim comp As Object
+    Dim oldName As String
+    Dim newName As String
+
+    On Error Resume Next
+
+    For Each comp In ThisWorkbook.VBProject.VBComponents
+        oldName = comp.name
+        If Right(oldName, 1) = "1" Then
+            newName = Left(oldName, Len(oldName) - 1)
+            comp.name = newName
+        End If
+    Next comp
+    
+    On Error GoTo 0
 End Sub
 
 Public Function RemoveParentheses(ByVal inputStr As String) As String
