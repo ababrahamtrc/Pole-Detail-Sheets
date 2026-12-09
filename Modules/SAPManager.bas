@@ -226,14 +226,14 @@ Public Sub fillSAPInfoFromPDS()
     Dim pole As pole
     For Each pole In project.poles
         If SAP.address = "" Then SAP.address = pole.address
-        If pole.Sheet.Range("MAINT").value <> "" Or pole.Sheet.Range("SUMSHEET5").value Then mainCount = maintCount + 1
+        If pole.sheet.Range("MAINT").value <> "" Or pole.sheet.Range("SUMSHEET5").value Then mainCount = maintCount + 1
         If pole.denied Then deniedCount = deniedCount + 1
         If Replace(UCase(pole.njunsTicket), "/", "") <> "NA" And pole.njunsTicket <> "" Then njunsCount = njunsCount + 1
         If pole.location <> "" Then
             locationCount = locationCount + 1
             If pole.treeWork Then treeWork = True
             If pole.ReplaceAnchor Or pole.InstallAnchor Or pole.ReplacePole Or pole.InstallPole Or pole.ReplaceRiser Or pole.RemoveAnchor Or pole.RemovePole Then missdigLocations.Add pole.location
-            If pole.Sheet.Range("SUMSHEET13").value Then stakedLocations.Add pole.location
+            If pole.sheet.Range("SUMSHEET13").value Then stakedLocations.Add pole.location
             If pole.outage Then outageLocations.Add pole.location
             If pole.ttc <> "" Then
                 If Not ttcLocations.exists(pole.ttc) Then Set ttcLocations(pole.ttc) = New Collection
@@ -914,12 +914,12 @@ Public Sub fillSAPInfoFromGIS()
         If townName <> "" Then
             SAP.twp = Trim(UCase(townName))
             If Trim(UCase(project.township)) <> SAP.twp Then
-                Dim Sheet As Worksheet
-                For Each Sheet In ThisWorkbook.sheets
-                    If Utilities.IsPDS(Sheet) Then
-                        If Utilities.RangeExists(Sheet, "TWP") Then Sheet.Range("TWP") = SAP.twp
+                Dim sheet As Worksheet
+                For Each sheet In ThisWorkbook.sheets
+                    If Utilities.IsPDS(sheet) Then
+                        If Utilities.RangeExists(sheet, "TWP") Then sheet.Range("TWP") = SAP.twp
                     End If
-                Next Sheet
+                Next sheet
             End If
         End If
     End If
