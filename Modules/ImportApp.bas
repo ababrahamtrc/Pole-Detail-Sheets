@@ -46,7 +46,7 @@ Sub ImportApplication()
         End If
     Next i
     
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     Dim sheetName As String
     Dim cell As Variant
     
@@ -57,57 +57,57 @@ Sub ImportApplication()
         toPoleSheetName = CStr(applicationWs.cells(i, applicationWsHeaders("TO POLE")))
         Dim added As Boolean
         If SheetExists(sheetName) Then
-            Set sheet = Utilities.GetPDS(sheetName)
+            Set Sheet = Utilities.GetPDS(sheetName)
         
             If applicationWsHeaders.exists("PROPOSED ATT. HEIGHT") Then
-                sheet.Range("PROPOSEDHEIGHT").value = CleanFeetInches(applicationWs.cells(i, applicationWsHeaders("PROPOSED ATT. HEIGHT")))
+                Sheet.Range("PROPOSEDHEIGHT").value = CleanFeetInches(applicationWs.cells(i, applicationWsHeaders("PROPOSED ATT. HEIGHT")))
             End If
             If (applicationWsHeaders.exists("OL ATT. HEIGHT")) Then
                 If UCase(applicationWs.cells(i, applicationWsHeaders("OL ATT. HEIGHT")).value) <> "NA" And UCase(applicationWs.cells(i, applicationWsHeaders("OL ATT. HEIGHT")).value) <> "N/A" And Trim(applicationWs.cells(i, applicationWsHeaders("OL ATT. HEIGHT")).value) <> "" Then
-                    sheet.Range("PROPOSEDHEIGHT").value = sheet.Range("PROPOSEDHEIGHT").value & " OL"
+                    Sheet.Range("PROPOSEDHEIGHT").value = Sheet.Range("PROPOSEDHEIGHT").value & " OL"
                 End If
             End If
             If (applicationWsHeaders.exists("GUY SIZE")) Then
                 If (UCase(applicationWs.cells(i, applicationWsHeaders("GUY SIZE"))) <> "NA" And UCase(applicationWs.cells(i, applicationWsHeaders("GUY SIZE"))) <> "N/A") Then
-                    sheet.Range("NEWAPPSIZE").value = applicationWs.cells(i, applicationWsHeaders("GUY SIZE"))
+                    Sheet.Range("NEWAPPSIZE").value = applicationWs.cells(i, applicationWsHeaders("GUY SIZE"))
                 End If
             End If
             If (applicationWsHeaders.exists("GUY LEAD")) Then
                 If (UCase(applicationWs.cells(i, applicationWsHeaders("GUY LEAD"))) <> "NA" And UCase(applicationWs.cells(i, applicationWsHeaders("GUY LEAD"))) <> "N/A") Then
-                    sheet.Range("NEWAPPLEAD").value = applicationWs.cells(i, applicationWsHeaders("GUY LEAD"))
+                    Sheet.Range("NEWAPPLEAD").value = applicationWs.cells(i, applicationWsHeaders("GUY LEAD"))
                 End If
             End If
             If (applicationWsHeaders.exists("GUY DIRECTION")) Then
                 If (UCase(applicationWs.cells(i, applicationWsHeaders("GUY DIRECTION"))) <> "NA" And UCase(applicationWs.cells(i, applicationWsHeaders("GUY DIRECTION"))) <> "N/A") Then
-                    sheet.Range("NEWAPPDIR").value = applicationWs.cells(i, applicationWsHeaders("GUY DIRECTION"))
+                    Sheet.Range("NEWAPPDIR").value = applicationWs.cells(i, applicationWsHeaders("GUY DIRECTION"))
                 End If
             End If
             
             If applicationWsHeaders.exists("EXISTING DIAMETER") Then
-                sheet.Range("EXISTINGDIAMETER").value = applicationWs.cells(i, applicationWsHeaders("EXISTING DIAMETER"))
+                Sheet.Range("EXISTINGDIAMETER").value = applicationWs.cells(i, applicationWsHeaders("EXISTING DIAMETER"))
             End If
             If applicationWsHeaders.exists("DIAMETER") Then
-                sheet.Range("PROPOSEDDIAMETER").value = applicationWs.cells(i, applicationWsHeaders("DIAMETER"))
+                Sheet.Range("PROPOSEDDIAMETER").value = applicationWs.cells(i, applicationWsHeaders("DIAMETER"))
             End If
             
             If applicationWsHeaders.exists("ADDITIONAL SPANS") Then
                 If applicationWs.cells(i, applicationWsHeaders("ADDITIONAL SPANS")).value <> "" Then
-                    If InStr(sheet.Range("NOTES").value, "ADDITIONAL SPANS: " & applicationWs.cells(i, applicationWsHeaders("ADDITIONAL SPANS"))) = 0 Then
-                        If sheet.Range("NOTES").value <> "" Then
-                            sheet.Range("NOTES").value = sheet.Range("NOTES").value & vbLf
+                    If InStr(Sheet.Range("NOTES").value, "ADDITIONAL SPANS: " & applicationWs.cells(i, applicationWsHeaders("ADDITIONAL SPANS"))) = 0 Then
+                        If Sheet.Range("NOTES").value <> "" Then
+                            Sheet.Range("NOTES").value = Sheet.Range("NOTES").value & vbLf
                         End If
-                        sheet.Range("NOTES").value = sheet.Range("NOTES").value & "ADDITIONAL SPANS: " & applicationWs.cells(i, applicationWsHeaders("ADDITIONAL SPANS"))
+                        Sheet.Range("NOTES").value = Sheet.Range("NOTES").value & "ADDITIONAL SPANS: " & applicationWs.cells(i, applicationWsHeaders("ADDITIONAL SPANS"))
                     End If
                 End If
             End If
             
             If applicationWsHeaders.exists("COMMENTS") Then
                 If applicationWs.cells(i, applicationWsHeaders("COMMENTS")).value <> "" Then
-                    If InStr(sheet.Range("NOTES").value, applicationWs.cells(i, applicationWsHeaders("COMMENTS"))) = 0 Then
-                        If sheet.Range("NOTES").value <> "" Then
-                            sheet.Range("NOTES").value = sheet.Range("NOTES").value & vbLf
+                    If InStr(Sheet.Range("NOTES").value, applicationWs.cells(i, applicationWsHeaders("COMMENTS"))) = 0 Then
+                        If Sheet.Range("NOTES").value <> "" Then
+                            Sheet.Range("NOTES").value = Sheet.Range("NOTES").value & vbLf
                         End If
-                        sheet.Range("NOTES").value = sheet.Range("NOTES").value & "APPLICANT COMMENTS: " & applicationWs.cells(i, applicationWsHeaders("COMMENTS"))
+                        Sheet.Range("NOTES").value = Sheet.Range("NOTES").value & "APPLICANT COMMENTS: " & applicationWs.cells(i, applicationWsHeaders("COMMENTS"))
                     End If
                 End If
             End If
@@ -116,11 +116,11 @@ Sub ImportApplication()
                 If sheetName = CStr(applicationWs.cells(j, applicationWsHeaders("TO POLE"))) Then
                     fromPoleSheetName = CStr(applicationWs.cells(j, applicationWsHeaders("POLE NUMBER")))
                     For k = 1 To 12
-                        If Utilities.RangeExists(sheet, "TOPOLE" & k) Then
-                            fromPoleNumber = ThisWorkbook.RemoveParentheses(sheet.Range("TOPOLE" & k).value)
+                        If Utilities.RangeExists(Sheet, "TOPOLE" & k) Then
+                            fromPoleNumber = ThisWorkbook.RemoveParentheses(Sheet.Range("TOPOLE" & k).value)
                             If CStr(fromPoleNumber) = CStr(fromPoleSheetName) Then
-                                sheet.Range("TOPOLE" & k).offSet(1, 0).value = CleanFeetInches(applicationWs.cells(j, applicationWsHeaders("MIDSPAN")))
-                                sheet.Range("TOPOLE" & k).offSet(2, 0).value = applicationWs.cells(j, applicationWsHeaders("TENSION"))
+                                Sheet.Range("TOPOLE" & k).offSet(1, 0).value = CleanFeetInches(applicationWs.cells(j, applicationWsHeaders("MIDSPAN")))
+                                Sheet.Range("TOPOLE" & k).offSet(2, 0).value = applicationWs.cells(j, applicationWsHeaders("TENSION"))
                                 Exit For
                             End If
                         Else
@@ -132,11 +132,11 @@ Sub ImportApplication()
             
             added = False
             For j = 1 To 12
-                If Utilities.RangeExists(sheet, "TOPOLE" & j) Then
-                    toPoleNumber = ThisWorkbook.RemoveParentheses(sheet.Range("TOPOLE" & j).value)
+                If Utilities.RangeExists(Sheet, "TOPOLE" & j) Then
+                    toPoleNumber = ThisWorkbook.RemoveParentheses(Sheet.Range("TOPOLE" & j).value)
                     If CStr(toPoleNumber) = CStr(toPoleSheetName) Then
-                        sheet.Range("TOPOLE" & j).offSet(1, 0).value = CleanFeetInches(applicationWs.cells(i, applicationWsHeaders("MIDSPAN")))
-                        sheet.Range("TOPOLE" & j).offSet(2, 0).value = applicationWs.cells(i, applicationWsHeaders("TENSION"))
+                        Sheet.Range("TOPOLE" & j).offSet(1, 0).value = CleanFeetInches(applicationWs.cells(i, applicationWsHeaders("MIDSPAN")))
+                        Sheet.Range("TOPOLE" & j).offSet(2, 0).value = applicationWs.cells(i, applicationWsHeaders("TENSION"))
                         added = True
                         Exit For
                     End If
@@ -147,12 +147,12 @@ Sub ImportApplication()
             
             If Not added Then
                 For j = 1 To 12
-                    If Utilities.RangeExists(sheet, "TOPOLE" & j) Then
-                        toPoleNumber = ThisWorkbook.RemoveParentheses(sheet.Range("TOPOLE" & j).value)
-                        If sheet.Range("TOPOLE" & j).offSet(1, 0).value = "" Then
-                            If Not Utilities.SheetExists(CStr(toPoleNumber)) Or Not Utilities.RangeExists(sheet, "TOPOLE" & j + 1) Then
-                                sheet.Range("TOPOLE" & j).offSet(1, 0).value = CleanFeetInches(applicationWs.cells(i, applicationWsHeaders("MIDSPAN"))) & " (GUESS)"
-                                sheet.Range("TOPOLE" & j).offSet(2, 0).value = applicationWs.cells(i, applicationWsHeaders("TENSION"))
+                    If Utilities.RangeExists(Sheet, "TOPOLE" & j) Then
+                        toPoleNumber = ThisWorkbook.RemoveParentheses(Sheet.Range("TOPOLE" & j).value)
+                        If Sheet.Range("TOPOLE" & j).offSet(1, 0).value = "" Then
+                            If Not Utilities.SheetExists(CStr(toPoleNumber)) Or Not Utilities.RangeExists(Sheet, "TOPOLE" & j + 1) Then
+                                Sheet.Range("TOPOLE" & j).offSet(1, 0).value = CleanFeetInches(applicationWs.cells(i, applicationWsHeaders("MIDSPAN"))) & " (GUESS)"
+                                Sheet.Range("TOPOLE" & j).offSet(2, 0).value = applicationWs.cells(i, applicationWsHeaders("TENSION"))
                                 Exit For
                             End If
                         End If
@@ -174,28 +174,28 @@ Sub ImportApplication()
 End Sub
 
 Private Sub clearApp()
-    Dim sheet As Worksheet
-    For Each sheet In ThisWorkbook.sheets
-        If Utilities.IsPDS(sheet) Then
+    Dim Sheet As Worksheet
+    For Each Sheet In ThisWorkbook.sheets
+        If Utilities.IsPDS(Sheet) Then
             For i = 1 To 12
-                If Utilities.RangeExists(sheet, "TOPOLE" & i) Then
-                    sheet.Range("TOPOLE" & i).offSet(1, 0).value = ""
-                    sheet.Range("TOPOLE" & i).offSet(2, 0).value = ""
+                If Utilities.RangeExists(Sheet, "TOPOLE" & i) Then
+                    Sheet.Range("TOPOLE" & i).offSet(1, 0).value = ""
+                    Sheet.Range("TOPOLE" & i).offSet(2, 0).value = ""
                 Else
                     Exit For
                 End If
             Next i
-            sheet.Range("NEWAPPSIZE").value = ""
-            sheet.Range("NEWAPPSIZE").offSet(1, 0).value = ""
-            sheet.Range("NEWAPPLEAD").value = ""
-            sheet.Range("NEWAPPLEAD").offSet(1, 0).value = ""
-            sheet.Range("NEWAPPDIR").value = ""
-            sheet.Range("NEWAPPDIR").offSet(1, 0).value = ""
-            sheet.Range("PROPOSEDHEIGHT").value = ""
-            sheet.Range("PROPOSEDDIAMETER").value = ""
-            sheet.Range("EXISTINGDIAMETER").value = ""
+            Sheet.Range("NEWAPPSIZE").value = ""
+            Sheet.Range("NEWAPPSIZE").offSet(1, 0).value = ""
+            Sheet.Range("NEWAPPLEAD").value = ""
+            Sheet.Range("NEWAPPLEAD").offSet(1, 0).value = ""
+            Sheet.Range("NEWAPPDIR").value = ""
+            Sheet.Range("NEWAPPDIR").offSet(1, 0).value = ""
+            Sheet.Range("PROPOSEDHEIGHT").value = ""
+            Sheet.Range("PROPOSEDDIAMETER").value = ""
+            Sheet.Range("EXISTINGDIAMETER").value = ""
         End If
-    Next sheet
+    Next Sheet
 End Sub
 
 Private Function CleanFeetInches(inputStr As String) As String
