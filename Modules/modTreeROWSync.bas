@@ -14,36 +14,6 @@ Private Const KEY_COLUMN As Long = 20 ' T; hidden, outside the printed form.
 Private Const LINE_PREFIX As String = "_TRW_Line_"
 Private mBusy As Boolean
 
-Private Type LayoutInfo
-    FieldCol(1 To 14) As Long
-    FirstRow As Long
-    lastRow As Long
-    BlockHeight As Long
-End Type
-
-Private Type ApplicationState
-    Events As Boolean
-    Screen As Boolean
-End Type
-
-Private Type ProtectionState
-    WasProtected As Boolean
-    Drawings As Boolean
-    Contents As Boolean
-    Scenarios As Boolean
-    FormatCells As Boolean
-    FormatColumns As Boolean
-    FormatRows As Boolean
-    InsertColumns As Boolean
-    InsertRows As Boolean
-    InsertLinks As Boolean
-    DeleteColumns As Boolean
-    DeleteRows As Boolean
-    Sorting As Boolean
-    Filtering As Boolean
-    Pivots As Boolean
-End Type
-
 Public Property Get TROW_IsBusy() As Boolean
     TROW_IsBusy = mBusy
 End Property
@@ -179,14 +149,14 @@ Private Sub GetLayout(ByVal ws As Worksheet, ByRef layout As LayoutInfo)
     If n <> 14 Then Fail "Expected 14 tree-work fields on " & ws.name & "."
     Set r = ws.cells(top.row, layout.FieldCol(1)).MergeArea
     layout.FirstRow = r.row + r.Rows.count
-    layout.lastRow = bottom.MergeArea.row
+    layout.LastRow = bottom.MergeArea.row
     layout.BlockHeight = bottom.MergeArea.Rows.count
     If layout.BlockHeight <> 2 Then Fail "Expected two-row tree-work lines on " & ws.name & "."
-    If layout.lastRow < layout.FirstRow Then Fail "Invalid tree-work boundaries on " & ws.name & "."
-    If (layout.lastRow - layout.FirstRow) Mod layout.BlockHeight <> 0 Then
+    If layout.LastRow < layout.FirstRow Then Fail "Invalid tree-work boundaries on " & ws.name & "."
+    If (layout.LastRow - layout.FirstRow) Mod layout.BlockHeight <> 0 Then
         Fail "A partial tree-work line was found on " & ws.name & ". Restore complete two-row lines."
     End If
-    For rowNo = layout.FirstRow To layout.lastRow Step layout.BlockHeight
+    For rowNo = layout.FirstRow To layout.LastRow Step layout.BlockHeight
         For f = 1 To 14
             Set r = ws.cells(rowNo, layout.FieldCol(f)).MergeArea
             If r.row <> rowNo Or r.Rows.count <> layout.BlockHeight Then
@@ -302,16 +272,17 @@ End Sub
 Private Sub InsertBlock(ByVal ws As Worksheet, ByVal beforeRow As Long)
     ' Caller must have unlocked the worksheet. Copy complete lines, not individual merged cells.
     Dim layout As LayoutInfo, copyRow As Long, newLast As Long
+    Set layout = New LayoutInfo
     GetLayout ws, layout
-    copyRow = layout.lastRow
+    copyRow = layout.LastRow
     ws.Rows(beforeRow).Resize(layout.BlockHeight).Insert shift:=xlDown
     If beforeRow <= copyRow Then copyRow = copyRow + layout.BlockHeight
     ws.Rows(copyRow).Resize(layout.BlockHeight).Copy Destination:=ws.Rows(beforeRow)
     ClearBlock ws, layout, beforeRow
-    If beforeRow > layout.lastRow Then
+    If beforeRow > layout.LastRow Then
         newLast = beforeRow
     Else
-        newLast = layout.lastRow + layout.BlockHeight
+        newLast = layout.LastRow + layout.BlockHeight
     End If
     PutLocalName ws, "TROWEND", ws.cells(newLast, layout.FieldCol(1)), True
 End Sub
@@ -341,11 +312,13 @@ End Sub
 
 Private Sub ConfigureTemplate(ByVal ws As Worksheet)
     Dim layout As LayoutInfo, state As ProtectionState, rowNo As Long, message As String
+    Set layout = New LayoutInfo
+    Set state = New ProtectionState
     On Error GoTo Failed
     GetLayout ws, layout
     UnprotectForSync ws, state
     PutLocalName ws, "TROWSTART", ws.cells(layout.FirstRow - 1, 1), True
-    For rowNo = layout.FirstRow To layout.lastRow Step layout.BlockHeight
+    For rowNo = layout.FirstRow To layout.LastRow Step layout.BlockHeight
         FormatBlockInputs ws, layout, rowNo
     Next rowNo
     Relock ws, state
@@ -358,6 +331,8 @@ End Sub
 
 Private Sub NormalizePole(ByVal ws As Worksheet)
     Dim layout As LayoutInfo, state As ProtectionState, rowNo As Long
+    Set layout = New LayoutInfo
+    Set state = New ProtectionState
     Dim message As String, ignoredName As String
     On Error GoTo Failed
     GetLayout ws, layout
@@ -365,17 +340,17 @@ Private Sub NormalizePole(ByVal ws As Worksheet)
     ' Fixes the uploaded 12-span template's missing local TROWSTART without
     ' ever following the workbook-level TROWSTART name onto a different sheet.
     PutLocalName ws, "TROWSTART", ws.cells(layout.FirstRow - 1, 1), True
-    For rowNo = layout.lastRow - layout.BlockHeight To layout.FirstRow Step -layout.BlockHeight
+    For rowNo = layout.LastRow - layout.BlockHeight To layout.FirstRow Step -layout.BlockHeight
         If Not BlockHasData(ws, layout, rowNo) Then
             ws.Rows(rowNo).Resize(layout.BlockHeight).Delete shift:=xlUp
         End If
     Next rowNo
     GetLayout ws, layout
-    If BlockHasData(ws, layout, layout.lastRow) Then
-        InsertBlock ws, layout.lastRow + layout.BlockHeight
+    If BlockHasData(ws, layout, layout.LastRow) Then
+        InsertBlock ws, layout.LastRow + layout.BlockHeight
     End If
     GetLayout ws, layout
-    For rowNo = layout.FirstRow To layout.lastRow Step layout.BlockHeight
+    For rowNo = layout.FirstRow To layout.LastRow Step layout.BlockHeight
         FormatBlockInputs ws, layout, rowNo
         If BlockHasData(ws, layout, rowNo) Then
             ignoredName = LineNameAt(ws, rowNo, layout.FieldCol(1))
@@ -420,6 +395,7 @@ End Function
 
 Private Function ResolveKey(ByVal key As String, ByRef ws As Worksheet, ByRef r As Range) As Boolean
     Dim p As Long, layout As LayoutInfo
+    Set layout = New LayoutInfo
     p = InStr(1, key, "|", vbBinaryCompare)
     If p < 2 Then Exit Function
     Set ws = SheetByCode(Left$(key, p - 1))
@@ -429,7 +405,7 @@ Private Function ResolveKey(ByVal key As String, ByRef ws As Worksheet, ByRef r 
     If r Is Nothing Then Exit Function
     GetLayout ws, layout
     If r.Column <> layout.FieldCol(1) Then Exit Function
-    If r.row < layout.FirstRow Or r.row > layout.lastRow Then Exit Function
+    If r.row < layout.FirstRow Or r.row > layout.LastRow Then Exit Function
     If (r.row - layout.FirstRow) Mod layout.BlockHeight <> 0 Then Exit Function
     ResolveKey = True
 End Function
@@ -498,16 +474,16 @@ Private Function LastFormRow(ByVal form As Worksheet) As Long
 End Function
 
 Private Sub BackupForm(ByVal form As Worksheet)
-    Dim store As Worksheet, lastRow As Long, oldLast As Long
+    Dim store As Worksheet, LastRow As Long, oldLast As Long
     Set store = SheetByName(STORE_SHEET)
-    lastRow = LastFormRow(form)
+    LastRow = LastFormRow(form)
     oldLast = store.cells(store.Rows.count, 1).End(xlUp).row
     If oldLast >= 10 Then store.Range("A10:T" & CStr(oldLast)).ClearContents
     store.Range("A8").value2 = "Most recent pre-rebuild Tree ROW values; data starts below."
     store.Range("B5").value = Now
     store.Range("A9:T9").value2 = form.Range("A5:T5").value2
-    store.Range("A10").Resize(lastRow - FIRST_FORM_ROW + 1, KEY_COLUMN).value2 = _
-        form.cells(FIRST_FORM_ROW, 1).Resize(lastRow - FIRST_FORM_ROW + 1, KEY_COLUMN).value2
+    store.Range("A10").Resize(LastRow - FIRST_FORM_ROW + 1, KEY_COLUMN).value2 = _
+        form.cells(FIRST_FORM_ROW, 1).Resize(LastRow - FIRST_FORM_ROW + 1, KEY_COLUMN).value2
 End Sub
 
 Private Sub SizeForm(ByVal form As Worksheet, ByVal recordCount As Long)
@@ -529,8 +505,10 @@ End Sub
 
 Private Sub RebuildForm(Optional ByVal draftKey As String = "")
     Dim form As Worksheet, ws As Worksheet, layout As LayoutInfo, state As ProtectionState
+    Set layout = New LayoutInfo
+    Set state = New ProtectionState
     Dim records() As Variant, list As Collection, entry As Variant, r As Range
-    Dim rowNo As Long, f As Long, n As Long, i As Long, lastRow As Long
+    Dim rowNo As Long, f As Long, n As Long, i As Long, LastRow As Long
     Dim draftSheet As Worksheet, draftAnchor As Range, hasDraft As Boolean
     Dim nm As String, key As String, message As String
     If Len(draftKey) > 0 Then hasDraft = ResolveKey(draftKey, draftSheet, draftAnchor)
@@ -540,7 +518,7 @@ Private Sub RebuildForm(Optional ByVal draftKey As String = "")
     For Each ws In ThisWorkbook.Worksheets
         If IsPole(ws) Then
             GetLayout ws, layout
-            For rowNo = layout.FirstRow To layout.lastRow Step layout.BlockHeight
+            For rowNo = layout.FirstRow To layout.LastRow Step layout.BlockHeight
                 If BlockHasData(ws, layout, rowNo) Then
                     nm = LineNameAt(ws, rowNo, layout.FieldCol(1))
                     key = ws.CodeName & "|" & nm
@@ -566,22 +544,22 @@ Private Sub RebuildForm(Optional ByVal draftKey As String = "")
     On Error GoTo Failed
     UnprotectForSync form, state
     SizeForm form, n
-    lastRow = LastFormRow(form)
+    LastRow = LastFormRow(form)
     
-    form.Range("A6:T" & CStr(lastRow)).ClearContents
-    form.Range("A6:T" & CStr(lastRow)).Locked = True
+    form.Range("A6:T" & CStr(LastRow)).ClearContents
+    form.Range("A6:T" & CStr(LastRow)).Locked = True
     form.cells(5, KEY_COLUMN).value2 = "Internal line key - do not edit"
     form.Columns(KEY_COLUMN).Hidden = True
-    form.Range("B6:B" & CStr(lastRow)).NumberFormat = "General"
-    form.Range("C6:C" & CStr(lastRow)).NumberFormat = "0000000"
-    form.Range("E6:E" & CStr(lastRow)).NumberFormat = "0"
-    form.Range("F6:F" & CStr(lastRow)).NumberFormat = "0"
-    form.Range("J6:J" & CStr(lastRow)).NumberFormat = "mm-dd-yy"
-    form.Range("K6:K" & CStr(lastRow)).NumberFormat = "0"
-    form.Range("M6:N" & CStr(lastRow)).NumberFormat = "@"
-    form.Range("O6:P" & CStr(lastRow)).NumberFormat = "@"
-    form.Range("Q6:Q" & CStr(lastRow)).NumberFormat = "0.00"
-    form.Range("R6:R" & CStr(lastRow)).NumberFormat = "@"
+    form.Range("B6:B" & CStr(LastRow)).NumberFormat = "General"
+    form.Range("C6:C" & CStr(LastRow)).NumberFormat = "0000000"
+    form.Range("E6:E" & CStr(LastRow)).NumberFormat = "0"
+    form.Range("F6:F" & CStr(LastRow)).NumberFormat = "0"
+    form.Range("J6:J" & CStr(LastRow)).NumberFormat = "mm-dd-yy"
+    form.Range("K6:K" & CStr(LastRow)).NumberFormat = "0"
+    form.Range("M6:N" & CStr(LastRow)).NumberFormat = "@"
+    form.Range("O6:P" & CStr(LastRow)).NumberFormat = "@"
+    form.Range("Q6:Q" & CStr(LastRow)).NumberFormat = "0.00"
+    form.Range("R6:R" & CStr(LastRow)).NumberFormat = "@"
     
     For i = 1 To form.Range("FOOTER").row - form.Range("ROWONE").row - 1
         rowNo = FIRST_FORM_ROW + i - 1
@@ -645,8 +623,10 @@ End Sub
 Private Sub ApplyFormChanges(ByVal target As Range)
     Dim form As Worksheet, ws As Worksheet, anchor As Range, editArea As Range, cell As Range
     Dim layout As LayoutInfo, pending As Collection, entry As Variant, seen As Object
+    Set layout = New LayoutInfo
     Dim rowNo As Long, f As Long, key As String, token As String
     Dim state As ProtectionState, message As String
+    Set state = New ProtectionState
     Set form = SheetByName(FORM_SHEET)
     Set editArea = Intersect(target, form.Range("E6:S" & CStr(LastFormRow(form))))
     If editArea Is Nothing Then Exit Sub
@@ -704,7 +684,10 @@ End Sub
 
 Public Sub TROW_Setup()
     Dim app As ApplicationState, ws As Worksheet, form As Worksheet, store As Worksheet
+    Set app = New ApplicationState
     Dim layout As LayoutInfo, state As ProtectionState, poleCount As Long, message As String
+    Set layout = New LayoutInfo
+    Set state = New ProtectionState
     Dim r As Long, f As Long, anyData As Boolean
     If mBusy Then Exit Sub
     If TROW_IsInstalled Then
@@ -777,6 +760,7 @@ End Sub
 
 Private Sub RefreshCore(ByVal automatic As Boolean)
     Dim app As ApplicationState, message As String
+    Set app = New ApplicationState
     If mBusy Or Not TROW_IsInstalled Then Exit Sub
     StartTask app
     On Error GoTo Failed
@@ -793,7 +777,9 @@ End Sub
 
 Public Sub TROW_SheetChanged(ByVal sh As Object, ByVal target As Range)
     Dim ws As Worksheet, layout As LayoutInfo, watched As Range
+    Set layout = New LayoutInfo
     Dim app As ApplicationState, message As String
+    Set app = New ApplicationState
     If mBusy Or Not TROW_IsInstalled Then Exit Sub
     If Not TypeOf sh Is Worksheet Then Exit Sub
     Set ws = sh
@@ -804,7 +790,7 @@ Public Sub TROW_SheetChanged(ByVal sh As Object, ByVal target As Range)
         If Not Utilities.RangeExists(sh, "TROWEND") Then Exit Sub
         GetLayout ws, layout
         Set watched = ws.Range(ws.cells(layout.FirstRow, layout.FieldCol(1)), _
-            ws.cells(layout.lastRow + layout.BlockHeight - 1, layout.FieldCol(14) + 3))
+            ws.cells(layout.LastRow + layout.BlockHeight - 1, layout.FieldCol(14) + 3))
         Set watched = Union(watched, RequiredRange(ws, "POLENUM").MergeArea, _
             RequiredRange(ws, "CEID").MergeArea, RequiredRange(ws, "DL").MergeArea)
         If Intersect(target, watched) Is Nothing Then Exit Sub
@@ -878,7 +864,10 @@ End Function
 
 Public Sub TROW_AddLine()
     Dim app As ApplicationState, ws As Worksheet, layout As LayoutInfo, form As Worksheet
+    Set app = New ApplicationState
+    Set layout = New LayoutInfo
     Dim state As ProtectionState, afterKey As String, key As String, anchor As Range
+    Set state = New ProtectionState
     Dim rowNo As Long, selectedRow As Long, n As Long, message As String, unlocked As Boolean
     Dim stayOnPole As Boolean
     If mBusy Then Exit Sub
@@ -889,7 +878,7 @@ Public Sub TROW_AddLine()
     GetLayout ws, layout
     stayOnPole = (ActiveSheet Is ws)
     If stayOnPole Then
-        If ActiveCell.row >= layout.FirstRow And ActiveCell.row <= layout.lastRow + 1 Then
+        If ActiveCell.row >= layout.FirstRow And ActiveCell.row <= layout.LastRow + 1 Then
             selectedRow = layout.FirstRow + ((ActiveCell.row - layout.FirstRow) \ layout.BlockHeight) * layout.BlockHeight
             If BlockHasData(ws, layout, selectedRow) Then
                 afterKey = ws.CodeName & "|" & LineNameAt(ws, selectedRow, layout.FieldCol(1))
@@ -900,17 +889,17 @@ Public Sub TROW_AddLine()
     On Error GoTo Failed
     NormalizeAllPoles
     GetLayout ws, layout
-    rowNo = layout.lastRow
+    rowNo = layout.LastRow
     If Len(afterKey) > 0 Then
         If Not ResolveKey(afterKey, ws, anchor) Then Fail "The selected line no longer exists."
         rowNo = anchor.row + layout.BlockHeight
     End If
     UnprotectForSync ws, state
     unlocked = True
-    If rowNo < layout.lastRow Then InsertBlock ws, rowNo
+    If rowNo < layout.LastRow Then InsertBlock ws, rowNo
     GetLayout ws, layout
     key = ws.CodeName & "|" & LineNameAt(ws, rowNo, layout.FieldCol(1))
-    If rowNo = layout.lastRow Then InsertBlock ws, layout.lastRow + layout.BlockHeight
+    If rowNo = layout.LastRow Then InsertBlock ws, layout.LastRow + layout.BlockHeight
     Relock ws, state
     unlocked = False
     RebuildForm key ' One temporary blank draft, until edited or refreshed.
@@ -941,8 +930,11 @@ End Sub
 
 Public Sub TROW_DeleteLine()
     Dim ws As Worksheet, anchor As Range, layout As LayoutInfo, picked As Object
+    Set layout = New LayoutInfo
     Dim key As Variant, rowNo As Long, selectionRange As Range, form As Worksheet
     Dim app As ApplicationState, state As ProtectionState, message As String, unlocked As Boolean
+    Set app = New ApplicationState
+    Set state = New ProtectionState
     If mBusy Then Exit Sub
     If Not TROW_IsInstalled Then MsgBox "Run TROW_Setup first.", vbInformation: Exit Sub
     If Not TypeOf Selection Is Range Then Exit Sub
@@ -961,7 +953,7 @@ Public Sub TROW_DeleteLine()
         Next rowNo
     ElseIf IsPole(ws) Then
         GetLayout ws, layout
-        For rowNo = layout.FirstRow To layout.lastRow Step layout.BlockHeight
+        For rowNo = layout.FirstRow To layout.LastRow Step layout.BlockHeight
             If Not Intersect(selectionRange, ws.Rows(rowNo).Resize(layout.BlockHeight)) Is Nothing Then
                 If BlockHasData(ws, layout, rowNo) Then
                     key = ws.CodeName & "|" & LineNameAt(ws, rowNo, layout.FieldCol(1))
