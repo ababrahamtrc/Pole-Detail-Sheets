@@ -439,13 +439,13 @@ Public Sub fillSheet()
     End If
 End Sub
 
-Public Sub clearSheets(Optional sheet As Worksheet)
+Public Sub clearSheets(Optional Sheet As Worksheet)
     Dim sapWorksheets As Collection: Set sapWorksheets = New Collection
-    If sheet Is Nothing Then
+    If Sheet Is Nothing Then
         sapWorksheets.Add ThisWorkbook.sheets("MKR SAP")
         sapWorksheets.Add ThisWorkbook.sheets("SI SAP")
     Else
-        sapWorksheets.Add sheet
+        sapWorksheets.Add Sheet
     End If
     
     Dim sapWs As Worksheet
