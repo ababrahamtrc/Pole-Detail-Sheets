@@ -4,7 +4,7 @@ Sub AbbreviateCrewNotes()
     Call project.extractFromSheets
     
     Dim pole As pole
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     For Each pole In project.poles
         Dim alt1 As String: alt1 = pole.alt1
         Dim alt2 As String: alt2 = pole.alt2
@@ -13,10 +13,10 @@ Sub AbbreviateCrewNotes()
         Call Utilities.applyStandardAbbreviations(pole.alt2)
         Call Utilities.applyStandardAbbreviations(pole.alt3)
         
-        Set sheet = Utilities.GetPDS(pole.poleNumber)
-        sheet.Range("ALTONE").value = alt1
-        sheet.Range("ALTTWO").value = alt2
-        sheet.Range("ALTTHREE").value = alt3
+        Set Sheet = Utilities.GetPDS(pole.poleNumber)
+        Sheet.Range("ALTONE").value = alt1
+        Sheet.Range("ALTTWO").value = alt2
+        Sheet.Range("ALTTHREE").value = alt3
     Next pole
     
     MsgBox "Abbreviated all crewnotes"
@@ -33,14 +33,14 @@ Sub FixHeaders()
     If project.township = "" Then project.township = InputBox("Enter Town:")
     
     Dim pole As pole
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     For Each pole In project.poles
-        Set sheet = Utilities.GetPDS(pole.poleNumber)
-        sheet.Range("NOTIFICATION").value = project.notification
-        sheet.Range("PERMIT").value = project.Permit
-        sheet.Range("APPLICANT").value = project.applicant
-        sheet.Range("COUNTY").value = project.county
-        sheet.Range("TWP").value = project.township
+        Set Sheet = Utilities.GetPDS(pole.poleNumber)
+        Sheet.Range("NOTIFICATION").value = project.notification
+        Sheet.Range("PERMIT").value = project.Permit
+        Sheet.Range("APPLICANT").value = project.applicant
+        Sheet.Range("COUNTY").value = project.county
+        Sheet.Range("TWP").value = project.township
     Next pole
     
 End Sub
