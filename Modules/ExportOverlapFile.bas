@@ -156,7 +156,7 @@ Function SortDictionaryByValues(dict As Object) As Object
 End Function
 
 Function getOverlapJSON(pole As pole, token As String) As Object
-    On Error GoTo errorHandler
+    On Error GoTo ErrorHandler
     
     x1 = pole.x - 1
     y1 = pole.y - 1
@@ -186,7 +186,7 @@ Function getOverlapJSON(pole As pole, token As String) As Object
     
     Exit Function
     
-errorHandler:
+ErrorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
            "Description: " & Err.description, vbCritical
