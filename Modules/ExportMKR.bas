@@ -58,13 +58,13 @@ Sub exportCMRF(Optional ignoreMessage As Boolean)
         If pole.existingCEID <> "" Then newWorkBook.sheets(1).cells(row, 3).value = pole.existingCEID
         If pole.location <> "" Then newWorkBook.sheets(1).cells(row, 4).value = pole.location
         If pole.poleNumber <> "" Then newWorkBook.sheets(1).cells(row, 5).value = "M1P" & pole.poleNumber
-        If pole.Sheet.Range("CMRF1") <> "" Then newWorkBook.sheets(1).cells(row, 6).value = pole.Sheet.Range("CMRF1")
-        If pole.Sheet.Range("CMRF2") <> "" Then newWorkBook.sheets(1).cells(row, 7).value = pole.Sheet.Range("CMRF2")
-        If pole.Sheet.Range("CMRF3") <> "" Then newWorkBook.sheets(1).cells(row, 8).value = pole.Sheet.Range("CMRF3")
+        If pole.sheet.Range("CMRF1") <> "" Then newWorkBook.sheets(1).cells(row, 6).value = pole.sheet.Range("CMRF1")
+        If pole.sheet.Range("CMRF2") <> "" Then newWorkBook.sheets(1).cells(row, 7).value = pole.sheet.Range("CMRF2")
+        If pole.sheet.Range("CMRF3") <> "" Then newWorkBook.sheets(1).cells(row, 8).value = pole.sheet.Range("CMRF3")
                 
         Dim cell As Range
         For i = 1 To 8
-            Set cell = pole.Sheet.Range("COMM" & i)
+            Set cell = pole.sheet.Range("COMM" & i)
             If Not InStr(cell, "COMM #") > 0 Then
                 Dim heights As scripting.Dictionary: Set heights = New scripting.Dictionary
                 Dim modifications As scripting.Dictionary: Set modifications = New scripting.Dictionary
@@ -233,22 +233,22 @@ Sub exportSS(Optional ignoreMessage As Boolean)
         newWorkBook.sheets(1).cells(row, 3).value = pole.poleNumber
         newWorkBook.sheets(1).cells(row, 5).value = pole.existingCEID
         
-        newWorkBook.sheets(1).cells(row, 9).value = pole.Sheet.Range("SUMSHEET1")
-        newWorkBook.sheets(1).cells(row, 10).value = pole.Sheet.Range("SUMSHEET2")
-        newWorkBook.sheets(1).cells(row, 11).value = pole.Sheet.Range("SUMSHEET3")
-        newWorkBook.sheets(1).cells(row, 12).value = pole.Sheet.Range("SUMSHEET4")
-        newWorkBook.sheets(1).cells(row, 13).value = pole.Sheet.Range("SUMSHEET5")
-        newWorkBook.sheets(1).cells(row, 14).value = pole.Sheet.Range("SUMSHEET6")
-        newWorkBook.sheets(1).cells(row, 15).value = pole.Sheet.Range("SUMSHEET7")
-        newWorkBook.sheets(1).cells(row, 16).value = pole.Sheet.Range("SUMSHEET8")
-        newWorkBook.sheets(1).cells(row, 17).value = pole.Sheet.Range("SUMSHEET9")
-        newWorkBook.sheets(1).cells(row, 18).value = pole.Sheet.Range("SUMSHEET10")
-        newWorkBook.sheets(1).cells(row, 19).value = pole.Sheet.Range("SUMSHEET14")
+        newWorkBook.sheets(1).cells(row, 9).value = pole.sheet.Range("SUMSHEET1")
+        newWorkBook.sheets(1).cells(row, 10).value = pole.sheet.Range("SUMSHEET2")
+        newWorkBook.sheets(1).cells(row, 11).value = pole.sheet.Range("SUMSHEET3")
+        newWorkBook.sheets(1).cells(row, 12).value = pole.sheet.Range("SUMSHEET4")
+        newWorkBook.sheets(1).cells(row, 13).value = pole.sheet.Range("SUMSHEET5")
+        newWorkBook.sheets(1).cells(row, 14).value = pole.sheet.Range("SUMSHEET6")
+        newWorkBook.sheets(1).cells(row, 15).value = pole.sheet.Range("SUMSHEET7")
+        newWorkBook.sheets(1).cells(row, 16).value = pole.sheet.Range("SUMSHEET8")
+        newWorkBook.sheets(1).cells(row, 17).value = pole.sheet.Range("SUMSHEET9")
+        newWorkBook.sheets(1).cells(row, 18).value = pole.sheet.Range("SUMSHEET10")
+        newWorkBook.sheets(1).cells(row, 19).value = pole.sheet.Range("SUMSHEET14")
         
-        newWorkBook.sheets(1).cells(row, 38).value = IIf(pole.Sheet.Range("SUMSHEET11") <> "-", pole.Sheet.Range("SUMSHEET11"), "N/A")
-        newWorkBook.sheets(1).cells(row, 39).value = IIf(pole.Sheet.Range("SUMSHEET12") <> "-", pole.Sheet.Range("SUMSHEET12"), "N/A")
+        newWorkBook.sheets(1).cells(row, 38).value = IIf(pole.sheet.Range("SUMSHEET11") <> "-", pole.sheet.Range("SUMSHEET11"), "N/A")
+        newWorkBook.sheets(1).cells(row, 39).value = IIf(pole.sheet.Range("SUMSHEET12") <> "-", pole.sheet.Range("SUMSHEET12"), "N/A")
         newWorkBook.sheets(1).cells(row, 40).value = IIf(pole.location <> "", pole.location, "N/A")
-        newWorkBook.sheets(1).cells(row, 41).value = pole.Sheet.Range("SUMSHEET13")
+        newWorkBook.sheets(1).cells(row, 41).value = pole.sheet.Range("SUMSHEET13")
         
         row = row + 1
     Next pole
@@ -317,8 +317,8 @@ Sub exportCS(Optional ignoreMessage As Boolean)
             Dim alt2 As Boolean: alt2 = False
             Dim alt3 As Boolean: alt3 = False
             
-            alt2 = pole.Sheet.Range("SUMSHEET3") Or (InStr(pole.Sheet.Range("SUMSHEET11"), "2") > 0)
-            alt3 = pole.Sheet.Range("SUMSHEET6") Or (InStr(pole.Sheet.Range("SUMSHEET11"), "3") > 0)
+            alt2 = pole.sheet.Range("SUMSHEET3") Or (InStr(pole.sheet.Range("SUMSHEET11"), "2") > 0)
+            alt3 = pole.sheet.Range("SUMSHEET6") Or (InStr(pole.sheet.Range("SUMSHEET11"), "3") > 0)
             newWorkBook.sheets(1).cells(row, 2).value = IIf(alt2 And alt3, "ALT 2 AND 3", IIf(alt2, "ALT 2", IIf(alt3, "ALT 3", "")))
             
             Set results = determineEngineeringCost(pole)
