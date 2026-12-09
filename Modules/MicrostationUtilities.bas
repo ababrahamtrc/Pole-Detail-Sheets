@@ -35,7 +35,7 @@ Function testToken(token As String) As Boolean
 End Function
 
 Function getElectricJson(poles As Collection, layer As Integer, token As String, Optional query As String, Optional radius_ As Double) As Object
-    On Error GoTo errorHandler
+    On Error GoTo ErrorHandler
     
     Dim lowestLatitude As Double
     Dim lowestLongitude As Double
@@ -83,7 +83,7 @@ Function getElectricJson(poles As Collection, layer As Integer, token As String,
     
     Exit Function
     
-errorHandler:
+ErrorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
            "Description: " & Err.description, vbCritical
@@ -91,7 +91,7 @@ errorHandler:
 End Function
 
 Function getOtherPole(x As Double, y As Double, radius As Integer, token) As Object
-    On Error GoTo errorHandler
+    On Error GoTo ErrorHandler
     
     x1 = x - radius
     y1 = y - radius
@@ -121,14 +121,14 @@ Function getOtherPole(x As Double, y As Double, radius As Integer, token) As Obj
     Set http = Nothing
     Exit Function
     
-errorHandler:
+ErrorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
            "Description: " & Err.description, vbCritical
 End Function
 
 Function getROWJSON(poles As Collection, layer As Integer, token As String, Optional radius_ As Double) As Object
-    On Error GoTo errorHandler
+    On Error GoTo ErrorHandler
     
     Dim lowestLatitude As Double
     Dim lowestLongitude As Double
@@ -182,15 +182,15 @@ Function getROWJSON(poles As Collection, layer As Integer, token As String, Opti
     Set http = Nothing
     Exit Function
     
-errorHandler:
+ErrorHandler:
     MsgBox "HTTP Request Failed or Timed Out!" & vbCrLf & _
            "Error Number: " & Err.Number & vbCrLf & _
            "Description: " & Err.description, vbCritical
 End Function
 
-Public Function getDistanceAngle(sheet As Worksheet, ByVal i As String) As Collection
-    distance = OnlyNumbers(sheet.Range("SPAN" & i).value)
-    angle = OnlyNumbers(Mid(sheet.Range("TOPOLE" & i).value, InStr(sheet.Range("TOPOLE" & i).value, "(")))
+Public Function getDistanceAngle(Sheet As Worksheet, ByVal i As String) As Collection
+    distance = OnlyNumbers(Sheet.Range("SPAN" & i).value)
+    angle = OnlyNumbers(Mid(Sheet.Range("TOPOLE" & i).value, InStr(Sheet.Range("TOPOLE" & i).value, "(")))
     
     Dim distanceAngle As Collection: Set distanceAngle = New Collection
     distanceAngle.Add distance
@@ -199,22 +199,22 @@ Public Function getDistanceAngle(sheet As Worksheet, ByVal i As String) As Colle
     Set getDistanceAngle = distanceAngle
 End Function
 
-Public Function getClosestAngle(sheet As Worksheet, ByVal k As Integer, ByVal angle As Integer) As Collection
+Public Function getClosestAngle(Sheet As Worksheet, ByVal k As Integer, ByVal angle As Integer) As Collection
     Set closestAngle = New Collection
     
     smallestAngleDif = 360
     size = ""
     
     For i = 1 To 12
-        For Each name In sheet.names
-            If name.name = "'" & sheet.name & "'" & "!TOPOLE" & i Then
-                If Trim(Replace(sheet.Range("TOPOLE" & i), "-", "")) <> "" Then
-                    If Replace(sheet.Range("UTMIDSPAN" & i).offSet(k, 0), "-", "") <> "" Then
-                        Set results = getDistanceAngle(sheet, i)
+        For Each name In Sheet.names
+            If name.name = "'" & Sheet.name & "'" & "!TOPOLE" & i Then
+                If Trim(Replace(Sheet.Range("TOPOLE" & i), "-", "")) <> "" Then
+                    If Replace(Sheet.Range("UTMIDSPAN" & i).offSet(k, 0), "-", "") <> "" Then
+                        Set results = getDistanceAngle(Sheet, i)
                         angleDif = Abs(angle - results(2))
                         If smallestAngleDif > angleDif Then
                             smallestAngleDif = angleDif
-                            size = OnlyNumbers(sheet.Range("UTSIZE").offSet(k, 0), True)
+                            size = OnlyNumbers(Sheet.Range("UTSIZE").offSet(k, 0), True)
                         End If
                     End If
                 End If
