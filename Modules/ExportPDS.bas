@@ -11,7 +11,7 @@ Sub ExportAllPDS()
         If .Show = -1 Then outputPath = Application.FileDialog(msoFileDialogFilePicker).SelectedItems.item(1) & Application.PathSeparator Else Exit Sub
     End With
     
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     
     On Error Resume Next
     
@@ -28,15 +28,15 @@ Sub ExportAllPDS()
     Dim project As project: Set project = New project
     
     Dim sheetTotal As Integer: sheetTotal = 0
-    For Each sheet In ThisWorkbook.sheets
-        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" Then
-            If sheet.cells(2, 2).value = "Notification:" Then
+    For Each Sheet In ThisWorkbook.sheets
+        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" Then
+            If Sheet.cells(2, 2).value = "Notification:" Then
                 sheetTotal = sheetTotal + 1
-                sheet.Activate
-                sheet.Range("A1").Select
+                Sheet.Activate
+                Sheet.Range("A1").Select
             End If
         End If
-    Next sheet
+    Next Sheet
     
     ThisWorkbook.sheets("Control").Activate
     
@@ -46,17 +46,17 @@ Sub ExportAllPDS()
     Dim tempWb As Workbook
     Dim fileName As String
     Dim fullPath As String
-    For Each sheet In ThisWorkbook.sheets
-        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" And sheet.cells(2, 2).value = "Notification:" Then
+    For Each Sheet In ThisWorkbook.sheets
+        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" And Sheet.cells(2, 2).value = "Notification:" Then
             fullPath = "": fileName = ""
-            If sheet.Range("DL") <> "" And project.mode = "SYSTEM IMPROVEMENT" Then
-                fileName = "PDS LOC " & fixIllegalCharacters(sheet.Range("DL"))
+            If Sheet.Range("DL") <> "" And project.mode = "SYSTEM IMPROVEMENT" Then
+                fileName = "PDS LOC " & fixIllegalCharacters(Sheet.Range("DL"))
             Else
-                fileName = "M1P" & fixIllegalCharacters(sheet.Range("POLENUM").text) & "_" & fixIllegalCharacters(sheet.Range("CEID").text) & "_" & fixIllegalCharacters(sheet.Range("PERMIT").text)
+                fileName = "M1P" & fixIllegalCharacters(Sheet.Range("POLENUM").text) & "_" & fixIllegalCharacters(Sheet.Range("CEID").text) & "_" & fixIllegalCharacters(Sheet.Range("PERMIT").text)
             End If
             fullPath = outputPath & fileName & ".xlsx"
-            Call Figures.clearSheetFigures(sheet)
-            sheet.Copy
+            Call Figures.clearSheetFigures(Sheet)
+            Sheet.Copy
             
             For Each wb In Application.Workbooks
                 If wb.fullName = fullPath Then wb.Close savechanges:=True
@@ -73,7 +73,7 @@ Sub ExportAllPDS()
             ProgressBar_Form.Repaint
             
         End If
-    Next sheet
+    Next Sheet
     
     ProgressBar_Form.Hide
     
@@ -98,12 +98,12 @@ End Function
 
 Sub ExportSinglePDS()
 
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
 
     Call LogMessage.SendLogMessage("ExportSinglePDS")
     
-    Set sheet = Application.ActiveSheet()
-    If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
+    Set Sheet = Application.ActiveSheet()
+    If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Application.ScreenUpdating = True
         Application.EnableEvents = True
@@ -130,7 +130,7 @@ Sub ExportSinglePDS()
     ProgressBar_Form.Repaint
 
     Application.ScreenUpdating = True
-    sheet.Range("A1").Select
+    Sheet.Range("A1").Select
     Application.ScreenUpdating = False
 
     Dim project As project: Set project = New project
@@ -138,11 +138,11 @@ Sub ExportSinglePDS()
     Dim tempWb As Workbook
     Dim fileName As String
     Dim fullPath As String
-    If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" And sheet.cells(2, 2).value = "Notification:" Then
-        If sheet.Range("DL") <> "" And project.mode = "SYSTEM IMPROVEMENT" Then
-            fileName = "PDS LOC " & fixIllegalCharacters(sheet.Range("DL"))
+    If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" And Sheet.cells(2, 2).value = "Notification:" Then
+        If Sheet.Range("DL") <> "" And project.mode = "SYSTEM IMPROVEMENT" Then
+            fileName = "PDS LOC " & fixIllegalCharacters(Sheet.Range("DL"))
         Else
-            fileName = "M1P" & fixIllegalCharacters(sheet.Range("POLENUM").text) & "_" & fixIllegalCharacters(sheet.Range("CEID").text) & "_" & fixIllegalCharacters(sheet.Range("PERMIT").text)
+            fileName = "M1P" & fixIllegalCharacters(Sheet.Range("POLENUM").text) & "_" & fixIllegalCharacters(Sheet.Range("CEID").text) & "_" & fixIllegalCharacters(Sheet.Range("PERMIT").text)
         End If
         fullPath = outputPath & fileName & ".xlsx"
         
@@ -150,8 +150,8 @@ Sub ExportSinglePDS()
             If wb.fullName = fullPath Then wb.Close savechanges:=True
         Next wb
         
-        Call Figures.clearSheetFigures(sheet)
-        sheet.Copy
+        Call Figures.clearSheetFigures(Sheet)
+        Sheet.Copy
         Set tempWb = ActiveWorkbook
         
         tempWb.SaveAs fileName:=fullPath, FileFormat:=xlOpenXMLWorkbook
