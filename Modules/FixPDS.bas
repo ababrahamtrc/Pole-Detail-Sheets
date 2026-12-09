@@ -4,8 +4,8 @@ Public Sub fixAttachmentHeights()
     
     Call LogMessage.SendLogMessage("fixAttachmentHeights")
     
-    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
-    If Not Utilities.IsPDS(sheet) Then
+    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
+    If Not Utilities.IsPDS(Sheet) Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
@@ -20,8 +20,8 @@ Public Sub fixAttachmentHeights()
     Application.DisplayAlerts = False
     
     For i = 1 To 12
-        For Each name In sheet.names
-            If name.name = "'" & sheet.name & "'" & "!" & "TOPOLE" & i Then spans = spans + 1
+        For Each name In Sheet.names
+            If name.name = "'" & Sheet.name & "'" & "!" & "TOPOLE" & i Then spans = spans + 1
         Next name
     Next i
     
@@ -33,16 +33,16 @@ Public Sub fixAttachmentHeights()
     Dim midspans As scripting.Dictionary
     
     For i = 1 To 100
-        If sheet.Range("UTTYPE").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
-        If Trim(sheet.Range("UTHEIGHT").offSet(i - 1, 0).value) <> "" Then
+        If Sheet.Range("UTTYPE").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
+        If Trim(Sheet.Range("UTHEIGHT").offSet(i - 1, 0).value) <> "" Then
             Set comp = New Component
-            comp.height = Utilities.convertToInches(ThisWorkbook.RemoveParentheses(sheet.Range("UTHEIGHT").offSet(i - 1, 0).text))
-            comp.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(sheet.Range("UTHEIGHT").offSet(i - 1, 0).text))
-            comp.componentType = sheet.Range("UTTYPE").offSet(i - 1, 0).text
-            comp.size = sheet.Range("UTSIZE").offSet(i - 1, 0).text
+            comp.height = Utilities.convertToInches(ThisWorkbook.RemoveParentheses(Sheet.Range("UTHEIGHT").offSet(i - 1, 0).text))
+            comp.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(Sheet.Range("UTHEIGHT").offSet(i - 1, 0).text))
+            comp.componentType = Sheet.Range("UTTYPE").offSet(i - 1, 0).text
+            comp.size = Sheet.Range("UTSIZE").offSet(i - 1, 0).text
             key = comp.height & comp.componentType & comp.size
             For j = 1 To spans
-                midspan = sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).text
+                midspan = Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).text
                 If midspan = "" Then midspan = "-"
                 comp.midspans.Add j, midspan
             Next j
@@ -72,16 +72,16 @@ Public Sub fixAttachmentHeights()
     Next i
     
     For i = 1 To 100
-        If sheet.Range("CMOWNER").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
-        If Trim(sheet.Range("CMHEIGHT").offSet(i - 1, 0).value) <> "" Then
+        If Sheet.Range("CMOWNER").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
+        If Trim(Sheet.Range("CMHEIGHT").offSet(i - 1, 0).value) <> "" Then
             Set comp = New Component
-            comp.height = Utilities.convertToInches(ThisWorkbook.RemoveParentheses(sheet.Range("CMHEIGHT").offSet(i - 1, 0).text))
-            comp.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(sheet.Range("CMHEIGHT").offSet(i - 1, 0).text))
-            comp.owner = sheet.Range("CMOWNER").offSet(i - 1, 0).text
-            comp.size = sheet.Range("CMSIZE").offSet(i - 1, 0).text
+            comp.height = Utilities.convertToInches(ThisWorkbook.RemoveParentheses(Sheet.Range("CMHEIGHT").offSet(i - 1, 0).text))
+            comp.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(Sheet.Range("CMHEIGHT").offSet(i - 1, 0).text))
+            comp.owner = Sheet.Range("CMOWNER").offSet(i - 1, 0).text
+            comp.size = Sheet.Range("CMSIZE").offSet(i - 1, 0).text
             key = comp.height & comp.owner & comp.size
             For j = 1 To spans
-                midspan = sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).text
+                midspan = Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).text
                 If midspan = "" Then midspan = "-"
                 comp.midspans.Add j, midspan
             Next j
@@ -114,60 +114,60 @@ Public Sub fixAttachmentHeights()
     Set commComponents = Utilities.sortComponents(commComponentsDict)
    
     For i = 1 To 100
-        If sheet.Range("UTTYPE").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
+        If Sheet.Range("UTTYPE").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
         If i <= utilityComponents.count Then
             Set comp = utilityComponents(i)
             displayHeight = Utilities.inchesToFeetInches(comp.height)
             If comp.bottomHeight > 0 Then displayHeight = displayHeight & "(" & Utilities.inchesToFeetInches(comp.bottomHeight) & ")"
             
-            If sheet.Range("UTHEIGHT").offSet(i - 1, 0).text <> displayHeight Then sheet.Range("UTHEIGHT").offSet(i - 1, 0) = displayHeight
-            If sheet.Range("UTTYPE").offSet(i - 1, 0).text <> comp.componentType Then sheet.Range("UTTYPE").offSet(i - 1, 0) = comp.componentType
-            If sheet.Range("UTSIZE").offSet(i - 1, 0).text <> comp.size Then sheet.Range("UTSIZE").offSet(i - 1, 0) = comp.size
+            If Sheet.Range("UTHEIGHT").offSet(i - 1, 0).text <> displayHeight Then Sheet.Range("UTHEIGHT").offSet(i - 1, 0) = displayHeight
+            If Sheet.Range("UTTYPE").offSet(i - 1, 0).text <> comp.componentType Then Sheet.Range("UTTYPE").offSet(i - 1, 0) = comp.componentType
+            If Sheet.Range("UTSIZE").offSet(i - 1, 0).text <> comp.size Then Sheet.Range("UTSIZE").offSet(i - 1, 0) = comp.size
             For j = 1 To comp.midspans.count
-                If sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).text <> comp.midspans(j) Then sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0) = comp.midspans(j)
+                If Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).text <> comp.midspans(j) Then Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0) = comp.midspans(j)
                 If comp.midspans(j) <> "-" Then
-                    If sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlLeft Then sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlLeft
+                    If Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlLeft Then Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlLeft
                 Else
-                    If sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
+                    If Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
                 End If
             Next j
         Else
-            If sheet.Range("UTHEIGHT").offSet(i - 1, 0).text <> "" Then sheet.Range("UTHEIGHT").offSet(i - 1, 0) = ""
-            If sheet.Range("UTTYPE").offSet(i - 1, 0).text <> "" Then sheet.Range("UTTYPE").offSet(i - 1, 0) = ""
-            If sheet.Range("UTSIZE").offSet(i - 1, 0).text <> "" Then sheet.Range("UTSIZE").offSet(i - 1, 0) = ""
+            If Sheet.Range("UTHEIGHT").offSet(i - 1, 0).text <> "" Then Sheet.Range("UTHEIGHT").offSet(i - 1, 0) = ""
+            If Sheet.Range("UTTYPE").offSet(i - 1, 0).text <> "" Then Sheet.Range("UTTYPE").offSet(i - 1, 0) = ""
+            If Sheet.Range("UTSIZE").offSet(i - 1, 0).text <> "" Then Sheet.Range("UTSIZE").offSet(i - 1, 0) = ""
             For j = 1 To comp.midspans.count
-                If sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).text <> "" Then sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0) = ""
-                If sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
+                If Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).text <> "" Then Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0) = ""
+                If Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then Sheet.Range("UTMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
             Next j
         End If
     Next i
     
     For i = 1 To 100
-        If sheet.Range("CMOWNER").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
-        If sheet.Range("CMOWNER").offSet(i - 1, -1).value <> CStr(i) Then sheet.Range("CMOWNER").offSet(i - 1, -1).value = i
+        If Sheet.Range("CMOWNER").offSet(i - 1, 0).Interior.color <> 16312794 Then Exit For
+        If Sheet.Range("CMOWNER").offSet(i - 1, -1).value <> CStr(i) Then Sheet.Range("CMOWNER").offSet(i - 1, -1).value = i
         If i <= commComponents.count Then
             Set comp = commComponents(i)
             displayHeight = Utilities.inchesToFeetInches(comp.height)
             If comp.bottomHeight > 0 Then displayHeight = displayHeight & "(" & Utilities.inchesToFeetInches(comp.bottomHeight) & ")"
             
-            If sheet.Range("CMHEIGHT").offSet(i - 1, 0).value <> displayHeight Then sheet.Range("CMHEIGHT").offSet(i - 1, 0).value = displayHeight
-            If sheet.Range("CMOWNER").offSet(i - 1, 0).value <> comp.owner Then sheet.Range("CMOWNER").offSet(i - 1, 0).value = comp.owner
-            If sheet.Range("CMSIZE").offSet(i - 1, 0).value <> comp.size Then sheet.Range("CMSIZE").offSet(i - 1, 0) = comp.size
+            If Sheet.Range("CMHEIGHT").offSet(i - 1, 0).value <> displayHeight Then Sheet.Range("CMHEIGHT").offSet(i - 1, 0).value = displayHeight
+            If Sheet.Range("CMOWNER").offSet(i - 1, 0).value <> comp.owner Then Sheet.Range("CMOWNER").offSet(i - 1, 0).value = comp.owner
+            If Sheet.Range("CMSIZE").offSet(i - 1, 0).value <> comp.size Then Sheet.Range("CMSIZE").offSet(i - 1, 0) = comp.size
             For j = 1 To comp.midspans.count
-                If sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).text <> comp.midspans(j) Then sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0) = comp.midspans(j)
+                If Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).text <> comp.midspans(j) Then Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0) = comp.midspans(j)
                 If comp.midspans(j) <> "-" Then
-                    If sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlLeft Then sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlLeft
+                    If Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlLeft Then Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlLeft
                 Else
-                    If sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
+                    If Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
                 End If
             Next j
         Else
-            If sheet.Range("CMHEIGHT").offSet(i - 1, 0).text <> "" Then sheet.Range("CMHEIGHT").offSet(i - 1, 0) = ""
-            If sheet.Range("CMOWNER").offSet(i - 1, 0).text <> "" Then sheet.Range("CMOWNER").offSet(i - 1, 0) = ""
-            If sheet.Range("CMSIZE").offSet(i - 1, 0).text <> "" Then sheet.Range("CMSIZE").offSet(i - 1, 0) = ""
+            If Sheet.Range("CMHEIGHT").offSet(i - 1, 0).text <> "" Then Sheet.Range("CMHEIGHT").offSet(i - 1, 0) = ""
+            If Sheet.Range("CMOWNER").offSet(i - 1, 0).text <> "" Then Sheet.Range("CMOWNER").offSet(i - 1, 0) = ""
+            If Sheet.Range("CMSIZE").offSet(i - 1, 0).text <> "" Then Sheet.Range("CMSIZE").offSet(i - 1, 0) = ""
             For j = 1 To comp.midspans.count
-                If sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).text <> "" Then sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0) = ""
-                If sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
+                If Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).text <> "" Then Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0) = ""
+                If Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment <> xlCenter Then Sheet.Range("CMMIDSPAN" & j).offSet(i - 1, 0).HorizontalAlignment = xlCenter
             Next j
         End If
     Next i
@@ -185,25 +185,25 @@ Public Sub fixCommMakeReadyForm()
 
     Call LogMessage.SendLogMessage("fixCommMakeReadyForm")
     
-    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
-    If Not Utilities.IsPDS(sheet) Then
+    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
+    If Not Utilities.IsPDS(Sheet) Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
     
-    Dim protected As Boolean: protected = sheet.ProtectContents
-    If protected Then sheet.Unprotect
+    Dim protected As Boolean: protected = Sheet.ProtectContents
+    If protected Then Sheet.Unprotect
     
     Application.EnableEvents = False
     Application.ScreenUpdating = False
     Application.DisplayAlerts = False
     
     Dim pole As pole: Set pole = New pole
-    Call pole.extractFromSheet(sheet)
-    Call pole.clearCMRF(sheet)
-    Call pole.fillCMRF(sheet)
+    Call pole.extractFromSheet(Sheet)
+    Call pole.clearCMRF(Sheet)
+    Call pole.fillCMRF(Sheet)
     
-    If protected Then sheet.Protect _
+    If protected Then Sheet.Protect _
         Password:="", _
         DrawingObjects:=False, _
         Contents:=True, _
