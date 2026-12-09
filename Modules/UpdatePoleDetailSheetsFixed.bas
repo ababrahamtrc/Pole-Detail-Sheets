@@ -283,28 +283,35 @@ Private Sub FixedImportExcelFile(fileName As String, visible As Boolean)
                 Next sourceCell
             End If
         ElseIf srcWs.name = "Control" Then
-            If RangeNameExists(oldWs, "NAME" & i) And RangeNameExists(srcWs, "NAME" & i) Then
+            If RangeNameExists(oldWs, "MODE") And RangeNameExists(srcWs, "MODE") Then
+                Set sourceValue = oldWs.Range("MODE")
+                Set targetValue = srcWs.Range("MODE")
+                    
+                Call CopyCellValueAndFormat(sourceValue, targetValue)
+            End If
+        
+            If RangeNameExists(oldWs, "NAME") And RangeNameExists(srcWs, "NAME") Then
                 Set sourceValue = oldWs.Range("NAME")
                 Set targetValue = srcWs.Range("NAME")
                     
                 Call CopyCellValueAndFormat(sourceValue, targetValue)
             End If
             
-            If RangeNameExists(oldWs, "PHONE" & i) And RangeNameExists(srcWs, "PHONE" & i) Then
+            If RangeNameExists(oldWs, "PHONE") And RangeNameExists(srcWs, "PHONE") Then
                 Set sourceValue = oldWs.Range("PHONE")
                 Set targetValue = srcWs.Range("PHONE")
                     
                 Call CopyCellValueAndFormat(sourceValue, targetValue)
             End If
             
-            If RangeNameExists(oldWs, "EMAIL" & i) And RangeNameExists(srcWs, "EMAIL" & i) Then
+            If RangeNameExists(oldWs, "EMAIL") And RangeNameExists(srcWs, "EMAIL") Then
                 Set sourceValue = oldWs.Range("EMAIL")
                 Set targetValue = srcWs.Range("EMAIL")
                     
                 Call CopyCellValueAndFormat(sourceValue, targetValue)
             End If
             
-            If RangeNameExists(oldWs, "CCEMAILS" & i) And RangeNameExists(srcWs, "CCEMAILS" & i) Then
+            If RangeNameExists(oldWs, "CCEMAILS") And RangeNameExists(srcWs, "CCEMAILS") Then
                 Set sourceValue = oldWs.Range("CCEMAILS")
                 Set targetValue = srcWs.Range("CCEMAILS")
                     
@@ -317,6 +324,7 @@ Private Sub FixedImportExcelFile(fileName As String, visible As Boolean)
                     
                 Call CopyCellValueAndFormat(sourceValue, targetValue)
             End If
+            
             
             If RangeNameExists(oldWs, "NJUNSCODES") And RangeNameExists(srcWs, "NJUNSCODES") Then
                 For i = 0 To 26
@@ -415,10 +423,10 @@ Private Sub FixedCopyCellValueAndFormat(sourceCell As Range, targetCell As Range
 
 End Sub
 
-Public Function FixedRangeNameExists(Sheet As Worksheet, rngAddress As String) As Boolean
+Public Function FixedRangeNameExists(sheet As Worksheet, rngAddress As String) As Boolean
     Dim v As Variant
     
-    v = Sheet.Evaluate("ISREF(" & rngAddress & ")")
+    v = sheet.Evaluate("ISREF(" & rngAddress & ")")
     
     RangeNameExists = (VarType(v) = vbBoolean And v = True)
 End Function
