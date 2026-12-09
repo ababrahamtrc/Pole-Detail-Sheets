@@ -198,12 +198,12 @@ Public Sub photoNameValidate()
                 
                 If Utilities.SheetExists(poleNumber) Then
                     Dim pds As Worksheet
-                    For Each sheet In ThisWorkbook.sheets
-                        If ThisWorkbook.RemoveParentheses(sheet.name) = poleNumber Then
-                            Set pds = sheet
+                    For Each Sheet In ThisWorkbook.sheets
+                        If ThisWorkbook.RemoveParentheses(Sheet.name) = poleNumber Then
+                            Set pds = Sheet
                             Exit For
                         End If
-                    Next sheet
+                    Next Sheet
                     If pds Is Nothing Then Exit Sub
                     
                     If ceid = pds.Range("CEID") Then
@@ -221,42 +221,42 @@ Public Sub photoNameValidate()
                         If CInt(existingPhotoCounter) > CInt(photoCounter) Then Name Path & fileName As Path & correctFileName(newName)
                     End If
                 ElseIf IsNumeric(ceid) Then
-                    For Each sheet In ThisWorkbook.sheets
-                        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" Then
-                            If sheet.cells(2, 2).value = "Notification:" Then
-                                If ceid = sheet.Range("CEID") Then
-                                    If Not photoCounts.exists(sheet.Range("POLENUM")) Then photoCounts.Add sheet.Range("POLENUM"), 0
-                                    photoCounts(sheet.Range("POLENUM")) = photoCounts(sheet.Range("POLENUM")) + 1
+                    For Each Sheet In ThisWorkbook.sheets
+                        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" Then
+                            If Sheet.cells(2, 2).value = "Notification:" Then
+                                If ceid = Sheet.Range("CEID") Then
+                                    If Not photoCounts.exists(Sheet.Range("POLENUM")) Then photoCounts.Add Sheet.Range("POLENUM"), 0
+                                    photoCounts(Sheet.Range("POLENUM")) = photoCounts(Sheet.Range("POLENUM")) + 1
                                 
                                     photoCounter = 1
-                                    newName = "M1P" & sheet.Range("POLENUM") & "-" & photoCounter & "_" & sheet.Range("CEID") & "_" & project.Permit & "." & fileExtension
+                                    newName = "M1P" & Sheet.Range("POLENUM") & "-" & photoCounter & "_" & Sheet.Range("CEID") & "_" & project.Permit & "." & fileExtension
                                        
                                     Do While fso.FileExists(Path & correctFileName(newName))
                                         photoCounter = photoCounter + 1
-                                        newName = "M1P" & sheet.Range("POLENUM") & "-" & photoCounter & "_" & sheet.Range("CEID") & "_" & project.Permit & "." & fileExtension
+                                        newName = "M1P" & Sheet.Range("POLENUM") & "-" & photoCounter & "_" & Sheet.Range("CEID") & "_" & project.Permit & "." & fileExtension
                                     Loop
                                         
                                     If CInt(existingPhotoCounter) > CInt(photoCounter) Then Name Path & fileName As Path & correctFileName(newName)
                                 End If
                             End If
                         End If
-                    Next sheet
+                    Next Sheet
                 End If
             ElseIf regexSI.Test(cleanedName) Then
                 Set matches = regexSI.Execute(cleanedName)
                 poleLocation = matches(0).SubMatches(0)
                 existingPhotoCounter = matches(0).SubMatches(1)
     
-                For Each sheet In ThisWorkbook.sheets
-                    If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" Then
-                        If sheet.cells(2, 2).value = "Notification:" Then
-                            If CStr(sheet.Range("DL")) = poleLocation Then
-                                Set pds = sheet
+                For Each Sheet In ThisWorkbook.sheets
+                    If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" Then
+                        If Sheet.cells(2, 2).value = "Notification:" Then
+                            If CStr(Sheet.Range("DL")) = poleLocation Then
+                                Set pds = Sheet
                                 Exit For
                             End If
                         End If
                     End If
-                Next sheet
+                Next Sheet
                 If pds Is Nothing Then Exit Sub
     
                 If CStr(pds.Range("DL")) = poleLocation Then
@@ -335,15 +335,15 @@ Public Sub photoNameValidate()
     End If
     
     For Each poleNum In photoCounts
-        For Each sheet In ThisWorkbook.sheets
-            If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" Then
-                If sheet.cells(2, 2).value = "Notification:" Then
-                    If poleNum = sheet.Range("POLENUM") Then
-                        sheet.Range("PICTURES").value = "1-" & photoCounts(poleNum)
+        For Each Sheet In ThisWorkbook.sheets
+            If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" Then
+                If Sheet.cells(2, 2).value = "Notification:" Then
+                    If poleNum = Sheet.Range("POLENUM") Then
+                        Sheet.Range("PICTURES").value = "1-" & photoCounts(poleNum)
                     End If
                 End If
             End If
-        Next sheet
+        Next Sheet
     Next poleNum
     
     Dim renameCount As Integer
@@ -356,13 +356,13 @@ Public Sub photoNameValidate()
 End Sub
     
 Public Sub OpenPolePhoto(Optional getDir As Boolean = True)
-    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
-    If Not Utilities.IsPDS(sheet) Then
+    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
+    If Not Utilities.IsPDS(Sheet) Then
         Exit Sub
     End If
 
     Dim pole As pole: Set pole = New pole
-    Call pole.extractFromSheet(sheet)
+    Call pole.extractFromSheet(Sheet)
 
     Path = ThisWorkbook.sheets("Control").Range("PHOTODIR")
     
