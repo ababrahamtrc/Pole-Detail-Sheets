@@ -62,15 +62,15 @@ Sub applyStandardAbbreviations(ByRef str As String)
 End Sub
 
 Public Function SheetExists(ByVal sheetName As String, Optional wb As Workbook) As Boolean
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     If wb Is Nothing Then Set wb = ThisWorkbook
  
-    For Each sheet In wb.Worksheets
-        If Trim(ThisWorkbook.RemoveParentheses(sheet.name)) = Trim(ThisWorkbook.RemoveParentheses(sheetName)) Then
+    For Each Sheet In wb.Worksheets
+        If Trim(ThisWorkbook.RemoveParentheses(Sheet.name)) = Trim(ThisWorkbook.RemoveParentheses(sheetName)) Then
             SheetExists = True
             Exit Function
         End If
-    Next sheet
+    Next Sheet
  
     SheetExists = False
 End Function
@@ -353,11 +353,11 @@ Public Function JoinCollection(col As Variant, delimiter As String) As String
     JoinCollection = result
 End Function
 
-Public Function IsPDS(sheet As Worksheet) As Boolean
+Public Function IsPDS(Sheet As Worksheet) As Boolean
     IsPDS = False
     
-    If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" Then
-        If sheet.cells(2, 2).value = "Notification:" Then
+    If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" Then
+        If Sheet.cells(2, 2).value = "Notification:" Then
             IsPDS = True
             Exit Function
         End If
@@ -377,34 +377,36 @@ Function ShareAKey(dict1 As scripting.Dictionary, dict2 As scripting.Dictionary)
     Next key
 End Function
 
-Public Function RangeExists(sheet As Worksheet, rngAddress As String) As Boolean
+Public Function RangeExists(Sheet As Worksheet, rngAddress As String) As Boolean
     Dim v As Variant
     
-    v = sheet.Evaluate("ISREF(" & rngAddress & ")")
+    v = Sheet.Evaluate("ISREF(" & rngAddress & ")")
     
     RangeExists = (VarType(v) = vbBoolean And v = True)
 End Function
 
 Public Function GetPDS(name As String) As Worksheet
+    Set GetPDS = Nothing
+    
+    Dim Sheet As Worksheet
     If Utilities.SheetExists(name) Then
-        For Each sheet In ThisWorkbook.sheets
-            If Trim(ThisWorkbook.RemoveParentheses(sheet.name)) = name Then
-                Set GetPDS = sheet
+        For Each Sheet In ThisWorkbook.sheets
+            If Trim(ThisWorkbook.RemoveParentheses(Sheet.name)) = name Then
+                Set GetPDS = Sheet
                 Exit Function
             End If
-        Next sheet
+        Next Sheet
     End If
     
-    Set GetPDS = Nothing
 End Function
 
 Public Function getPole(name As String) As pole
     Dim pole As pole
-    Dim sheet As Worksheet
-    Set sheet = GetPDS(name)
-    If Not sheet Is Nothing Then
+    Dim Sheet As Worksheet
+    Set Sheet = GetPDS(name)
+    If Not Sheet Is Nothing Then
         Set pole = New pole
-        Call pole.extractFromSheet(sheet)
+        Call pole.extractFromSheet(Sheet)
         Set getPole = pole
     Else
         Set getPole = Nothing
