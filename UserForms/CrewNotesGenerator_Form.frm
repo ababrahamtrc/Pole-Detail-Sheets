@@ -40,12 +40,12 @@ Dim figuresUsed As scripting.Dictionary
 Dim comms As scripting.Dictionary
 Dim commTransfers As Collection
 
-Public Sub Initialize(sheet As Worksheet)
+Public Sub Initialize(Sheet As Worksheet)
     Dim priC As Integer, snC As Integer
     
-    Set pds = sheet
+    Set pds = Sheet
     Set pole = New pole
-    Call pole.extractFromSheet(sheet)
+    Call pole.extractFromSheet(Sheet)
     Me.MultiPage1.value = 0
     Me.StartUpPosition = 0
     Me.Left = Application.Left + (0.5 * Application.width) - (0.5 * Me.width)
