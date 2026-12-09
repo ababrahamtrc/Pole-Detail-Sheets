@@ -1,12 +1,12 @@
 Attribute VB_Name = "QACheck"
 Public Sub QACheckPole()
     On Error Resume Next
-    Dim Sheet As Worksheet
+    Dim sheet As Worksheet
 
     Call LogMessage.SendLogMessage("QACheckPole")
 
-    Set Sheet = ThisWorkbook.ActiveSheet()
-    If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
+    Set sheet = ThisWorkbook.ActiveSheet()
+    If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
@@ -15,7 +15,7 @@ Public Sub QACheckPole()
     Application.ScreenUpdating = True
     Application.DisplayAlerts = True
     
-    MsgBox QACheck(Sheet)
+    MsgBox QACheck(sheet)
 End Sub
 
 Public Sub QACheckAllPoles()
@@ -23,18 +23,18 @@ Public Sub QACheckAllPoles()
     
     Call LogMessage.SendLogMessage("QACheckAllPoles")
     
-    Dim Sheet As Worksheet
+    Dim sheet As Worksheet
     Dim filePath As String
     Dim fileContent As String
     Dim fNum As Integer
     
     issues = ""
-    For Each Sheet In ThisWorkbook.sheets
-        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" And Sheet.cells(2, 2).value = "Notification:" Then
-            poleIssues = QACheck(Sheet)
-            If InStr(poleIssues, "No issues") = 0 Then issues = issues & QACheck(Sheet) & vbLf & vbLf
+    For Each sheet In ThisWorkbook.sheets
+        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" And sheet.cells(2, 2).value = "Notification:" Then
+            poleIssues = QACheck(sheet)
+            If InStr(poleIssues, "No issues") = 0 Then issues = issues & QACheck(sheet) & vbLf & vbLf
         End If
-    Next Sheet
+    Next sheet
     
     If issues = "" Then issues = "No issues found on any pole :)"
     
