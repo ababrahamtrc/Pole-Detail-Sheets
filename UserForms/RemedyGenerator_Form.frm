@@ -19,7 +19,7 @@ Attribute VB_Exposed = False
 
 
 
-Dim Sheet As Worksheet
+Dim sheet As Worksheet
 Dim objects As Collection
 Dim applicant As wire
 Dim wires As Collection
@@ -62,7 +62,7 @@ Public Sub Initialize(sheet_ As Worksheet, powers_ As Collection, OGPowers_ As C
     Me.Left = Application.Left + (0.5 * Application.width) - (0.5 * Me.width)
     Me.top = Application.top + (0.5 * Application.height) - (0.5 * Me.height)
     
-    Set Sheet = sheet_
+    Set sheet = sheet_
     Set objects = New Collection
     Set applicant = applicant_
     Set automateMidspan = New scripting.Dictionary
@@ -1484,12 +1484,12 @@ Private Sub UpdateMods_Click()
     
     answer = MsgBox("Do you wish to overwrite existing values on excel pole detail sheet?", vbYesNoCancel + vbQuestion, "Confirmation")
     If answer = vbYes Then
-        Call RemedyGen.clearModCells(Sheet)
-        If InStr(Sheet.Range("PROPOSEDHEIGHT"), "OL") = 0 Then
-            If Sheet.Range("CMRF1") <> Utilities.inchesToFeetInches(applicant.modification) Then Sheet.Range("CMRF1") = Utilities.inchesToFeetInches(applicant.modification)
+        Call RemedyGen.clearModCells(sheet)
+        If InStr(sheet.Range("PROPOSEDHEIGHT"), "OL") = 0 Then
+            If sheet.Range("CMRF1") <> Utilities.inchesToFeetInches(applicant.modification) Then sheet.Range("CMRF1") = Utilities.inchesToFeetInches(applicant.modification)
         Else
-            If Sheet.Range("CMRF1") <> "OL @ " & Utilities.inchesToFeetInches(applicant.modification) Then Sheet.Range("CMRF1") = "OL @ " & Utilities.inchesToFeetInches(applicant.modification)
-            Set modcell = findModCell(Sheet, applicant.height, applicant.owner, True)
+            If sheet.Range("CMRF1") <> "OL @ " & Utilities.inchesToFeetInches(applicant.modification) Then sheet.Range("CMRF1") = "OL @ " & Utilities.inchesToFeetInches(applicant.modification)
+            Set modcell = findModCell(sheet, applicant.height, applicant.owner, True)
             If Not modcell Is Nothing Then
                 If Utilities.convertToInches(modcell.text) < 1 And applicant.modification <> applicant.height Then modcell.value = Utilities.inchesToFeetInches(applicant.modification)
                 If Utilities.convertToInches(modcell.text) > 0 And applicant.modification > 0 And Utilities.convertToInches(modcell.text) <> applicant.modification Then
@@ -1516,14 +1516,14 @@ Private Sub UpdateMods_Click()
                 If SheetExists(direction) Then
                     Set otherSheet = Utilities.GetPDS(direction)
                     
-                    If InStr(otherSheet.Range("CMRF2").value, "@P" & Sheet.Range("POLENUM")) > 0 Then
+                    If InStr(otherSheet.Range("CMRF2").value, "@P" & sheet.Range("POLENUM")) > 0 Then
                         answer = MsgBox("Do you want to update the value of midspans on pole " & direction, vbYesNoCancel + vbQuestion, "Confirmation")
                         If answer = vbYes Then
                             Dim lines() As String
                             lines = Split(otherSheet.Range("CMRF2").value, vbLf)
                             For i = LBound(lines) To UBound(lines)
-                                If InStr(lines(i), " @P" & Sheet.Range("POLENUM")) > 0 Then
-                                    lines(i) = Utilities.inchesToFeetInches(moddedMidspans(midspanSlot)) & " @P" & Sheet.Range("POLENUM")
+                                If InStr(lines(i), " @P" & sheet.Range("POLENUM")) > 0 Then
+                                    lines(i) = Utilities.inchesToFeetInches(moddedMidspans(midspanSlot)) & " @P" & sheet.Range("POLENUM")
                                 End If
                             Next i
                             otherSheet.Range("CMRF2").value = Join(lines, vbLf)
@@ -1536,7 +1536,7 @@ Private Sub UpdateMods_Click()
                     End If
                 Else
                     If direction <> "N" And direction <> "E" And direction <> "S" And direction <> "W" And direction <> "NE" And direction <> "SE" And direction <> "SW" And direction <> "NW" Then direction = "@P" & direction
-                    If Trim(Replace(Sheet.Range("TOPOLE" & midspanSlot).offSet(1, 0), "-", "")) <> "" Then
+                    If Trim(Replace(sheet.Range("TOPOLE" & midspanSlot).offSet(1, 0), "-", "")) <> "" Then
                         If midspanText <> "" Then midspanText = midspanText & vbLf
                         midspanText = midspanText & Utilities.inchesToFeetInches(moddedMidspans(midspanSlot)) & " " & direction
                     End If
@@ -1544,10 +1544,10 @@ Private Sub UpdateMods_Click()
             End If
         Next midspanSlot
         
-        If Sheet.Range("CMRF2") <> midspanText Then Sheet.Range("CMRF2") = midspanText
+        If sheet.Range("CMRF2") <> midspanText Then sheet.Range("CMRF2") = midspanText
         
         For Each wire In wires
-            Set modcell = findModCell(Sheet, wire.height, wire.owner, True)
+            Set modcell = findModCell(sheet, wire.height, wire.owner, True)
             If Not modcell Is Nothing Then
                 If wire.modification <> wire.height Then
                     modcell.value = Utilities.inchesToFeetInches(wire.modification)
@@ -1560,39 +1560,39 @@ Private Sub UpdateMods_Click()
         If LWSTPWR.text <> "" And powers.count > 0 Then
             If LWSTPWR.text <> powers(1) Then
                 newPower = ""
-                If Sheet.Range("LWSTPWR").value <> "" Then newPower = Split(Sheet.Range("LWSTPWR").value, vbLf)(0)
+                If sheet.Range("LWSTPWR").value <> "" Then newPower = Split(sheet.Range("LWSTPWR").value, vbLf)(0)
                 If newPower <> "" Then newPower = newPower & vbLf
-                Sheet.Range("LWSTPWR").value = newPower & LWSTPWR.text
+                sheet.Range("LWSTPWR").value = newPower & LWSTPWR.text
             End If
         End If
         
         If STLTBRKT.text <> "" And STLTBRKT.text <> "N/A" And powers.count > 1 Then
             If STLTBRKT.text <> powers(2) Then
                 newPower = ""
-                If Sheet.Range("STLTBRKT").value <> "" Then newPower = Split(Sheet.Range("STLTBRKT").value, vbLf)(0)
+                If sheet.Range("STLTBRKT").value <> "" Then newPower = Split(sheet.Range("STLTBRKT").value, vbLf)(0)
                 If newPower <> "" Then newPower = newPower & vbLf
-                Sheet.Range("STLTBRKT").value = newPower & STLTBRKT.text
+                sheet.Range("STLTBRKT").value = newPower & STLTBRKT.text
             End If
         End If
         
         If STLTDL.text <> "" And STLTDL.text <> "N/A" And powers.count > 2 Then
             If STLTDL.text <> powers(3) Then
                 newPower = ""
-                If Sheet.Range("STLTDL").value <> "" Then newPower = Split(Sheet.Range("STLTDL").value, vbLf)(0)
+                If sheet.Range("STLTDL").value <> "" Then newPower = Split(sheet.Range("STLTDL").value, vbLf)(0)
                 If newPower <> "" Then newPower = newPower & vbLf
-                Sheet.Range("STLTDL").value = newPower & STLTDL.text
+                sheet.Range("STLTDL").value = newPower & STLTDL.text
             End If
         End If
         
         For Each clearanceMidspan In weps
             If clearanceMidspan > 0 Then
                 If clearanceMidspans.exists(clearanceMidspan) Then
-                    If Sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value <> "" Then
-                        If Split(Sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value, vbLf)(0) <> Utilities.inchesToFeetInches(clearanceMidspans(clearanceMidspan) - 30) Then
+                    If sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value <> "" Then
+                        If Split(sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value, vbLf)(0) <> Utilities.inchesToFeetInches(clearanceMidspans(clearanceMidspan) - 30) Then
                             newPower = ""
-                            newPower = Split(Sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value, vbLf)(0)
+                            newPower = Split(sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value, vbLf)(0)
                             If newPower <> "" Then newPower = newPower & vbLf
-                            Sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value = newPower & Utilities.inchesToFeetInches(clearanceMidspans(clearanceMidspan) - 30)
+                            sheet.Range("CMMIDSPAN" & clearanceMidspan).offSet(-2, 0).value = newPower & Utilities.inchesToFeetInches(clearanceMidspans(clearanceMidspan) - 30)
                         End If
                     End If
                 End If
@@ -1633,7 +1633,7 @@ End Sub
 Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
     isClosing = True
     
-    Set Sheet = Nothing
+    Set sheet = Nothing
     Set objects = Nothing
     Set applicant = Nothing
     Set wires = Nothing
