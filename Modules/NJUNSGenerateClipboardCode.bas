@@ -44,7 +44,7 @@ Public Sub ExportAllNJUNS()
     njunsSheets.Add "PT", New Collection
     
     Dim pole As pole
-    Dim Sheet As Worksheet
+    Dim sheet As Worksheet
     For Each pole In project.poles
         If Utilities.OnlyNumbers(pole.njunsTicket) = -1 And pole.NJUNS <> "" Then
             If InStr(pole.njunsTicket, "NOTIFY") > 0 Then njunsSheets("NOTIFY").Add pole
@@ -126,14 +126,14 @@ Public Sub ExportSingleNJUNS()
         contactEmail = """holly.webb@cmsenergy.com"""
     End If
     
-    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
-    If Not Utilities.IsPDS(Sheet) Then
+    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
+    If Not Utilities.IsPDS(sheet) Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
     
     Dim pole As pole: Set pole = New pole
-    Call pole.extractFromSheet(Sheet)
+    Call pole.extractFromSheet(sheet)
     
     If Utilities.OnlyNumbers(pole.njunsTicket) = -1 And pole.NJUNS <> "" Then
         Dim result As VbMsgBoxResult
@@ -806,7 +806,7 @@ Public Sub ExportUpdateAllNJUNS()
     njunsSheets.Add "PT", New Collection
     
     Dim pole As pole
-    Dim Sheet As Worksheet
+    Dim sheet As Worksheet
     For Each pole In project.poles
         If Utilities.OnlyNumbers(pole.njunsTicket) <> -1 Then
             If InStr(pole.njunsTicket, "NOTIFY") > 0 Then njunsSheets("NOTIFY").Add pole
