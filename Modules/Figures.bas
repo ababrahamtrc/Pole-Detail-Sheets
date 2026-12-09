@@ -1,25 +1,25 @@
 Attribute VB_Name = "Figures"
 Public Sub getFigures()
-    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
-    If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
+    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
+    If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
     
-    Call getSheetFigures(Sheet)
+    Call getSheetFigures(sheet)
 End Sub
 
 Public Sub clearFigures()
-    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
-    If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
+    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
+    If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
     
-    Call clearSheetFigures(Sheet)
+    Call clearSheetFigures(sheet)
 End Sub
 
-Public Sub getSheetFigures(Sheet As Worksheet)
+Public Sub getSheetFigures(sheet As Worksheet)
     Application.ScreenUpdating = False
     
     Dim cell As Range
@@ -31,15 +31,15 @@ Public Sub getSheetFigures(Sheet As Worksheet)
     Dim lines() As String
     Dim i As Integer
     Dim col As Integer
-    col = Sheet.Range("DL").Column + 43
+    col = sheet.Range("DL").Column + 43
     
     edemPath = "C:\Distrib\CE Standard Work\doc\edem\EDEM_"
     edmPath = "C:\Distrib\CE Standard Work\doc\edm\EDM_"
     
     On Error Resume Next
-    Sheet.Unprotect
+    sheet.Unprotect
     
-    altOneString = Sheet.Range("ALTONE").text
+    altOneString = sheet.Range("ALTONE").text
     lines = Split(altOneString, Chr(10))
     For i = LBound(lines) To UBound(lines)
         line = Replace(lines(i), " ", "")
@@ -53,7 +53,7 @@ Public Sub getSheetFigures(Sheet As Worksheet)
             If regex.Test(line) Then
                 Set match = regex.Execute(line)(0)
                 
-                Set cell = Sheet.cells(linkCount + 2, col)
+                Set cell = sheet.cells(linkCount + 2, col)
                 If Not cell.Locked Then cell.Locked = False
                 
                 cell.value = "FIGURE " & match.SubMatches(0)
@@ -68,12 +68,12 @@ Public Sub getSheetFigures(Sheet As Worksheet)
         End If
     Next i
     For i = linkCount To maxLinkCount
-        Set cell = Sheet.cells(i + 2, col)
+        Set cell = sheet.cells(i + 2, col)
         cell.Locked = False
         If cell.value <> "" Then cell.value = ""
     Next i
     
-    Sheet.Protect _
+    sheet.Protect _
         Password:="", _
         DrawingObjects:=False, _
         Contents:=True, _
@@ -90,12 +90,12 @@ Public Sub getSheetFigures(Sheet As Worksheet)
 
 End Sub
 
-Public Sub clearSheetFigures(Sheet As Worksheet)
+Public Sub clearSheetFigures(sheet As Worksheet)
     Dim i As Integer
-    Sheet.Unprotect
+    sheet.Unprotect
     
     For i = 0 To 10
-        Set cell = Sheet.cells(i + 2, 83)
+        Set cell = sheet.cells(i + 2, 83)
         If cell.value <> "" Then cell.value = ""
     Next i
 End Sub
