@@ -108,7 +108,7 @@ Public violation6MSSV As String
 Public violation40SLSV As String
 Public violation12SLDLSV As String
 
-Public Sheet As Worksheet
+Public sheet As Worksheet
 
 Public transformerSizes As Integer
 
@@ -139,74 +139,74 @@ Private Sub Class_Initialize()
     lowestPower = 9999
 End Sub
 
-Public Sub extractFromSheet(Sheet As Worksheet)
-    Set Me.Sheet = Sheet
+Public Sub extractFromSheet(sheet As Worksheet)
+    Set Me.sheet = sheet
     
-    Me.poleNumber = Sheet.Range("POLENUM")
-    Me.existingCEID = Sheet.Range("CEID")
-    Me.Permit = Sheet.Range("PERMIT")
-    Me.hvd = Sheet.Range("HVD")
+    Me.poleNumber = sheet.Range("POLENUM")
+    Me.existingCEID = sheet.Range("CEID")
+    Me.Permit = sheet.Range("PERMIT")
+    Me.hvd = sheet.Range("HVD")
     
-    Me.denied = Sheet.Range("SUMSHEET8")
-    Me.foreign = Sheet.Range("SUMSHEET9") Or Sheet.Range("otherPole") Or Me.existingCEID = "FOREIGN"
+    Me.denied = sheet.Range("SUMSHEET8")
+    Me.foreign = sheet.Range("SUMSHEET9") Or sheet.Range("otherPole") Or Me.existingCEID = "FOREIGN"
     
-    Me.applicant.owner = Sheet.Range("APPLICANT")
-    If Sheet.Range("PROPOSEDHEIGHT").value <> "" Then Me.applicant.height = Utilities.convertToInches(Split(Sheet.Range("PROPOSEDHEIGHT").value, vbLf)(0))
-    If Sheet.Range("CMRF1").value <> "" Then Me.applicant.modification = Utilities.convertToInches(Split(Sheet.Range("CMRF1").value, vbLf)(0))
+    Me.applicant.owner = sheet.Range("APPLICANT")
+    If sheet.Range("PROPOSEDHEIGHT").value <> "" Then Me.applicant.height = Utilities.convertToInches(Split(sheet.Range("PROPOSEDHEIGHT").value, vbLf)(0))
+    If sheet.Range("CMRF1").value <> "" Then Me.applicant.modification = Utilities.convertToInches(Split(sheet.Range("CMRF1").value, vbLf)(0))
     
-    If Sheet.Range("LWSTPWR").value <> "" Then Me.lowestPower = Utilities.convertToInches(Split(Sheet.Range("LWSTPWR").value, vbLf)(0))
-    If Sheet.Range("STLTBRKT").value <> "" Then Me.slBottomBracketHeight = Utilities.convertToInches(Split(Sheet.Range("STLTBRKT").value, vbLf)(0))
-    Me.Bonded = Sheet.Range("BONDED")
+    If sheet.Range("LWSTPWR").value <> "" Then Me.lowestPower = Utilities.convertToInches(Split(sheet.Range("LWSTPWR").value, vbLf)(0))
+    If sheet.Range("STLTBRKT").value <> "" Then Me.slBottomBracketHeight = Utilities.convertToInches(Split(sheet.Range("STLTBRKT").value, vbLf)(0))
+    Me.Bonded = sheet.Range("BONDED")
     
     For i = 1 To 12
-        If Not Utilities.RangeExists(Sheet, "TOPOLE" & i) Then Exit For
-        If Sheet.Range("TOPOLE" & i).offSet(1, 0).value <> "" Then
-            applicant.midspans.Add i, Utilities.convertToInches(Sheet.Range("TOPOLE" & i).offSet(1, 0).value)
+        If Not Utilities.RangeExists(sheet, "TOPOLE" & i) Then Exit For
+        If sheet.Range("TOPOLE" & i).offSet(1, 0).value <> "" Then
+            applicant.midspans.Add i, Utilities.convertToInches(sheet.Range("TOPOLE" & i).offSet(1, 0).value)
         End If
     Next i
     
-    Me.height = Utilities.convertToInches(ThisWorkbook.RemoveParentheses(Sheet.Range("HEIGHT")) & "'")
-    Me.Class = Sheet.Range("CLASS")
-    Me.species = Sheet.Range("TYPE")
-    Me.address = Sheet.Range("ADDRESS")
+    Me.height = Utilities.convertToInches(ThisWorkbook.RemoveParentheses(sheet.Range("HEIGHT")) & "'")
+    Me.Class = sheet.Range("CLASS")
+    Me.species = sheet.Range("TYPE")
+    Me.address = sheet.Range("ADDRESS")
     If Not Me.foreign Then
         Me.owner = "Consumers Energy"
     Else
-        Me.owner = Sheet.Range("OTHERPOLEOWNER")
+        Me.owner = sheet.Range("OTHERPOLEOWNER")
     End If
     
-    Me.ReplaceAnchor = Sheet.Range("REPLACEANCHOR")
-    Me.InstallAnchor = Sheet.Range("INSTALLANCHOR")
-    Me.ReplacePole = Sheet.Range("REPLACEPOLE")
-    Me.InstallPole = Sheet.Range("INSTALLPOLE")
-    Me.ReplaceRiser = Sheet.Range("REPLACERISER")
-    Me.RemoveAnchor = Sheet.Range("REMOVEANCHOR")
-    Me.RemovePole = Sheet.Range("REMOVEPOLE")
+    Me.ReplaceAnchor = sheet.Range("REPLACEANCHOR")
+    Me.InstallAnchor = sheet.Range("INSTALLANCHOR")
+    Me.ReplacePole = sheet.Range("REPLACEPOLE")
+    Me.InstallPole = sheet.Range("INSTALLPOLE")
+    Me.ReplaceRiser = sheet.Range("REPLACERISER")
+    Me.RemoveAnchor = sheet.Range("REMOVEANCHOR")
+    Me.RemovePole = sheet.Range("REMOVEPOLE")
     
-    If Utilities.RangeExists(Sheet, "FCS") Then Me.firstCrossStreet = Sheet.Range("FCS").offSet(0, 1)
+    If Utilities.RangeExists(sheet, "FCS") Then Me.firstCrossStreet = sheet.Range("FCS").offSet(0, 1)
     
-    Me.location = Sheet.Range("DL")
-    Me.alt1 = Sheet.Range("ALTONE")
-    Me.alt2 = Sheet.Range("ALTTWO")
-    Me.alt3 = Sheet.Range("ALTTHREE")
-    Me.ttc = Format(Sheet.Range("TTC").value, "00")
-    Me.NJUNS = Sheet.Range("NJUNS")
+    Me.location = sheet.Range("DL")
+    Me.alt1 = sheet.Range("ALTONE")
+    Me.alt2 = sheet.Range("ALTTWO")
+    Me.alt3 = sheet.Range("ALTTHREE")
+    Me.ttc = Format(sheet.Range("TTC").value, "00")
+    Me.NJUNS = sheet.Range("NJUNS")
     If Me.NJUNS <> "" Then Set Me.njunsSteps = Utilities.SplitByBlankLine(Me.NJUNS)
-    Me.njunsTicket = Replace(Sheet.Range("NJUNSTICKET"), " ", "")
-    Me.latitude = Sheet.Range("LATITUDE")
-    Me.longitude = Sheet.Range("LONGITUDE")
+    Me.njunsTicket = Replace(sheet.Range("NJUNSTICKET"), " ", "")
+    Me.latitude = sheet.Range("LATITUDE")
+    Me.longitude = sheet.Range("LONGITUDE")
     results = LatLonToMI2253(Me.latitude, Me.longitude)
     Me.x = results(0)
     Me.y = results(1)
     
-    Me.treeWork = Sheet.Range("TREE") Or Sheet.Range("TREE2") = "YES"
-    Me.pprr = Sheet.Range("PPRR")
-    Me.staking = Sheet.Range("SUMSHEET13") Or Sheet.Range("INSTALLANCHOR") Or Sheet.Range("INSTALLPOLE")
+    Me.treeWork = sheet.Range("TREE") Or sheet.Range("TREE2") = "YES"
+    Me.pprr = sheet.Range("PPRR")
+    Me.staking = sheet.Range("SUMSHEET13") Or sheet.Range("INSTALLANCHOR") Or sheet.Range("INSTALLPOLE")
     
-    If Utilities.RangeExists(Sheet, "TLM") Then Me.tlm = Sheet.Range("TLM")
-    Me.outage = Sheet.Range("OUTAGE") Or InStr(Me.alt1, "OUTAGE REQUIRED") > 0
+    If Utilities.RangeExists(sheet, "TLM") Then Me.tlm = sheet.Range("TLM")
+    Me.outage = sheet.Range("OUTAGE") Or InStr(Me.alt1, "OUTAGE REQUIRED") > 0
     
-    Me.buck = Sheet.Range("BUCK")
+    Me.buck = sheet.Range("BUCK")
     
     Me.newHeight = Me.height
     Me.dSpace = 0
@@ -231,25 +231,25 @@ Public Sub extractFromSheet(Sheet As Worksheet)
         If InStr(line, "TOP") > 0 And InStr(line, "POLE") > 0 And InStr(line, "ABOVE") > 0 Then Me.topped = True
     Next line
     
-    If InStr(Sheet.Range("PROPOSEDHEIGHT"), "OL") > 0 Then Me.overlash = True
+    If InStr(sheet.Range("PROPOSEDHEIGHT"), "OL") > 0 Then Me.overlash = True
     
     Dim Span As Span
     For i = 1 To 12
-        If Not Utilities.RangeExists(Sheet, "TOPOLE" & i) Then Exit For
+        If Not Utilities.RangeExists(sheet, "TOPOLE" & i) Then Exit For
         'If sheet.Range("TOPOLE" & i) = "" Or InStr(sheet.Range("TOPOLE" & i), "(") = 0 Or InStr(sheet.Range("TOPOLE" & i), ")") = 0 Then Exit For
-        If Sheet.Range("TOPOLE" & i) <> "" Then
+        If sheet.Range("TOPOLE" & i) <> "" Then
             Set Span = New Span
-            Span.distance = Utilities.OnlyNumbers(Sheet.Range("SPAN" & i))
-            Dim tempAngle As String: tempAngle = Sheet.Range("TOPOLE" & i)
+            Span.distance = Utilities.OnlyNumbers(sheet.Range("SPAN" & i))
+            Dim tempAngle As String: tempAngle = sheet.Range("TOPOLE" & i)
             If InStr(tempAngle, "(") > 0 And InStr(tempAngle, "(") > 0 Then tempAngle = ThisWorkbook.InsideParentheses(tempAngle)
             If InStr(tempAngle, "(") > 0 Then tempAngle = Right(tempAngle, Len(tempAngle) - InStr(tempAngle, "("))
             Span.angle = CInt(Utilities.OnlyNumbers(tempAngle))
-            If Utilities.SheetExists(ThisWorkbook.RemoveParentheses(Sheet.Range("TOPOLE" & i))) Then
-                Span.otherPole = Trim(ThisWorkbook.RemoveParentheses(Sheet.Range("TOPOLE" & i)))
+            If Utilities.SheetExists(ThisWorkbook.RemoveParentheses(sheet.Range("TOPOLE" & i))) Then
+                Span.otherPole = Trim(ThisWorkbook.RemoveParentheses(sheet.Range("TOPOLE" & i)))
             End If
             Span.direction = Utilities.degreesToDirection(Span.angle)
             Span.spanSlot = i
-            Span.clearance = Sheet.Range("CLEARANCE" & i)
+            Span.clearance = sheet.Range("CLEARANCE" & i)
             Me.spans.Add Span
         Else
             Set Span = New Span
@@ -264,12 +264,12 @@ Public Sub extractFromSheet(Sheet As Worksheet)
     Dim guy As guy
     Dim modificationCells As Collection: Set modificationCells = New Collection
     For i = 0 To 100
-        If Sheet.Range("CMOWNER").offSet(i, 0).Interior.color <> 16312794 Then Exit For
-        If Utilities.convertToInches(Sheet.Range("CMHEIGHT").offSet(i, 0)) > 0 Then
+        If sheet.Range("CMOWNER").offSet(i, 0).Interior.color <> 16312794 Then Exit For
+        If Utilities.convertToInches(sheet.Range("CMHEIGHT").offSet(i, 0)) > 0 Then
             Set comp = New Component
-            comp.height = Utilities.convertToInches(Sheet.Range("CMHEIGHT").offSet(i, 0).text)
-            comp.owner = Sheet.Range("CMOWNER").offSet(i, 0).text
-            comp.size = Sheet.Range("CMSIZE").offSet(i, 0).text
+            comp.height = Utilities.convertToInches(sheet.Range("CMHEIGHT").offSet(i, 0).text)
+            comp.owner = sheet.Range("CMOWNER").offSet(i, 0).text
+            comp.size = sheet.Range("CMSIZE").offSet(i, 0).text
             If InStr(comp.owner, " DG") > 0 Then
                 comp.componentType = "DG"
                 comp.owner = Replace(comp.owner, " DG", "")
@@ -286,8 +286,8 @@ Public Sub extractFromSheet(Sheet As Worksheet)
                 If overlash And wire.owner = applicant.owner Then applicant.height = wire.height
                 
                 For Each Span In Me.spans
-                    If Replace(Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0).text, "-", "") <> "" Then
-                        wire.midspans.Add Span.spanSlot, Utilities.convertToInches(Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0).text)
+                    If Replace(sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0).text, "-", "") <> "" Then
+                        wire.midspans.Add Span.spanSlot, Utilities.convertToInches(sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0).text)
                         If wire.componentType = "" Then wire.componentType = "COM"
                         Span.commComponents.Add wire
                         Span.commWires.Add wire
@@ -295,16 +295,16 @@ Public Sub extractFromSheet(Sheet As Worksheet)
                         If wire.componentType = "MSG" Then Span.spanGuys.Add wire
                         If wire.componentType = "DROP" Then Span.drops.Add wire
                         If Span.houseNumber = "" Then
-                            If InStr(Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0), "(") > 0 Then
-                                Span.houseNumber = ThisWorkbook.InsideParentheses(Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0))
+                            If InStr(sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0), "(") > 0 Then
+                                Span.houseNumber = ThisWorkbook.InsideParentheses(sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0))
                             Else
-                                Span.houseNumber = Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0)
+                                Span.houseNumber = sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(i, 0)
                             End If
                         End If
                     End If
                 Next Span
                 
-                Set modcell = findModCell(Sheet, wire.height, wire.owner, False, modificationCells)
+                Set modcell = findModCell(sheet, wire.height, wire.owner, False, modificationCells)
                 If Not modcell Is Nothing Then wire.modification = Utilities.convertToInches(modcell)
                 
                 If wire.componentType = "DROP" Or wire.componentType = "MSG" Or wire.componentType = "COM" Then
@@ -313,7 +313,7 @@ Public Sub extractFromSheet(Sheet As Worksheet)
                     Me.wires.Add wire
                 Else
                     Set Equipment = comp.getEquipment
-                    Equipment.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(Sheet.Range("CMHEIGHT").offSet(i, 0).text))
+                    Equipment.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(sheet.Range("CMHEIGHT").offSet(i, 0).text))
                     Me.commComponents.Add Equipment
                 End If
             Else
@@ -325,13 +325,13 @@ Public Sub extractFromSheet(Sheet As Worksheet)
     Next i
     
     For i = 0 To 100
-        If Sheet.Range("UTTYPE").offSet(i, 0).Interior.color <> 16312794 Then Exit For
-        If Utilities.convertToInches(ThisWorkbook.RemoveParentheses(Sheet.Range("UTHEIGHT").offSet(i, 0))) > 0 Then
+        If sheet.Range("UTTYPE").offSet(i, 0).Interior.color <> 16312794 Then Exit For
+        If Utilities.convertToInches(ThisWorkbook.RemoveParentheses(sheet.Range("UTHEIGHT").offSet(i, 0))) > 0 Then
             Set comp = New Component
-            comp.height = Utilities.convertToInches(Sheet.Range("UTHEIGHT").offSet(i, 0).text)
-            comp.componentType = Sheet.Range("UTTYPE").offSet(i, 0).text
+            comp.height = Utilities.convertToInches(sheet.Range("UTHEIGHT").offSet(i, 0).text)
+            comp.componentType = sheet.Range("UTTYPE").offSet(i, 0).text
             If InStr(comp.componentType, ")") > 0 And InStr(comp.componentType, "(") > 0 Then comp.componentType = ThisWorkbook.InsideParentheses(comp.componentType)
-            comp.size = Sheet.Range("UTSIZE").offSet(i, 0).text
+            comp.size = sheet.Range("UTSIZE").offSet(i, 0).text
             If InStr(comp.size, ")") > 0 And InStr(comp.size, "(") > 0 Then comp.size = ThisWorkbook.RemoveParentheses(comp.size)
             
             If comp.componentType = "PRI" Or comp.componentType = "NEUT" Or comp.componentType = "SEC" Or comp.componentType = "SVC" Or comp.componentType = "OW" Or comp.componentType = "SPG" Then
@@ -351,21 +351,21 @@ Public Sub extractFromSheet(Sheet As Worksheet)
                 If wire.componentType = "PRI" Then
                     If wire.phase > Me.phase Then Me.phase = wire.phase
                 End If
-                If wire.componentType = "SPG" Or wire.componentType = "MSG" Then wire.wepHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(Sheet.Range("UTHEIGHT").offSet(i, 0).text))
+                If wire.componentType = "SPG" Or wire.componentType = "MSG" Then wire.wepHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(sheet.Range("UTHEIGHT").offSet(i, 0).text))
                 
                 For Each Span In Me.spans
-                    If Replace(Sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0).text, "-", "") <> "" Then
-                        wire.midspans.Add Span.spanSlot, Utilities.convertToInches(Sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0).text)
+                    If Replace(sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0).text, "-", "") <> "" Then
+                        wire.midspans.Add Span.spanSlot, Utilities.convertToInches(sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0).text)
                         Span.utilComponents.Add wire
                         Span.utilWires.Add wire
                         Span.wires.Add wire
                         If wire.componentType = "SPG" Then Span.spanGuys.Add wire
                         If wire.componentType = "SVC" Then Span.services.Add wire
                         If Span.houseNumber = "" Then
-                            If InStr(Sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0), "(") > 0 Then
-                                Span.houseNumber = ThisWorkbook.InsideParentheses(Sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0))
+                            If InStr(sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0), "(") > 0 Then
+                                Span.houseNumber = ThisWorkbook.InsideParentheses(sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0))
                             Else
-                                Span.houseNumber = Sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0)
+                                Span.houseNumber = sheet.Range("UTMIDSPAN" & Span.spanSlot).offSet(i, 0)
                             End If
                         End If
                     End If
@@ -386,7 +386,7 @@ Public Sub extractFromSheet(Sheet As Worksheet)
                 Me.guys.Add guy
             Else
                 Set Equipment = comp.getEquipment
-                Equipment.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(Sheet.Range("UTHEIGHT").offSet(i, 0).text))
+                Equipment.bottomHeight = Utilities.convertToInches(ThisWorkbook.InsideParentheses(sheet.Range("UTHEIGHT").offSet(i, 0).text))
                 Me.utilComponents.Add Equipment
                 Me.equipments.Add Equipment
                 If Equipment.componentType = "XFMR" Then Me.transformerSizes = Me.transformerSizes + Utilities.OnlyNumbers(Equipment.size)
@@ -397,10 +397,10 @@ Public Sub extractFromSheet(Sheet As Worksheet)
     Dim anchor As anchor
     For i = 0 To 100
         Set anchor = New anchor
-        If Sheet.Range("ANCHOROWNER").offSet(i, 0).value = "" Or Sheet.Range("ANCHOROWNER").offSet(i, 0).value = "New APP" Then Exit For
-        anchor.owner = Sheet.Range("ANCHOROWNER").offSet(i, 0).value
-        anchor.distance = Utilities.OnlyNumbers(Sheet.Range("ANCHORLEAD").offSet(i, 0).value)
-        anchor.angle = Utilities.OnlyNumbers(Sheet.Range("ANCHORDIRECTION").offSet(i, 0).value)
+        If sheet.Range("ANCHOROWNER").offSet(i, 0).value = "" Or sheet.Range("ANCHOROWNER").offSet(i, 0).value = "New APP" Then Exit For
+        anchor.owner = sheet.Range("ANCHOROWNER").offSet(i, 0).value
+        anchor.distance = Utilities.OnlyNumbers(sheet.Range("ANCHORLEAD").offSet(i, 0).value)
+        anchor.angle = Utilities.OnlyNumbers(sheet.Range("ANCHORDIRECTION").offSet(i, 0).value)
         anchor.direction = Utilities.degreesToDirection(anchor.angle)
         
         If InStr(anchor.owner, "(x") > 0 And InStr(anchor.owner, ")") > 0 And IsNumeric(Mid(anchor.owner, InStr(anchor.owner, "(x") + 2, 1)) Then
@@ -431,6 +431,7 @@ End Sub
 Public Sub createSheet(project As project, Optional selectedTemplate As Integer)
     Dim templateWs As Worksheet, fourSpanWs As Worksheet, eightSpanWs As Worksheet, twelveSpanWs As Worksheet
     Dim maxSpans As Integer
+    Dim sheet As Worksheet
 
     Set fourSpanWs = ThisWorkbook.sheets("4 Spans")
     Set eightSpanWs = ThisWorkbook.sheets("8 Spans")
@@ -462,18 +463,18 @@ Public Sub createSheet(project As project, Optional selectedTemplate As Integer)
     Set existingNames = New scripting.Dictionary
     
     ' copy the template
-    For Each Sheet In ThisWorkbook.sheets
-        rpName = ThisWorkbook.RemoveParentheses(Sheet.name)
+    For Each sheet In ThisWorkbook.sheets
+        rpName = ThisWorkbook.RemoveParentheses(sheet.name)
         existingNames(rpName) = True
         If rpName <> "4 Spans" And rpName <> "8 Spans" And rpName <> "12 Spans" Then
-            If Sheet.cells(2, 2).value = "Notification:" Then
+            If sheet.cells(2, 2).value = "Notification:" Then
                 If Val(rpName) > Val(poleNumber) Or (Val(rpName) = Val(poleNumber) And rpName > poleNumber) Then
-                    Set insertSpot = Sheet
+                    Set insertSpot = sheet
                     Exit For
                 End If
             End If
         End If
-    Next Sheet
+    Next sheet
     
     If insertSpot Is Nothing Then
         templateWs.Copy After:=ThisWorkbook.sheets(ThisWorkbook.sheets.count)
@@ -483,87 +484,87 @@ Public Sub createSheet(project As project, Optional selectedTemplate As Integer)
     
     Dim pdsWs As Worksheet
     
-    For Each Sheet In ThisWorkbook.sheets
-        If Not existingNames.exists(ThisWorkbook.RemoveParentheses(Sheet.name)) Then
-            Set pdsWs = Sheet
+    For Each sheet In ThisWorkbook.sheets
+        If Not existingNames.exists(ThisWorkbook.RemoveParentheses(sheet.name)) Then
+            Set pdsWs = sheet
             pdsWs.visible = xlSheetVisible
             If Me.poleNumber <> "" Then pdsWs.name = Me.poleNumber
             Exit For
         End If
-    Next Sheet
+    Next sheet
     
     Call Me.fillSheet(pdsWs, maxSpans, project)
-    Sheet.Activate
-    Sheet.Range("A1").Select
+    sheet.Activate
+    sheet.Range("A1").Select
 End Sub
 
-Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project)
+Public Sub fillSheet(sheet As Worksheet, maxSpans As Integer, project As project)
     Dim comp As Variant
 
     'Header info
-    Sheet.Unprotect
-    Sheet.Range("NOTIFICATION").value = project.notification
-    Sheet.Range("PERMIT").value = project.Permit
-    Sheet.Range("APPLICANT").value = project.applicant
-    Sheet.Range("LOC").value = project.jobLocation
-    Sheet.Range("INSPECTEDBY").value = project.fielder
-    Sheet.Range("TWP").value = project.township
-    Sheet.Range("DATE").value = Me.collectedDate
-    Sheet.Range("COUNTY").value = project.county
-    Sheet.Range("POLENUM").value = Me.poleNumber
-    Sheet.Range("CLASS").value = Me.Class
-    Sheet.Range("HEIGHT").value = Me.height & IIf(Me.agl > 0, "(" & Utilities.inchesToFeetInches(Me.agl) & ")", "")
-    Sheet.Range("TYPE").value = Me.species
+    sheet.Unprotect
+    sheet.Range("NOTIFICATION").value = project.notification
+    sheet.Range("PERMIT").value = project.Permit
+    sheet.Range("APPLICANT").value = project.applicant
+    sheet.Range("LOC").value = project.jobLocation
+    sheet.Range("INSPECTEDBY").value = project.fielder
+    sheet.Range("TWP").value = project.township
+    sheet.Range("DATE").value = Me.collectedDate
+    sheet.Range("COUNTY").value = project.county
+    sheet.Range("POLENUM").value = Me.poleNumber
+    sheet.Range("CLASS").value = Me.Class
+    sheet.Range("HEIGHT").value = Me.height & IIf(Me.agl > 0, "(" & Utilities.inchesToFeetInches(Me.agl) & ")", "")
+    sheet.Range("TYPE").value = Me.species
     If Me.owner = "Consumers Energy" Then
-        Sheet.Range("CEPOLE").value = True
+        sheet.Range("CEPOLE").value = True
     ElseIf Me.owner <> "" Then
-        Sheet.Range("OTHERPOLE").value = True
-        Sheet.Range("OTHERPOLEOWNER").value = Me.owner
+        sheet.Range("OTHERPOLE").value = True
+        sheet.Range("OTHERPOLEOWNER").value = Me.owner
     End If
-    Sheet.Range("CLASSESTIMATE").value = IIf(Me.classVerified, "BRAND", "ESTIMATE")
-    Sheet.Range("GLC").value = Me.glc
-    Sheet.Range("HEIGHTESTIMATE").value = IIf(Me.heightVerified, "BRAND", "ESTIMATE")
+    sheet.Range("CLASSESTIMATE").value = IIf(Me.classVerified, "BRAND", "ESTIMATE")
+    sheet.Range("GLC").value = Me.glc
+    sheet.Range("HEIGHTESTIMATE").value = IIf(Me.heightVerified, "BRAND", "ESTIMATE")
     
     'Footer info
-    Sheet.Range("LATITUDE") = Me.latitude
-    Sheet.Range("LONGITUDE") = Me.longitude
-    Sheet.Range("CEID").value = Me.existingCEID
+    sheet.Range("LATITUDE") = Me.latitude
+    sheet.Range("LONGITUDE") = Me.longitude
+    sheet.Range("CEID").value = Me.existingCEID
     If Me.existingCEID <> Me.gisCEID And Utilities.isCEID(Me.gisCEID) Then
         If Me.notes <> "" Then Me.notes = vbLf & Me.notes
         Me.notes = "Old GIS CEID: " & Me.gisCEID & Me.notes
     End If
-    Sheet.Range("ADDRESS").value = WorksheetFunction.Proper(Me.address)
+    sheet.Range("ADDRESS").value = WorksheetFunction.Proper(Me.address)
     
     'Applicant info
     For i = 1 To 3
         If i > Me.applicantGuys.count Then Exit For
         Set guy = Me.applicantGuys(i)
-        Sheet.Range("NEWAPPSIZE").offSet(i - 1, 0) = guy.proposedSize
-        Sheet.Range("NEWAPPLEAD").offSet(i - 1, 0) = guy.proposedLead
-        Sheet.Range("NEWAPPDIR").offSet(i - 1, 0) = guy.proposedDirection
+        sheet.Range("NEWAPPSIZE").offSet(i - 1, 0) = guy.proposedSize
+        sheet.Range("NEWAPPLEAD").offSet(i - 1, 0) = guy.proposedLead
+        sheet.Range("NEWAPPDIR").offSet(i - 1, 0) = guy.proposedDirection
     Next i
-    If Me.applicant.height > 0 Then Sheet.Range("PROPOSEDHEIGHT").value = Utilities.inchesToFeetInches(Me.applicant.height)
-    If Me.applicant.modification <> Me.applicant.height And Me.applicant.modification > 0 Then Sheet.Range("CMRF1").value = Utilities.inchesToFeetInches(Me.applicant.modification)
-    Sheet.Range("PROPOSEDDIAMETER") = Me.applicant.diameter
+    If Me.applicant.height > 0 Then sheet.Range("PROPOSEDHEIGHT").value = Utilities.inchesToFeetInches(Me.applicant.height)
+    If Me.applicant.modification <> Me.applicant.height And Me.applicant.modification > 0 Then sheet.Range("CMRF1").value = Utilities.inchesToFeetInches(Me.applicant.modification)
+    sheet.Range("PROPOSEDDIAMETER") = Me.applicant.diameter
     
     'Span info
     Dim Span As Span
     For Each Span In Me.spans
-        Sheet.Range("SPAN" & Span.spanSlot).value = Round(Span.distance, 1) & "'"
-        Sheet.Range("SPAN" & Span.spanSlot).HorizontalAlignment = xlLeft
-        Sheet.Range("TOPOLE" & Span.spanSlot).value = Span.getToSpan()
-        Sheet.Range("TOPOLE" & Span.spanSlot).HorizontalAlignment = xlLeft
-        Sheet.Range("CLEARANCE" & Span.spanSlot).value = "15'6"""
+        sheet.Range("SPAN" & Span.spanSlot).value = Round(Span.distance, 1) & "'"
+        sheet.Range("SPAN" & Span.spanSlot).HorizontalAlignment = xlLeft
+        sheet.Range("TOPOLE" & Span.spanSlot).value = Span.getToSpan()
+        sheet.Range("TOPOLE" & Span.spanSlot).HorizontalAlignment = xlLeft
+        sheet.Range("CLEARANCE" & Span.spanSlot).value = "15'6"""
         If Me.applicant.midspans.exists(Span.spanSlot) Then
-            Sheet.Range("TOPOLE" & Span.spanSlot).offSet(1, 0).value = Utilities.inchesToFeetInches(Me.applicant.midspans(Span.spanSlot))
-            If Me.applicant.tensions.exists(Span.spanSlot) Then Sheet.Range("TOPOLE" & Span.spanSlot).offSet(2, 0).value = Me.applicant.tensions(Span.spanSlot)
+            sheet.Range("TOPOLE" & Span.spanSlot).offSet(1, 0).value = Utilities.inchesToFeetInches(Me.applicant.midspans(Span.spanSlot))
+            If Me.applicant.tensions.exists(Span.spanSlot) Then sheet.Range("TOPOLE" & Span.spanSlot).offSet(2, 0).value = Me.applicant.tensions(Span.spanSlot)
         End If
         Call Span.setLowestPowerWire
         If Not Span.lowestPowerWire Is Nothing Then
             If Span.lowestPowerWire.componentType = "SVC" Then
-                Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(-2, 0).value = Utilities.inchesToFeetInches(Span.lowestPowerWire.midspans(Span.spanSlot) - 12)
+                sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(-2, 0).value = Utilities.inchesToFeetInches(Span.lowestPowerWire.midspans(Span.spanSlot) - 12)
             Else
-                Sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(-2, 0).value = Utilities.inchesToFeetInches(Span.lowestPowerWire.midspans(Span.spanSlot) - 30)
+                sheet.Range("CMMIDSPAN" & Span.spanSlot).offSet(-2, 0).value = Utilities.inchesToFeetInches(Span.lowestPowerWire.midspans(Span.spanSlot) - 30)
             End If
         End If
     Next Span
@@ -572,8 +573,8 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
     If Me.anchors.count > 6 Then
         For i = 1 To Me.anchors.count - 6
             Application.CutCopyMode = False
-            Sheet.Rows(53).Copy
-            Sheet.Rows(54).Insert shift:=DOWN
+            sheet.Rows(53).Copy
+            sheet.Rows(54).Insert shift:=DOWN
             Application.CutCopyMode = False
         Next i
     End If
@@ -582,10 +583,10 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
     Dim anchor As anchor
     Dim anchorCount As Integer
     For Each anchor In Me.anchors
-        Sheet.Range("ANCHOROWNER").offSet(anchorCount, 0).value = WorksheetFunction.Proper(anchor.owner)
-        If anchor.ceCount > 1 Then Sheet.Range("ANCHOROWNER").offSet(anchorCount, 0).value = "(x" & anchor.ceCount & ")" & Sheet.Range("ANCHOROWNER").offSet(anchorCount, 0).value
-        Sheet.Range("ANCHORLEAD").offSet(anchorCount, 0).value = anchor.distance & "'"
-        Sheet.Range("ANCHORDIRECTION").offSet(anchorCount, 0).value = anchor.direction & "(" & anchor.angle & ")"
+        sheet.Range("ANCHOROWNER").offSet(anchorCount, 0).value = WorksheetFunction.Proper(anchor.owner)
+        If anchor.ceCount > 1 Then sheet.Range("ANCHOROWNER").offSet(anchorCount, 0).value = "(x" & anchor.ceCount & ")" & sheet.Range("ANCHOROWNER").offSet(anchorCount, 0).value
+        sheet.Range("ANCHORLEAD").offSet(anchorCount, 0).value = anchor.distance & "'"
+        sheet.Range("ANCHORDIRECTION").offSet(anchorCount, 0).value = anchor.direction & "(" & anchor.angle & ")"
         anchorCount = anchorCount + 1
     Next anchor
     
@@ -593,23 +594,23 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
     Dim Equipment As Equipment
     For Each Equipment In Me.equipments
         If Equipment.componentType = "XFMR" Or Equipment.componentType = "CAPACITOR" Or Equipment.componentType = "RECLOSER" Or Equipment.componentType = "REGULATOR" Then
-            Sheet.Range("EQUIPMENT") = Equipment.componentType
-            Sheet.Range("EQUIPMENTHEIGHT") = Equipment.getDisplayHeight
-            Sheet.Range("EQUIPMENTSIZE") = Equipment.size
-            If Equipment.componentType = "CO" Then Sheet.Range("INVENTORY").value = "CO"
+            sheet.Range("EQUIPMENT") = Equipment.componentType
+            sheet.Range("EQUIPMENTHEIGHT") = Equipment.getDisplayHeight
+            sheet.Range("EQUIPMENTSIZE") = Equipment.size
+            If Equipment.componentType = "CO" Then sheet.Range("INVENTORY").value = "CO"
             Exit For
         End If
     Next Equipment
     
     'CMRF Section
-    Call fillCMRF(Sheet)
+    Call fillCMRF(sheet)
     
     'Make space for comms if needed
     If Me.commComponents.count > 11 Then
         For i = 1 To Me.commComponents.count - 11
             Application.CutCopyMode = False
-            Sheet.Rows(46).Copy
-            Sheet.Rows(47).Insert shift:=DOWN
+            sheet.Rows(46).Copy
+            sheet.Rows(47).Insert shift:=DOWN
             Application.CutCopyMode = False
         Next i
     End If
@@ -621,24 +622,24 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
         Dim category As String: category = ""
         If comp.componentType = "DROP" Then category = " SVC"
         If comp.componentType = "MSG" Then category = " MSG"
-        Sheet.Range("CMOWNER").offSet(i, 0).value = comp.owner & category
+        sheet.Range("CMOWNER").offSet(i, 0).value = comp.owner & category
         
-        Sheet.Range("CMHEIGHT").offSet(i, 0).value = Utilities.inchesToFeetInches(comp.height)
-        Sheet.Range("CMSIZE").offSet(i, 0).value = comp.size
+        sheet.Range("CMHEIGHT").offSet(i, 0).value = Utilities.inchesToFeetInches(comp.height)
+        sheet.Range("CMSIZE").offSet(i, 0).value = comp.size
         If TypeOf comp Is wire Then
-            If comp.wepHeight > 0 Then Sheet.Range("CMHEIGHT").offSet(i, 0).value = Sheet.Range("CMHEIGHT").offSet(i, 0).value & "(" & Utilities.inchesToFeetInches(comp.wepHeight) & ")"
+            If comp.wepHeight > 0 Then sheet.Range("CMHEIGHT").offSet(i, 0).value = sheet.Range("CMHEIGHT").offSet(i, 0).value & "(" & Utilities.inchesToFeetInches(comp.wepHeight) & ")"
             For j = 1 To maxSpans
                 If comp.midspans.exists(j) Then
                     Set Span = Me.findSpan(j)
-                    Sheet.Range("CMMIDSPAN" & j).offSet(i, 0).value = comp.getDisplayMidspan(Me.findSpan(j))
-                    Sheet.Range("CMMIDSPAN" & j).offSet(i, 0).HorizontalAlignment = xlLeft
+                    sheet.Range("CMMIDSPAN" & j).offSet(i, 0).value = comp.getDisplayMidspan(Me.findSpan(j))
+                    sheet.Range("CMMIDSPAN" & j).offSet(i, 0).HorizontalAlignment = xlLeft
                 Else
-                    Sheet.Range("CMMIDSPAN" & j).offSet(i, 0).value = "-"
+                    sheet.Range("CMMIDSPAN" & j).offSet(i, 0).value = "-"
                 End If
             Next j
             
             If comp.modification > 0 And comp.height <> comp.modification Then
-                Set modcell = findModCell(Sheet, comp.height, comp.owner, True)
+                Set modcell = findModCell(sheet, comp.height, comp.owner, True)
                 If Not modcell Is Nothing Then
                     modcell.value = Utilities.inchesToFeetInches(comp.modification)
                 End If
@@ -646,10 +647,10 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
             
         Else
             For j = 1 To maxSpans
-                Sheet.Range("CMMIDSPAN" & j).offSet(i, 0).value = "-"
+                sheet.Range("CMMIDSPAN" & j).offSet(i, 0).value = "-"
             Next j
             If TypeOf comp Is guy Then
-                Sheet.Range("CMOWNER").offSet(i, 0).value = comp.owner & " DG"
+                sheet.Range("CMOWNER").offSet(i, 0).value = comp.owner & " DG"
             End If
         End If
     Next i
@@ -659,8 +660,8 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
     If Me.utilComponents.count > 12 Then
         For i = 1 To Me.utilComponents.count - 12
             Application.CutCopyMode = False
-            Sheet.Rows(29).Copy
-            Sheet.Rows(30).Insert shift:=DOWN
+            sheet.Rows(29).Copy
+            sheet.Rows(30).Insert shift:=DOWN
             Application.CutCopyMode = False
         Next i
     End If
@@ -670,59 +671,59 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
     Dim descCount As Integer
     For i = 0 To Me.utilComponents.count - 1
         Set comp = Me.utilComponents(i + 1)
-        Sheet.Range("UTTYPE").offSet(i, 0).value = comp.componentType
-        Sheet.Range("UTHEIGHT").offSet(i, 0).value = Utilities.inchesToFeetInches(comp.height)
-        Sheet.Range("UTSIZE").offSet(i, 0).value = comp.size
+        sheet.Range("UTTYPE").offSet(i, 0).value = comp.componentType
+        sheet.Range("UTHEIGHT").offSet(i, 0).value = Utilities.inchesToFeetInches(comp.height)
+        sheet.Range("UTSIZE").offSet(i, 0).value = comp.size
         If TypeOf comp Is wire Then
-            If comp.wepHeight > 0 Then Sheet.Range("UTHEIGHT").offSet(i, 0).value = Sheet.Range("UTHEIGHT").offSet(i, 0).value & "(" & Utilities.inchesToFeetInches(comp.wepHeight) & ")"
+            If comp.wepHeight > 0 Then sheet.Range("UTHEIGHT").offSet(i, 0).value = sheet.Range("UTHEIGHT").offSet(i, 0).value & "(" & Utilities.inchesToFeetInches(comp.wepHeight) & ")"
             If comp.componentType = "PRI" And InStr(comp.size, "Ø") > 0 Then
-                Sheet.Range("DESC").offSet(descCount, 0).value = Mid(comp.size, InStr(comp.size, "Ø") - 1, 2)
-                Sheet.Range("DESC").offSet(descCount, 0).HorizontalAlignment = xlLeft
-                Sheet.Range("SIZE").offSet(descCount, 0).value = Left(comp.size, Len(comp.size) - 3)
-                Sheet.Range("SIZE").offSet(descCount, 0).HorizontalAlignment = xlLeft
+                sheet.Range("DESC").offSet(descCount, 0).value = Mid(comp.size, InStr(comp.size, "Ø") - 1, 2)
+                sheet.Range("DESC").offSet(descCount, 0).HorizontalAlignment = xlLeft
+                sheet.Range("SIZE").offSet(descCount, 0).value = Left(comp.size, Len(comp.size) - 3)
+                sheet.Range("SIZE").offSet(descCount, 0).HorizontalAlignment = xlLeft
                 primaryDirections = ""
                 For Each midspanSlot In comp.midspans
                     If primaryDirections <> "" Then primaryDirections = primaryDirections & "/"
                     primaryDirections = primaryDirections & Me.findSpan(midspanSlot).direction
                 Next midspanSlot
-                Sheet.Range("DIRECTION").offSet(descCount, 0).value = primaryDirections
+                sheet.Range("DIRECTION").offSet(descCount, 0).value = primaryDirections
                 descCount = descCount + 1
             End If
             For j = 1 To maxSpans
                 If comp.midspans.exists(j) Then
-                    Sheet.Range("UTMIDSPAN" & j).offSet(i, 0).value = comp.getDisplayMidspan(Me.findSpan(j))
-                    Sheet.Range("UTMIDSPAN" & j).offSet(i, 0).HorizontalAlignment = xlLeft
+                    sheet.Range("UTMIDSPAN" & j).offSet(i, 0).value = comp.getDisplayMidspan(Me.findSpan(j))
+                    sheet.Range("UTMIDSPAN" & j).offSet(i, 0).HorizontalAlignment = xlLeft
                 Else
-                    Sheet.Range("UTMIDSPAN" & j).offSet(i, 0).value = "-"
+                    sheet.Range("UTMIDSPAN" & j).offSet(i, 0).value = "-"
                 End If
             Next j
         Else
             For j = 1 To maxSpans
-                Sheet.Range("UTMIDSPAN" & j).offSet(i, 0).value = "-"
+                sheet.Range("UTMIDSPAN" & j).offSet(i, 0).value = "-"
             Next j
-            Sheet.Range("UTHEIGHT").offSet(i, 0).value = comp.getDisplayHeight()
+            sheet.Range("UTHEIGHT").offSet(i, 0).value = comp.getDisplayHeight()
         End If
         
         If comp.componentType = "SL" Then
-            Sheet.Range("STLTBRKT") = Utilities.inchesToFeetInches(comp.bottomHeight)
+            sheet.Range("STLTBRKT") = Utilities.inchesToFeetInches(comp.bottomHeight)
         ElseIf comp.size = "SL" Then
-            Sheet.Range("STLTDL") = Utilities.inchesToFeetInches(comp.height)
+            sheet.Range("STLTDL") = Utilities.inchesToFeetInches(comp.height)
         End If
     Next i
-    If Sheet.Range("STLTBRKT") = "" Then Sheet.Range("STLTBRKT") = "N/A"
-    If Sheet.Range("STLTDL") = "" Then Sheet.Range("STLTDL") = "N/A"
+    If sheet.Range("STLTBRKT") = "" Then sheet.Range("STLTBRKT") = "N/A"
+    If sheet.Range("STLTDL") = "" Then sheet.Range("STLTDL") = "N/A"
     Call Me.setLowestPower
-    Sheet.Range("LWSTPWR") = Utilities.inchesToFeetInches(Me.lowestPower)
+    sheet.Range("LWSTPWR") = Utilities.inchesToFeetInches(Me.lowestPower)
     
     'Misc info
     Call setLineStructureTypes
-    If Me.Bonded <> "" Then Sheet.Range("BONDED") = Me.Bonded
-    Sheet.Range("TANGENT") = Me.tangent
-    Sheet.Range("ANGLE") = Me.angle
-    Sheet.Range("CORNER") = Me.corner
-    Sheet.Range("DEADEND") = Me.deadend
-    Sheet.Range("BUCK") = Me.buck
-    Sheet.Range("SECONLY") = Me.secOnly
+    If Me.Bonded <> "" Then sheet.Range("BONDED") = Me.Bonded
+    sheet.Range("TANGENT") = Me.tangent
+    sheet.Range("ANGLE") = Me.angle
+    sheet.Range("CORNER") = Me.corner
+    sheet.Range("DEADEND") = Me.deadend
+    sheet.Range("BUCK") = Me.buck
+    sheet.Range("SECONLY") = Me.secOnly
     If Me.treeWork Then
         If Me.notes <> "" Then Me.notes = Me.notes & vbLf
         Me.notes = Me.notes & "Tree work needed for pole."
@@ -734,22 +735,22 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
         End If
     Next Span
     If Me.hammerTestFailed Then
-        Sheet.Range("DET").offSet(0, 1).value = "Hammer Test Failed"
+        sheet.Range("DET").offSet(0, 1).value = "Hammer Test Failed"
         If Me.notes <> "" Then Me.notes = Me.notes & vbLf
         Me.notes = Me.notes & "Hammer test failed."
     End If
     If Me.visualCheckFailed Then
         If Me.notes <> "" Then Me.notes = Me.notes & vbLf
         Me.notes = Me.notes & "Fielder visual test failed."
-        If Sheet.Range("DET").offSet(0, 1).value = "" Then Sheet.Range("DET").offSet(0, 1).value = "Fielder Visual Test Failed"
+        If sheet.Range("DET").offSet(0, 1).value = "" Then sheet.Range("DET").offSet(0, 1).value = "Fielder Visual Test Failed"
     End If
-    Sheet.Range("NOTES") = Me.notes
+    sheet.Range("NOTES") = Me.notes
     
     'Violations
     Call calculateViolations
-    Sheet.Range("SEP").offSet(0, 1).value = Me.violation40SZV
-    Sheet.Range("CLEARANCE").offSet(0, 1).value = Me.violationUtil156MSGCV
-    Sheet.Range("CLEARANCE").offSet(1, 0).value = Me.violationCom156MSGCV
+    sheet.Range("SEP").offSet(0, 1).value = Me.violation40SZV
+    sheet.Range("CLEARANCE").offSet(0, 1).value = Me.violationUtil156MSGCV
+    sheet.Range("CLEARANCE").offSet(1, 0).value = Me.violationCom156MSGCV
     
     Dim separationViolations As Collection: Set separationViolations = New Collection
     separationViolations.Add Me.violation30MSSV
@@ -758,9 +759,9 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
     separationViolations.Add Me.violation40SLSV
     separationViolations.Add Me.violation12SLDLSV
     
-    Sheet.Range("SEP").offSet(1, 0).value = Utilities.JoinCollection(separationViolations, vbLf)
+    sheet.Range("SEP").offSet(1, 0).value = Utilities.JoinCollection(separationViolations, vbLf)
     
-    Sheet.Protect _
+    sheet.Protect _
         Password:="", _
         DrawingObjects:=False, _
         Contents:=True, _
@@ -773,7 +774,7 @@ Public Sub fillSheet(Sheet As Worksheet, maxSpans As Integer, project As project
         AllowDeletingColumns:=False, _
         AllowDeletingRows:=False
 
-    Call ThisWorkbook.decideTabColor(Sheet)
+    Call ThisWorkbook.decideTabColor(sheet)
 
 End Sub
 
@@ -986,22 +987,22 @@ Public Function Calculate40SLSV() As String()
     Calculate40SLSV = results
 End Function
 
-Public Sub clearCMRF(Sheet As Worksheet)
+Public Sub clearCMRF(sheet As Worksheet)
     For i = 1 To 8
-        Sheet.Range("COMM" & i).value = "COMM #" & i
-        Sheet.Range("COMM" & i).HorizontalAlignment = xlCenter
-        Sheet.Range("COMM" & i).offSet(2, 0).value = ""
-        Sheet.Range("COMM" & i).offSet(2, 0).offSet(0, 1).value = ""
+        sheet.Range("COMM" & i).value = "COMM #" & i
+        sheet.Range("COMM" & i).HorizontalAlignment = xlCenter
+        sheet.Range("COMM" & i).offSet(2, 0).value = ""
+        sheet.Range("COMM" & i).offSet(2, 0).offSet(0, 1).value = ""
     Next i
     
-    Dim row As Integer: row = Sheet.Range("COMM1").row + 4
+    Dim row As Integer: row = sheet.Range("COMM1").row + 4
     For i = 0 To 50
-        If row = Sheet.Range("TROWTOP").row Then Exit For
-        Sheet.Rows(row).Delete
+        If row = sheet.Range("TROWTOP").row Then Exit For
+        sheet.Rows(row).Delete
     Next i
 End Sub
 
-Public Sub fillCMRF(Sheet As Worksheet)
+Public Sub fillCMRF(sheet As Worksheet)
     Dim wire As wire
     Dim comms As scripting.Dictionary
     Set comms = New scripting.Dictionary
@@ -1019,17 +1020,17 @@ Public Sub fillCMRF(Sheet As Worksheet)
     Next commOwner
     
     If maxComms > 1 Then
-        targetRow = Sheet.Range("TROWTOP").row
+        targetRow = sheet.Range("TROWTOP").row
         rowsToAdd = 2 * (maxComms - 1)
-        Sheet.Rows(targetRow).Resize(rowsToAdd).Insert shift:=xlDown
-        Sheet.Rows(targetRow).Resize(rowsToAdd).ClearFormats
+        sheet.Rows(targetRow).Resize(rowsToAdd).Insert shift:=xlDown
+        sheet.Rows(targetRow).Resize(rowsToAdd).ClearFormats
     End If
     
     Dim commOwnerCount As Integer
     For Each commOwner In comms
         commOwnerCount = commOwnerCount + 1
-        Sheet.Range("COMM" & commOwnerCount).value = commOwner
-        Sheet.Range("COMM" & commOwnerCount).HorizontalAlignment = xlLeft
+        sheet.Range("COMM" & commOwnerCount).value = commOwner
+        sheet.Range("COMM" & commOwnerCount).HorizontalAlignment = xlLeft
         commCount = 0
         
         'Nondrops first
@@ -1038,11 +1039,11 @@ Public Sub fillCMRF(Sheet As Worksheet)
             If wire.componentType <> "DROP" Then
                 commCount = commCount + 1
                 If commCount > 1 Then
-                    Set SourceRange = Sheet.Range(Sheet.Range("COMM" & commOwnerCount).offSet(2, -1), Sheet.Range("COMM" & commOwnerCount).offSet(3, 1))
+                    Set SourceRange = sheet.Range(sheet.Range("COMM" & commOwnerCount).offSet(2, -1), sheet.Range("COMM" & commOwnerCount).offSet(3, 1))
                     SourceRange.Copy
-                    Sheet.Range("COMM" & commOwnerCount).offSet(2, -1).offSet(((commCount - 1) * 2) - 1, 0).PasteSpecial Paste:=xlPasteAll
+                    sheet.Range("COMM" & commOwnerCount).offSet(2, -1).offSet(((commCount - 1) * 2) - 1, 0).PasteSpecial Paste:=xlPasteAll
                 End If
-                Sheet.Range("COMM" & commOwnerCount).offSet(3, 0).offSet(((commCount - 1) * 2) - 1, 0).value = wire.getDisplayHeight(True)
+                sheet.Range("COMM" & commOwnerCount).offSet(3, 0).offSet(((commCount - 1) * 2) - 1, 0).value = wire.getDisplayHeight(True)
             End If
         Next i
         
@@ -1052,11 +1053,11 @@ Public Sub fillCMRF(Sheet As Worksheet)
             If wire.componentType = "DROP" Then
                 commCount = commCount + 1
                 If commCount > 1 Then
-                    Set SourceRange = Sheet.Range(Sheet.Range("COMM" & commOwnerCount).offSet(2, -1), Sheet.Range("COMM" & commOwnerCount).offSet(3, 1))
+                    Set SourceRange = sheet.Range(sheet.Range("COMM" & commOwnerCount).offSet(2, -1), sheet.Range("COMM" & commOwnerCount).offSet(3, 1))
                     SourceRange.Copy
-                    Sheet.Range("COMM" & commOwnerCount).offSet(2, -1).offSet(((commCount - 1) * 2) - 1, 0).PasteSpecial Paste:=xlPasteAll
+                    sheet.Range("COMM" & commOwnerCount).offSet(2, -1).offSet(((commCount - 1) * 2) - 1, 0).PasteSpecial Paste:=xlPasteAll
                 End If
-                Sheet.Range("COMM" & commOwnerCount).offSet(3, 0).offSet(((commCount - 1) * 2) - 1, 0).value = wire.getDisplayHeight(True)
+                sheet.Range("COMM" & commOwnerCount).offSet(3, 0).offSet(((commCount - 1) * 2) - 1, 0).value = wire.getDisplayHeight(True)
             End If
         Next i
     Next commOwner
