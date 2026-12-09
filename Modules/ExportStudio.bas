@@ -26,64 +26,64 @@ Sub ExportStudioJson()
             jsonPole("Pole Owner") = pole.owner
             jsonPole("Framing Type") = getFramingType(pole)
             jsonPole("NJUNS") = IIf(InStr(pole.njunsTicket, "PT") > 0, pole.njunsTicket, "")
-            jsonPole("New Attachment - Attach Height") = pole.Sheet.Range("CMRF1").value
-            jsonPole("New Attachment - Midspans") = pole.Sheet.Range("CMRF2").value
-            jsonPole("New Attachment - Downguys") = pole.Sheet.Range("CMRF3").value
-            jsonPole("Ok to Attach Before Work") = pole.Sheet.Range("SUMSHEET1").value
-            jsonPole("Work Required Before Attach") = pole.Sheet.Range("SUMSHEET2").value
-            jsonPole("CE to Correct Violations") = pole.Sheet.Range("SUMSHEET3").value
-            jsonPole("Comm to Correct Violations") = pole.Sheet.Range("SUMSHEET4").value
-            jsonPole("CE Maintenance Work Required") = pole.Sheet.Range("SUMSHEET5").value
-            jsonPole("CE Make Ready Work Required") = pole.Sheet.Range("SUMSHEET6").value
-            jsonPole("Com. Make Ready Work Required") = pole.Sheet.Range("SUMSHEET7").value
-            jsonPole("Attachment Denied") = pole.Sheet.Range("SUMSHEET8").value
-            jsonPole("Foriegn Pole") = pole.Sheet.Range("SUMSHEET9").value
-            jsonPole("PAAPMS") = pole.Sheet.Range("SUMSHEET10").value
-            jsonPole("Alt Designs") = Replace(pole.Sheet.Range("SUMSHEET11").value, "-", "")
+            jsonPole("New Attachment - Attach Height") = pole.sheet.Range("CMRF1").value
+            jsonPole("New Attachment - Midspans") = pole.sheet.Range("CMRF2").value
+            jsonPole("New Attachment - Downguys") = pole.sheet.Range("CMRF3").value
+            jsonPole("Ok to Attach Before Work") = pole.sheet.Range("SUMSHEET1").value
+            jsonPole("Work Required Before Attach") = pole.sheet.Range("SUMSHEET2").value
+            jsonPole("CE to Correct Violations") = pole.sheet.Range("SUMSHEET3").value
+            jsonPole("Comm to Correct Violations") = pole.sheet.Range("SUMSHEET4").value
+            jsonPole("CE Maintenance Work Required") = pole.sheet.Range("SUMSHEET5").value
+            jsonPole("CE Make Ready Work Required") = pole.sheet.Range("SUMSHEET6").value
+            jsonPole("Com. Make Ready Work Required") = pole.sheet.Range("SUMSHEET7").value
+            jsonPole("Attachment Denied") = pole.sheet.Range("SUMSHEET8").value
+            jsonPole("Foriegn Pole") = pole.sheet.Range("SUMSHEET9").value
+            jsonPole("PAAPMS") = pole.sheet.Range("SUMSHEET10").value
+            jsonPole("Alt Designs") = Replace(pole.sheet.Range("SUMSHEET11").value, "-", "")
             jsonPole("HVD Structure #") = pole.hvd
             jsonPole("PPRR Required") = pole.pprr
             jsonPole("Tree Trimming Required") = pole.treeWork
             jsonPole("Outage Management Required") = pole.outage
-            jsonPole("Site Coordination Required") = pole.Sheet.Range("SITECOOR")
-            jsonPole("Pole Denial Reason") = IIf(pole.denied, pole.Sheet.Range("SUMSHEET14"), "")
-            jsonPole("As-Is %") = FixPercentage(pole.Sheet.Range("ASIS"))
-            jsonPole("New App %") = FixPercentage(pole.Sheet.Range("NEWAPP"))
+            jsonPole("Site Coordination Required") = pole.sheet.Range("SITECOOR")
+            jsonPole("Pole Denial Reason") = IIf(pole.denied, pole.sheet.Range("SUMSHEET14"), "")
+            jsonPole("As-Is %") = FixPercentage(pole.sheet.Range("ASIS"))
+            jsonPole("New App %") = FixPercentage(pole.sheet.Range("NEWAPP"))
             jsonPole("Existing Height of Lowest Power Attachment") = Utilities.inchesToFeetInches(pole.lowestPower)
             jsonPole("Existing Height of Streetlight from bottom of bracket") = Utilities.inchesToFeetInches(pole.slBottomBracketHeight)
-            jsonPole("Equipment") = getEquipment(pole.Sheet.Range("EQUIPMENT"))
+            jsonPole("Equipment") = getEquipment(pole.sheet.Range("EQUIPMENT"))
             jsonPole("Clearance Requirement") = getClearance(pole)
-            jsonPole("Room to Guy") = Not (pole.Sheet.Range("ROOMTOGUY") = "NO")
-            jsonPole("Guying Comments") = IIf(pole.Sheet.Range("GUYCOMMENT").value <> "", pole.Sheet.Range("GUYCOMMENT").value, "")
-            jsonPole("CE Work - Violations - Emergency Work") = pole.Sheet.Range("EW").offSet(0, 1).value <> ""
-            jsonPole("CE Work - Violations - Pole Loading") = pole.Sheet.Range("PL").offSet(0, 1).value <> ""
-            jsonPole("CE Work - Violations - Safety Zone Violation") = pole.Sheet.Range("SZV").offSet(0, 1).value <> "" Or pole.Sheet.Range("SZV").offSet(1, 0).value <> ""
-            jsonPole("CE Work - Violations - Midspan Seperation") = pole.Sheet.Range("MSS").offSet(0, 1).value <> "" Or pole.Sheet.Range("MSS").offSet(1, 0).value <> ""
-            jsonPole("CE Work - Violations - Deterioration") = pole.Sheet.Range("DET").offSet(0, 1).value <> ""
-            jsonPole("CE Work - Violations - Missing or Broken CE Strain Ins") = pole.Sheet.Range("MBCSI").offSet(0, 2).value <> ""
-            jsonPole("CE Work - Violations - Missing or Broken CE Guy Marker") = pole.Sheet.Range("MBCGM").offSet(0, 2).value <> ""
-            jsonPole("CE Work - Violations - Missing or Broken Guys") = pole.Sheet.Range("CEMBG").offSet(0, 2).value <> ""
-            jsonPole("CE Work - Violations - Missing or Broken STL Molding") = pole.Sheet.Range("MBSM").offSet(0, 1).value = "YES"
-            jsonPole("CE Work - Violations - UnBonded Streetlight") = pole.Sheet.Range("BONDED").value = "NO"
-            jsonPole("CE Work - Violations - Other") = pole.Sheet.Range("CEOTHER").offSet(0, 1).value <> "" Or pole.Sheet.Range("CEOTHER").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Separation") = pole.Sheet.Range("SEP").offSet(0, 1).value <> "" Or pole.Sheet.Range("SEP").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Clearance") = pole.Sheet.Range("CLEARANCE").offSet(0, 1).value <> "" Or pole.Sheet.Range("CLEARANCE").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Illegal Equipment") = pole.Sheet.Range("IE").offSet(0, 1).value <> "" Or pole.Sheet.Range("IE").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Illegal Anchor") = pole.Sheet.Range("IA").offSet(0, 1).value <> "" Or pole.Sheet.Range("IA").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Missing or Broken CE Strain Ins") = pole.Sheet.Range("MBSI").offSet(0, 1).value <> "" Or pole.Sheet.Range("MBSI").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Missing or Broken CE Guy Marker") = pole.Sheet.Range("MBGM").offSet(0, 1).value <> "" Or pole.Sheet.Range("MBGM").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Missing or Broken Guys") = pole.Sheet.Range("COMMBG").offSet(0, 1).value <> "" Or pole.Sheet.Range("COMMBG").offSet(1, 0).value <> ""
-            jsonPole("Communication Work - Violations - Other") = pole.Sheet.Range("COMOTHER").offSet(0, 1).value <> "" Or pole.Sheet.Range("COMOTHER").offSet(1, 0).value <> ""
+            jsonPole("Room to Guy") = Not (pole.sheet.Range("ROOMTOGUY") = "NO")
+            jsonPole("Guying Comments") = IIf(pole.sheet.Range("GUYCOMMENT").value <> "", pole.sheet.Range("GUYCOMMENT").value, "")
+            jsonPole("CE Work - Violations - Emergency Work") = pole.sheet.Range("EW").offSet(0, 1).value <> ""
+            jsonPole("CE Work - Violations - Pole Loading") = pole.sheet.Range("PL").offSet(0, 1).value <> ""
+            jsonPole("CE Work - Violations - Safety Zone Violation") = pole.sheet.Range("SZV").offSet(0, 1).value <> "" Or pole.sheet.Range("SZV").offSet(1, 0).value <> ""
+            jsonPole("CE Work - Violations - Midspan Seperation") = pole.sheet.Range("MSS").offSet(0, 1).value <> "" Or pole.sheet.Range("MSS").offSet(1, 0).value <> ""
+            jsonPole("CE Work - Violations - Deterioration") = pole.sheet.Range("DET").offSet(0, 1).value <> ""
+            jsonPole("CE Work - Violations - Missing or Broken CE Strain Ins") = pole.sheet.Range("MBCSI").offSet(0, 2).value <> ""
+            jsonPole("CE Work - Violations - Missing or Broken CE Guy Marker") = pole.sheet.Range("MBCGM").offSet(0, 2).value <> ""
+            jsonPole("CE Work - Violations - Missing or Broken Guys") = pole.sheet.Range("CEMBG").offSet(0, 2).value <> ""
+            jsonPole("CE Work - Violations - Missing or Broken STL Molding") = pole.sheet.Range("MBSM").offSet(0, 1).value = "YES"
+            jsonPole("CE Work - Violations - UnBonded Streetlight") = pole.sheet.Range("BONDED").value = "NO"
+            jsonPole("CE Work - Violations - Other") = pole.sheet.Range("CEOTHER").offSet(0, 1).value <> "" Or pole.sheet.Range("CEOTHER").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Separation") = pole.sheet.Range("SEP").offSet(0, 1).value <> "" Or pole.sheet.Range("SEP").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Clearance") = pole.sheet.Range("CLEARANCE").offSet(0, 1).value <> "" Or pole.sheet.Range("CLEARANCE").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Illegal Equipment") = pole.sheet.Range("IE").offSet(0, 1).value <> "" Or pole.sheet.Range("IE").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Illegal Anchor") = pole.sheet.Range("IA").offSet(0, 1).value <> "" Or pole.sheet.Range("IA").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Missing or Broken CE Strain Ins") = pole.sheet.Range("MBSI").offSet(0, 1).value <> "" Or pole.sheet.Range("MBSI").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Missing or Broken CE Guy Marker") = pole.sheet.Range("MBGM").offSet(0, 1).value <> "" Or pole.sheet.Range("MBGM").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Missing or Broken Guys") = pole.sheet.Range("COMMBG").offSet(0, 1).value <> "" Or pole.sheet.Range("COMMBG").offSet(1, 0).value <> ""
+            jsonPole("Communication Work - Violations - Other") = pole.sheet.Range("COMOTHER").offSet(0, 1).value <> "" Or pole.sheet.Range("COMOTHER").offSet(1, 0).value <> ""
             
             Set results = determineEngineeringCost(pole)
-            If InStr(pole.Sheet.Range("SUMSHEET11").value, "2") > 0 And InStr(pole.Sheet.Range("SUMSHEET11").value, "3") > 0 Then
+            If InStr(pole.sheet.Range("SUMSHEET11").value, "2") > 0 And InStr(pole.sheet.Range("SUMSHEET11").value, "3") > 0 Then
                 jsonPole("Alt 2 Cost") = "$" & results(2)
                 jsonPole("Alt 3 Cost") = "$" & results(2)
                 jsonPole("Total Alt Cost") = "$" & Round(CDbl(results(2)) * 2, 2)
-            ElseIf InStr(pole.Sheet.Range("SUMSHEET11").value, "2") > 0 Then
+            ElseIf InStr(pole.sheet.Range("SUMSHEET11").value, "2") > 0 Then
                 jsonPole("Alt 2 Cost") = "$" & results(2)
                 jsonPole("Alt 3 Cost") = "$0.00"
                 jsonPole("Total Alt Cost") = "$" & results(2)
-            ElseIf InStr(pole.Sheet.Range("SUMSHEET11").value, "3") > 0 Then
+            ElseIf InStr(pole.sheet.Range("SUMSHEET11").value, "3") > 0 Then
                 jsonPole("Alt 2 Cost") = "$0.00"
                 jsonPole("Alt 3 Cost") = "$" & results(2)
                 jsonPole("Total Alt Cost") = "$" & results(2)
@@ -193,7 +193,7 @@ Private Function getCommBundles(pole As pole) As Collection
     Dim wire As wire
     For i = 1 To 6
         Dim commOwner As String
-        Set cell = pole.Sheet.Range("COMM" & i)
+        Set cell = pole.sheet.Range("COMM" & i)
         Dim commBundle As Collection: Set commBundle = New Collection
         commOwner = cell.value
         If InStr(commOwner, "COMM #") > 0 Then Exit For
