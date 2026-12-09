@@ -19,14 +19,14 @@ Public Sub ExportTree()
         
     Set tree_ws = ThisWorkbook.sheets("Tree ROW")
     
-    Dim lastRow, lastCol As Long
+    Dim LastRow, lastCol As Long
     
-    lastRow = 200
+    LastRow = 200
     lastCol = 16
     
     Set newWorkBook = Workbooks.Add
     Set destWs = newWorkBook.Worksheets(1)
-    Set copyRange = tree_ws.Range(tree_ws.cells(1, 1), tree_ws.cells(lastRow, lastCol))
+    Set copyRange = tree_ws.Range(tree_ws.cells(1, 1), tree_ws.cells(LastRow, lastCol))
     
     copyRange.Copy
     With destWs.Range("A1")
@@ -34,7 +34,7 @@ Public Sub ExportTree()
         .PasteSpecial xlPasteColumnWidths
     End With
     
-    For i = 1 To lastRow
+    For i = 1 To LastRow
         destWs.Rows(i).RowHeight = tree_ws.Rows(i).RowHeight
     Next i
     
@@ -55,13 +55,13 @@ Public Sub clipboardPPRRParcelNumbers()
     
     Dim tree_ws As Worksheet
     Set tree_ws = ThisWorkbook.sheets("Tree ROW")
-    Dim lastRow As Long
-    lastRow = tree_ws.cells(tree_ws.Rows.count, 1).End(xlUp).row
+    Dim LastRow As Long
+    LastRow = tree_ws.cells(tree_ws.Rows.count, 1).End(xlUp).row
     
     Set parcels = New scripting.Dictionary
     Set poleNumbers = New scripting.Dictionary
     
-    For Each cell In tree_ws.Range(tree_ws.cells(6, 18), tree_ws.cells(lastRow, 18))
+    For Each cell In tree_ws.Range(tree_ws.cells(6, 18), tree_ws.cells(LastRow, 18))
         If SanitizeString(cell.value) <> "" Then
             If Not parcels.exists(SanitizeString(cell.value)) Then
                 Set parcels(SanitizeString(cell.value)) = New Collection
@@ -99,12 +99,12 @@ Public Sub clipboardPPRRDetails()
     
     Dim tree_ws As Worksheet
     Set tree_ws = ThisWorkbook.sheets("Tree Row")
-    Dim lastRow As Long
-    lastRow = tree_ws.cells(tree_ws.Rows.count, 1).End(xlUp).row
+    Dim LastRow As Long
+    LastRow = tree_ws.cells(tree_ws.Rows.count, 1).End(xlUp).row
     
     Set poleNumbers = New scripting.Dictionary
     
-    For Each cell In tree_ws.Range(tree_ws.cells(6, 18), tree_ws.cells(lastRow, 18))
+    For Each cell In tree_ws.Range(tree_ws.cells(6, 18), tree_ws.cells(LastRow, 18))
         If SanitizeString(cell.value) <> "" Then
             If Not poleNumbers.exists(Trim(tree_ws.cells(cell.row, 2))) Then
                 poleNumbers.Add Trim(tree_ws.cells(cell.row, 2)), Nothing
@@ -261,11 +261,11 @@ Public Function CopyFORCDescription(Optional lineBreak As String)
     If lineBreak <> "<br>" Then lineBreak = vbLf
     
     Dim tree_ws As Worksheet: Set tree_ws = ThisWorkbook.sheets("Tree Row")
-    Dim lastRow As Long: lastRow = tree_ws.cells(tree_ws.Rows.count, 1).End(xlUp).row
+    Dim LastRow As Long: LastRow = tree_ws.cells(tree_ws.Rows.count, 1).End(xlUp).row
     
     Set poleNumbers = New scripting.Dictionary
     
-    For Each cell In tree_ws.Range(tree_ws.cells(6, 9), tree_ws.cells(lastRow, 9))
+    For Each cell In tree_ws.Range(tree_ws.cells(6, 9), tree_ws.cells(LastRow, 9))
         If InStr(UCase(SanitizeString(cell.value)), "Y") > 0 Then
             If Not poleNumbers.exists(Trim(tree_ws.cells(cell.row, 2))) Then
                 poleNumbers.Add Trim(tree_ws.cells(cell.row, 2)), Nothing
