@@ -553,72 +553,72 @@ Sub DownloadOutageLists()
                 Dim NewBook As Workbook
                 Set NewBook = Workbooks.Add(xlWBATWorksheet)
                 Call addSensitivityLabel(NewBook)
-                Dim Sheet As Worksheet: Set Sheet = NewBook.sheets(1)
+                Dim sheet As Worksheet: Set sheet = NewBook.sheets(1)
                 
-                Sheet.cells(1, 1).value = "Name"
-                Sheet.cells(1, 2).value = "ReportDate"
-                Sheet.cells(1, 3).value = "DeviceType"
-                Sheet.cells(1, 4).value = "DeviceFID"
-                Sheet.cells(1, 5).value = "DeviceOID"
-                Sheet.cells(1, 6).value = "EID"
-                Sheet.cells(1, 7).value = "FeederID"
-                Sheet.cells(2, 7).value = feederId
-                Sheet.cells(1, 8).value = "FeederID2"
-                Sheet.cells(2, 8).value = feederId2
-                Sheet.cells(1, 9).value = "Substation"
-                Sheet.cells(2, 9).value = substation
-                Sheet.cells(1, 10).value = "Message"
-                Sheet.cells(1, 11).value = "Start Date"
-                Sheet.cells(1, 12).value = "Finish Date"
-                Sheet.cells(1, 13).value = "Alternate Start Date"
-                Sheet.cells(1, 14).value = "Alternate Finish Date"
-                Sheet.cells(1, 15).value = "ConnectedCustomers"
-                Sheet.cells(1, 16).value = "Priority"
-                Sheet.cells(2, 16).value = priorityCount
-                Sheet.cells(1, 17).value = "Multiphase"
-                Sheet.cells(2, 17).value = multiPhaseCount
-                Sheet.cells(1, 18).value = "Other"
-                Sheet.cells(2, 18).value = otherCount
-                Sheet.cells(1, 19).value = "Critical"
-                Sheet.cells(2, 19).value = criticalCount
-                Sheet.cells(1, 20).value = "Disconnected"
-                Sheet.cells(2, 20).value = disconnectedCount
-                Sheet.cells(1, 21).value = "Connected"
-                Sheet.cells(2, 21).value = connectedCount
-                Sheet.cells(1, 22).value = "DisconnectedCustomers"
+                sheet.cells(1, 1).value = "Name"
+                sheet.cells(1, 2).value = "ReportDate"
+                sheet.cells(1, 3).value = "DeviceType"
+                sheet.cells(1, 4).value = "DeviceFID"
+                sheet.cells(1, 5).value = "DeviceOID"
+                sheet.cells(1, 6).value = "EID"
+                sheet.cells(1, 7).value = "FeederID"
+                sheet.cells(2, 7).value = feederId
+                sheet.cells(1, 8).value = "FeederID2"
+                sheet.cells(2, 8).value = feederId2
+                sheet.cells(1, 9).value = "Substation"
+                sheet.cells(2, 9).value = substation
+                sheet.cells(1, 10).value = "Message"
+                sheet.cells(1, 11).value = "Start Date"
+                sheet.cells(1, 12).value = "Finish Date"
+                sheet.cells(1, 13).value = "Alternate Start Date"
+                sheet.cells(1, 14).value = "Alternate Finish Date"
+                sheet.cells(1, 15).value = "ConnectedCustomers"
+                sheet.cells(1, 16).value = "Priority"
+                sheet.cells(2, 16).value = priorityCount
+                sheet.cells(1, 17).value = "Multiphase"
+                sheet.cells(2, 17).value = multiPhaseCount
+                sheet.cells(1, 18).value = "Other"
+                sheet.cells(2, 18).value = otherCount
+                sheet.cells(1, 19).value = "Critical"
+                sheet.cells(2, 19).value = criticalCount
+                sheet.cells(1, 20).value = "Disconnected"
+                sheet.cells(2, 20).value = disconnectedCount
+                sheet.cells(1, 21).value = "Connected"
+                sheet.cells(2, 21).value = connectedCount
+                sheet.cells(1, 22).value = "DisconnectedCustomers"
                 
-                Sheet.cells(2, 1).value = "Customer List"
-                Sheet.cells(2, 2).value = Format(Now, "m/d/yyyy hh:nn:ss")
-                Sheet.cells(2, 3).value = "Secondary Transformers"
+                sheet.cells(2, 1).value = "Customer List"
+                sheet.cells(2, 2).value = Format(Now, "m/d/yyyy hh:nn:ss")
+                sheet.cells(2, 3).value = "Secondary Transformers"
                 
-                Sheet.cells(5, 1).value = "Account"
-                Sheet.cells(5, 2).value = "AccountType"
-                Sheet.cells(5, 3).value = "LastName"
-                Sheet.cells(5, 4).value = "FirstName"
-                Sheet.cells(5, 5).value = "Street"
-                Sheet.cells(5, 6).value = "City"
-                Sheet.cells(5, 7).value = "State"
-                Sheet.cells(5, 8).value = "PostalCode"
-                Sheet.cells(5, 9).value = "Telephone"
-                Sheet.cells(5, 10).value = "Telephone2"
-                Sheet.cells(5, 11).value = "Telephone3"
-                Sheet.cells(5, 12).value = "Telephone4"
-                Sheet.cells(5, 13).value = "CallbackNumber"
-                Sheet.cells(5, 14).value = "CriticalCustomer"
-                Sheet.cells(5, 15).value = "ConnectStatus"
-                Sheet.cells(5, 16).value = "Meter"
-                Sheet.cells(5, 17).value = "DeviceOID"
-                Sheet.cells(5, 18).value = "TLM"
-                Sheet.cells(5, 19).value = "Phase"
-                Sheet.cells(5, 20).value = "Groups"
+                sheet.cells(5, 1).value = "Account"
+                sheet.cells(5, 2).value = "AccountType"
+                sheet.cells(5, 3).value = "LastName"
+                sheet.cells(5, 4).value = "FirstName"
+                sheet.cells(5, 5).value = "Street"
+                sheet.cells(5, 6).value = "City"
+                sheet.cells(5, 7).value = "State"
+                sheet.cells(5, 8).value = "PostalCode"
+                sheet.cells(5, 9).value = "Telephone"
+                sheet.cells(5, 10).value = "Telephone2"
+                sheet.cells(5, 11).value = "Telephone3"
+                sheet.cells(5, 12).value = "Telephone4"
+                sheet.cells(5, 13).value = "CallbackNumber"
+                sheet.cells(5, 14).value = "CriticalCustomer"
+                sheet.cells(5, 15).value = "ConnectStatus"
+                sheet.cells(5, 16).value = "Meter"
+                sheet.cells(5, 17).value = "DeviceOID"
+                sheet.cells(5, 18).value = "TLM"
+                sheet.cells(5, 19).value = "Phase"
+                sheet.cells(5, 20).value = "Groups"
                 
                 For i = 1 To outageList.count
                     For j = 1 To outageList(i).count
-                        Sheet.cells(i + 5, j).value = outageList(i)(j)
+                        sheet.cells(i + 5, j).value = outageList(i)(j)
                     Next j
                 Next i
                 
-                For Each cell In Sheet.UsedRange
+                For Each cell In sheet.UsedRange
                     cell.WrapText = False
                     If (cell.row < 3 And cell.Column < 23) Or (cell.Column < 21 And cell.row > 4) Then
                         With cell.Borders
@@ -630,8 +630,8 @@ Sub DownloadOutageLists()
                         cell.Font.Bold = True
                     End If
                 Next cell
-                Sheet.cells.EntireColumn.AutoFit
-                Sheet.cells.EntireRow.AutoFit
+                sheet.cells.EntireColumn.AutoFit
+                sheet.cells.EntireRow.AutoFit
                 
                 locationNumbers = compactListString(locationsUsed)
                 
