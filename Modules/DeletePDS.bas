@@ -1,6 +1,6 @@
 Attribute VB_Name = "DeletePDS"
 Sub ClearWorkbook()
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     
     On Error Resume Next
     
@@ -13,11 +13,11 @@ Sub ClearWorkbook()
     answer = MsgBox("Are you sure you want to delete every pole detail sheet? (This can't be undone)", vbYesNoCancel + vbQuestion, "Confirmation")
     
     If answer = vbYes Then
-        For Each sheet In ThisWorkbook.sheets
-            If Utilities.IsPDS(sheet) Then
-                sheet.Delete
+        For Each Sheet In ThisWorkbook.sheets
+            If Utilities.IsPDS(Sheet) Then
+                Sheet.Delete
             End If
-        Next sheet
+        Next Sheet
     End If
     
     Application.ScreenUpdating = True
