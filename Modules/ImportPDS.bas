@@ -28,7 +28,7 @@ Sub ImportAllPDS()
     Dim poleNumbers As scripting.Dictionary: Set poleNumbers = New scripting.Dictionary
     Dim duplicateNumbers As scripting.Dictionary: Set duplicateNumbers = New scripting.Dictionary
     Dim duplicateNumbersString As String: duplicateNumbersString = ""
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     Dim sheetCount As Integer: sheetCount = 0
     Dim fileName As String: fileName = Dir(Path & "*.xlsx")
     Dim sourceWb As Workbook
@@ -51,17 +51,17 @@ Sub ImportAllPDS()
             End If
             If Not SheetExists(rpSourceName) Then
                 Set insertSpot = Nothing
-                For Each sheet In ThisWorkbook.sheets
-                    rpName = ThisWorkbook.RemoveParentheses(sheet.name)
+                For Each Sheet In ThisWorkbook.sheets
+                    rpName = ThisWorkbook.RemoveParentheses(Sheet.name)
                     If rpName <> "4 Spans" And rpName <> "8 Spans" And rpName <> "12 Spans" Then
-                        If sheet.cells(2, 2).value = "Notification:" Then
+                        If Sheet.cells(2, 2).value = "Notification:" Then
                             If Val(rpName) > Val(rpSourceName) Or (Val(rpName) = Val(rpSourceName) And rpName > rpSourceName) Then
-                                Set insertSpot = sheet
+                                Set insertSpot = Sheet
                                 Exit For
                             End If
                         End If
                     End If
-                Next sheet
+                Next Sheet
                 
                 Call ThisWorkbook.decideTabColor(sourceWb.sheets(1))
                 
@@ -80,15 +80,15 @@ Sub ImportAllPDS()
     
     Application.ScreenUpdating = True
     
-    For Each sheet In ThisWorkbook.sheets
-        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" Then
-            If sheet.cells(2, 2).value = "Notification:" Then
-                sheet.Activate
-                Call Figures.getSheetFigures(sheet)
-                sheet.Range("A1").Select
+    For Each Sheet In ThisWorkbook.sheets
+        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" Then
+            If Sheet.cells(2, 2).value = "Notification:" Then
+                Sheet.Activate
+                Call Figures.getSheetFigures(Sheet)
+                Sheet.Range("A1").Select
             End If
         End If
-    Next sheet
+    Next Sheet
     
     Call modTreeROWSync.TROW_Refresh
     
@@ -137,17 +137,17 @@ Sub ImportSinglePDS()
         rpSourceName = ThisWorkbook.RemoveParentheses(sourceWb.sheets(1).name)
         If Not SheetExists(rpSourceName) Then
             Set insertSpot = Nothing
-            For Each sheet In ThisWorkbook.sheets
-                rpName = ThisWorkbook.RemoveParentheses(sheet.name)
+            For Each Sheet In ThisWorkbook.sheets
+                rpName = ThisWorkbook.RemoveParentheses(Sheet.name)
                 If rpName <> "4 Spans" And rpName <> "8 Spans" And rpName <> "12 Spans" Then
-                    If sheet.cells(2, 2).value = "Notification:" Then
+                    If Sheet.cells(2, 2).value = "Notification:" Then
                         If Val(rpName) > Val(rpSourceName) Or (Val(rpName) = Val(rpSourceName) And rpName > rpSourceName) Then
-                            Set insertSpot = sheet
+                            Set insertSpot = Sheet
                             Exit For
                         End If
                     End If
                 End If
-            Next sheet
+            Next Sheet
             
             Call ThisWorkbook.decideTabColor(sourceWb.sheets(1))
             Call Figures.getSheetFigures(sourceWb.sheets(1))
