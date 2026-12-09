@@ -24,24 +24,24 @@ Private Sub Class_Initialize()
 End Sub
 
 Public Sub extractFromSheets(Optional printMode As Boolean)
-    Dim Sheet As Worksheet
+    Dim sheet As Worksheet
     Dim pole As pole
 
-    For Each Sheet In ThisWorkbook.sheets
-        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" And Sheet.cells(2, 2).value = "Notification:" Then
+    For Each sheet In ThisWorkbook.sheets
+        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" And sheet.cells(2, 2).value = "Notification:" Then
             Set pole = New pole
-            Call pole.extractFromSheet(Sheet)
+            Call pole.extractFromSheet(sheet)
             Me.poles.Add pole
             
-            If Me.township = "" Then Me.township = Sheet.Range("TWP")
-            If Me.county = "" Then Me.county = Sheet.Range("COUNTY")
-            If Me.applicant = "" Then Me.applicant = Sheet.Range("APPLICANT")
-            If Me.notification = "" Then Me.notification = Sheet.Range("NOTIFICATION")
-            If Me.Permit = "" Then Me.Permit = Sheet.Range("PERMIT")
-            If Me.fielder = "" Then Me.fielder = Sheet.Range("INSPECTEDBY")
-            If Me.dataCollectionDate = "" Then Me.dataCollectionDate = Sheet.Range("DATE").value
+            If Me.township = "" Then Me.township = sheet.Range("TWP")
+            If Me.county = "" Then Me.county = sheet.Range("COUNTY")
+            If Me.applicant = "" Then Me.applicant = sheet.Range("APPLICANT")
+            If Me.notification = "" Then Me.notification = sheet.Range("NOTIFICATION")
+            If Me.Permit = "" Then Me.Permit = sheet.Range("PERMIT")
+            If Me.fielder = "" Then Me.fielder = sheet.Range("INSPECTEDBY")
+            If Me.dataCollectionDate = "" Then Me.dataCollectionDate = sheet.Range("DATE").value
         End If
-    Next Sheet
+    Next sheet
     
     If printMode Then
         Dim Span As Span
@@ -208,26 +208,26 @@ Public Sub createAndFillSheets()
     Next i
     
     
-    Dim Sheet As Worksheet
+    Dim sheet As Worksheet
     Dim Span As Span
-    For Each Sheet In ThisWorkbook.sheets
-        If Utilities.IsPDS(Sheet) And sheetsCreated.exists(Sheet.name) Then
-            Call RemedyGen.calculateProposedMidspans(Sheet)
-            Set pole = Me.findPole(Sheet.name)
+    For Each sheet In ThisWorkbook.sheets
+        If Utilities.IsPDS(sheet) And sheetsCreated.exists(sheet.name) Then
+            Call RemedyGen.calculateProposedMidspans(sheet)
+            Set pole = Me.findPole(sheet.name)
             For Each Span In pole.spans
                 If pole.applicant.mrMoves.exists(Span.spanSlot) And Span.otherPole <> "" Then
                     Dim lines() As String
-                    lines = Split(Sheet.Range("CMRF2").value, vbLf)
+                    lines = Split(sheet.Range("CMRF2").value, vbLf)
                     For j = LBound(lines) To UBound(lines)
                         If InStr(lines(j), " @P" & Span.otherPole) > 0 Then
                             lines(j) = Utilities.inchesToFeetInches(Utilities.convertToInches(lines(j)) + CInt(pole.applicant.mrMoves(Span.spanSlot))) & " @P" & Span.otherPole
                         End If
                     Next j
-                    Sheet.Range("CMRF2").value = Join(lines, vbLf)
+                    sheet.Range("CMRF2").value = Join(lines, vbLf)
                 End If
             Next Span
         End If
-    Next Sheet
+    Next sheet
     
     ProgressBar_Form.Hide
     
