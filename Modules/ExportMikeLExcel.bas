@@ -36,62 +36,64 @@ Sub MikeLExcel()
     Dim topPoleWorkLocations As Collection: Set topPoleWorkLocations = New Collection
     Dim outageWorkLocations As Collection: Set outageWorkLocations = New Collection
     
-    For Each Sheet In ThisWorkbook.sheets
-        If Sheet.name <> "4 Spans" And Sheet.name <> "8 Spans" And Sheet.name <> "12 Spans" And Sheet.cells(2, 2).value = "Notification:" Then
-            If notification = "" And Sheet.Range("NOTIFICATION").value <> "" Then notification = Sheet.Range("NOTIFICATION").value
-            If Sheet.Range("DL").value <> "" Then
+    Dim sheet As Worksheet
+    
+    For Each sheet In ThisWorkbook.sheets
+        If sheet.name <> "4 Spans" And sheet.name <> "8 Spans" And sheet.name <> "12 Spans" And sheet.cells(2, 2).value = "Notification:" Then
+            If notification = "" And sheet.Range("NOTIFICATION").value <> "" Then notification = sheet.Range("NOTIFICATION").value
+            If sheet.Range("DL").value <> "" Then
                 If locations.count = 0 Then
-                    locations.Add Sheet.Range("DL")
+                    locations.Add sheet.Range("DL")
                 Else
                     added = False
                     For i = 1 To locations.count
-                        If Sheet.Range("DL") < locations(i) Then
-                            locations.Add item:=Sheet.Range("DL"), Before:=i
+                        If sheet.Range("DL") < locations(i) Then
+                            locations.Add item:=sheet.Range("DL"), Before:=i
                             added = True
                             Exit For
                         End If
                     Next i
-                    If Not added Then locations.Add Sheet.Range("DL")
+                    If Not added Then locations.Add sheet.Range("DL")
                 End If
                 
             End If
         End If
-    Next Sheet
+    Next sheet
     
     For Each location In locations
-        Set Sheet = Nothing
+        Set sheet = Nothing
         For Each ws In ThisWorkbook.sheets
             If ws.name <> "4 Spans" And ws.name <> "8 Spans" And ws.name <> "12 Spans" And ws.cells(2, 2).value = "Notification:" Then
                 If location = ws.Range("DL") Then
-                    Set Sheet = ws
+                    Set sheet = ws
                     Exit For
                 End If
             End If
         Next ws
     
-        If InStr(Sheet.Range("ALTONE"), "TREE WORK") > 0 Then
+        If InStr(sheet.Range("ALTONE"), "TREE WORK") > 0 Then
             treeWorkLocations.Add location
-        ElseIf InStr(Sheet.Range("ALTONE"), "TREE TRIM") > 0 Then
+        ElseIf InStr(sheet.Range("ALTONE"), "TREE TRIM") > 0 Then
             treeWorkLocations.Add location
-        ElseIf InStr(Sheet.Range("ALTONE"), "BUSH WORK") > 0 Then
+        ElseIf InStr(sheet.Range("ALTONE"), "BUSH WORK") > 0 Then
             treeWorkLocations.Add location
-        ElseIf InStr(Sheet.Range("ALTONE"), "BUSH TRIM") > 0 Then
+        ElseIf InStr(sheet.Range("ALTONE"), "BUSH TRIM") > 0 Then
             treeWorkLocations.Add location
-        ElseIf InStr(Sheet.Range("ALTONE"), "BRUSH WORK") > 0 Then
+        ElseIf InStr(sheet.Range("ALTONE"), "BRUSH WORK") > 0 Then
             treeWorkLocations.Add location
-        ElseIf InStr(Sheet.Range("ALTONE"), "BRUSH TRIM") > 0 Then
+        ElseIf InStr(sheet.Range("ALTONE"), "BRUSH TRIM") > 0 Then
             treeWorkLocations.Add location
         End If
         
-        If InStr(Sheet.Range("ALTONE"), "TOP POLE") > 0 Then topPoleWorkLocations.Add location
-        If InStr(Sheet.Range("ALTONE"), "OUTAGE") > 0 Then outageWorkLocations.Add location
+        If InStr(sheet.Range("ALTONE"), "TOP POLE") > 0 Then topPoleWorkLocations.Add location
+        If InStr(sheet.Range("ALTONE"), "OUTAGE") > 0 Then outageWorkLocations.Add location
     
         If ws Is Nothing Then
             MsgBox "Error generating Mike L Excel. Double check location numbers or contact Alex."
             Exit Sub
         End If
     
-        Call generateMikeLExcelRow(MikeLExcel, row, "P" & Sheet.Range("POLENUM").value & "-L" & Sheet.Range("DL").value, Sheet.Range("ALTONE").value)
+        Call generateMikeLExcelRow(MikeLExcel, row, "P" & sheet.Range("POLENUM").value & "-L" & sheet.Range("DL").value, sheet.Range("ALTONE").value)
         row = row + 1
     Next location
     
