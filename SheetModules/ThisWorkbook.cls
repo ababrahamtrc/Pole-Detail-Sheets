@@ -175,19 +175,33 @@ End Sub
 
 Public Sub fixModuleNames()
     Dim comp As Object
+    Dim existing As Object
     Dim oldName As String
     Dim newName As String
+    Dim i As Long
 
     On Error Resume Next
 
-    For Each comp In ThisWorkbook.VBProject.VBComponents
-        oldName = comp.name
-        If Right(oldName, 1) = "1" Then
-            newName = Left(oldName, Len(oldName) - 1)
-            comp.name = newName
-        End If
-    Next comp
-    
+    With ThisWorkbook.VBProject.VBComponents
+        For i = .count To 1 Step -1
+            Set comp = .item(i)
+            oldName = comp.name
+
+            If Right$(oldName, 1) = "1" Then
+                newName = Left$(oldName, Len(oldName) - 1)
+
+                Set existing = Nothing
+                Set existing = .item(newName)
+
+                If Not existing Is Nothing Then
+                    If comp.Type <> 100 Then .Remove comp
+                Else
+                    comp.name = newName
+                End If
+            End If
+        Next i
+    End With
+
     On Error GoTo 0
 End Sub
 
