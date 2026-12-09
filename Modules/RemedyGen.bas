@@ -8,14 +8,14 @@ Sub RemedyGenerator()
     Dim otherModificationCells As scripting.Dictionary
     
     Dim wires As Collection: Set wires = New Collection
-    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet
+    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet
     Dim spans As Integer: spans = 0
     Dim weps As scripting.Dictionary: Set weps = New scripting.Dictionary
     Dim i, j As Integer
     Dim midspans As scripting.Dictionary
     Dim overlash As Boolean
     
-    If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
+    If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
@@ -40,8 +40,8 @@ Sub RemedyGenerator()
     Dim found As Boolean
     For i = 1 To 12
         found = False
-        For Each name In Sheet.names
-            If name.name = "'" & Sheet.name & "'" & "!" & "TOPOLE" & i Then
+        For Each name In sheet.names
+            If name.name = "'" & sheet.name & "'" & "!" & "TOPOLE" & i Then
                 found = True
                 spans = i
                 Exit For
@@ -54,18 +54,18 @@ Sub RemedyGenerator()
     Set adjacentHeights = New scripting.Dictionary
     Set midspans = New scripting.Dictionary
     Set applicant = New wire
-    applicant.owner = Trim(UCase(Sheet.Range("APPLICANT")))
-    applicant.height = Utilities.convertToInches(Sheet.Range("PROPOSEDHEIGHT"))
-    If Utilities.convertToInches(Sheet.Range("CMRF1")) > 0 Then
-        applicant.modification = Utilities.convertToInches(Sheet.Range("CMRF1"))
+    applicant.owner = Trim(UCase(sheet.Range("APPLICANT")))
+    applicant.height = Utilities.convertToInches(sheet.Range("PROPOSEDHEIGHT"))
+    If Utilities.convertToInches(sheet.Range("CMRF1")) > 0 Then
+        applicant.modification = Utilities.convertToInches(sheet.Range("CMRF1"))
     Else
         applicant.modification = applicant.height
     End If
     For i = 1 To spans
-        If Trim(Replace(Sheet.Range("TOPOLE" & i).offSet(1, 0).text, "-", "")) <> "" Then
-            Dim midspan As Integer: midspan = Utilities.convertToInches(Sheet.Range("TOPOLE" & i).offSet(1, 0).text)
+        If Trim(Replace(sheet.Range("TOPOLE" & i).offSet(1, 0).text, "-", "")) <> "" Then
+            Dim midspan As Integer: midspan = Utilities.convertToInches(sheet.Range("TOPOLE" & i).offSet(1, 0).text)
             midspans.Add i, midspan
-            If Not weps.exists(i) Then weps.Add i, Sheet.Range("TOPOLE" & i).text
+            If Not weps.exists(i) Then weps.Add i, sheet.Range("TOPOLE" & i).text
             If regex.Test(weps(i)) Then
                 Set matches = regex.Execute(weps(i))
                 Dim otherSheetName As String: otherSheetName = matches(0)
@@ -94,19 +94,19 @@ Sub RemedyGenerator()
     Set modificationCells = New Collection
     Set otherModificationCells = New scripting.Dictionary
     For i = 0 To 50
-        If Sheet.Range("CMOWNER").offSet(i, 0).Interior.color = 16777215 Then Exit For
-        If Sheet.Range("CMOWNER").offSet(i, 0) = "" Then Exit For
-        If Sheet.Range("CMOWNER").offSet(i, 0).text = "Clearance Requirment" Then Exit For
+        If sheet.Range("CMOWNER").offSet(i, 0).Interior.color = 16777215 Then Exit For
+        If sheet.Range("CMOWNER").offSet(i, 0) = "" Then Exit For
+        If sheet.Range("CMOWNER").offSet(i, 0).text = "Clearance Requirment" Then Exit For
         addComm = True
-        Dim owner As String: owner = Trim(UCase(Replace(Replace(Sheet.Range("CMOWNER").offSet(i, 0).text, " MSG", ""), " SVC", "")))
-        Dim height As Integer: height = Utilities.convertToInches(Sheet.Range("CMHEIGHT").offSet(i, 0).text)
+        Dim owner As String: owner = Trim(UCase(Replace(Replace(sheet.Range("CMOWNER").offSet(i, 0).text, " MSG", ""), " SVC", "")))
+        Dim height As Integer: height = Utilities.convertToInches(sheet.Range("CMHEIGHT").offSet(i, 0).text)
         
-        If InStr(Sheet.Range("CMOWNER").offSet(i, 0).text, "SVC") > 0 Then
+        If InStr(sheet.Range("CMOWNER").offSet(i, 0).text, "SVC") > 0 Then
             For j = 0 To 50
-                If Sheet.Range("CMOWNER").offSet(j, 0).Interior.color = 16777215 Then Exit For
-                If Sheet.Range("CMOWNER").offSet(j, 0) = "" Then Exit For
-                If Sheet.Range("CMOWNER").offSet(j, 0).text = "Clearance Requirment" Then Exit For
-                If Replace(Trim(Sheet.Range("CMOWNER").offSet(j, 0).text), " MSG", "") = owner Then
+                If sheet.Range("CMOWNER").offSet(j, 0).Interior.color = 16777215 Then Exit For
+                If sheet.Range("CMOWNER").offSet(j, 0) = "" Then Exit For
+                If sheet.Range("CMOWNER").offSet(j, 0).text = "Clearance Requirment" Then Exit For
+                If Replace(Trim(sheet.Range("CMOWNER").offSet(j, 0).text), " MSG", "") = owner Then
                     addComm = False
                     Exit For
                 End If
@@ -116,17 +116,17 @@ Sub RemedyGenerator()
             Set midspans = New scripting.Dictionary
             Set adjacentHeights = New scripting.Dictionary
             For j = 1 To spans
-                midspan = Utilities.convertToInches(Sheet.Range("CMMIDSPAN" & j).offSet(i, 0).text)
+                midspan = Utilities.convertToInches(sheet.Range("CMMIDSPAN" & j).offSet(i, 0).text)
                 If midspan > 0 Then
                     midspans.Add j, midspan
-                    If Not weps.exists(j) Then weps.Add j, Sheet.Range("TOPOLE" & j).value
+                    If Not weps.exists(j) Then weps.Add j, sheet.Range("TOPOLE" & j).value
                     If regex.Test(weps(j)) Then
                         Set matches = regex.Execute(weps(j))
                         otherSheetName = matches(0)
                         If SheetExists(otherSheetName) Then
                             Set otherSheet = Utilities.GetPDS(otherSheetName)
                             If Not otherModificationCells.exists(otherSheet.name) Then otherModificationCells.Add otherSheet.name, New Collection
-                            adjacentHeight = getHeight(otherSheet, owner, midspan, Sheet.Range("POLENUM").text)
+                            adjacentHeight = getHeight(otherSheet, owner, midspan, sheet.Range("POLENUM").text)
                             Set modcell = findModCell(otherSheet, adjacentHeight, owner, False, otherModificationCells(otherSheet.name))
                             If Not modcell Is Nothing Then
                                 adjacentModification = Utilities.convertToInches(modcell.value)
@@ -147,10 +147,10 @@ Sub RemedyGenerator()
                 If overlash Then MsgBox "Warning, Remedy generator won't work correctly on an overlash job where the applicant is attached at 2 different heights"
                 overlash = True
                 applicant.height = height
-                If Utilities.convertToInches(Sheet.Range("CMRF1")) > 0 Then
-                    applicant.modification = Utilities.convertToInches(Sheet.Range("CMRF1"))
+                If Utilities.convertToInches(sheet.Range("CMRF1")) > 0 Then
+                    applicant.modification = Utilities.convertToInches(sheet.Range("CMRF1"))
                 Else
-                    applicant.modification = Utilities.convertToInches(findModCell(Sheet, height, owner).text)
+                    applicant.modification = Utilities.convertToInches(findModCell(sheet, height, owner).text)
                     If applicant.modification < 1 Then applicant.modification = height
                 End If
                 
@@ -170,7 +170,7 @@ Sub RemedyGenerator()
                                 If SheetExists(otherSheetName) Then
                                     Set otherSheet = Utilities.GetPDS(otherSheetName)
                                     midspan = key
-                                    adjacentHeight = getHeight(otherSheet, owner, midspan, Sheet.Range("POLENUM").text)
+                                    adjacentHeight = getHeight(otherSheet, owner, midspan, sheet.Range("POLENUM").text)
                                     adjacentModification = otherSheet.Range("CMRF1")
                                     If Len(adjacentModification) > 0 Then
                                         If Not IsNumeric(Left(adjacentModification, 1)) Then adjacentModification = adjacentHeight
@@ -201,7 +201,7 @@ Sub RemedyGenerator()
                 wire.owner = owner
                 wire.height = height
                 Dim modification As String
-                Set modcell = findModCell(Sheet, wire.height, wire.owner, False, modificationCells)
+                Set modcell = findModCell(sheet, wire.height, wire.owner, False, modificationCells)
                 If Not modcell Is Nothing Then wire.modification = Utilities.convertToInches(modcell.value)
                 If wire.modification < 1 Then wire.modification = wire.height
                 
@@ -236,11 +236,11 @@ Sub RemedyGenerator()
     Dim powers As Collection: Set powers = New Collection
     Dim OGPowers As Collection: Set OGPowers = New Collection
     
-    If Sheet.Range("LWSTPWR") = "" Then
+    If sheet.Range("LWSTPWR") = "" Then
         powers.Add "N/A"
         OGPowers.Add "N/A"
     Else
-        parts = Split(Sheet.Range("LWSTPWR"), vbLf)
+        parts = Split(sheet.Range("LWSTPWR"), vbLf)
         OGPowers.Add Utilities.convertToInches(CStr(parts(0)))
         If UBound(parts) > 0 Then
             If Utilities.convertToInches(CStr(parts(1))) > 0 Then
@@ -253,11 +253,11 @@ Sub RemedyGenerator()
         End If
     End If
     
-    If Sheet.Range("STLTBRKT") = "" Then
+    If sheet.Range("STLTBRKT") = "" Then
         powers.Add "N/A"
         OGPowers.Add "N/A"
     Else
-        parts = Split(Sheet.Range("STLTBRKT"), vbLf)
+        parts = Split(sheet.Range("STLTBRKT"), vbLf)
         OGPowers.Add Utilities.convertToInches(parts(0))
         If UBound(parts) > 0 Then
             If Utilities.convertToInches(parts(1)) > 0 Then
@@ -270,11 +270,11 @@ Sub RemedyGenerator()
         End If
     End If
     
-    If Sheet.Range("STLTDL") = "" Then
+    If sheet.Range("STLTDL") = "" Then
         powers.Add "N/A"
         OGPowers.Add "N/A"
     Else
-        parts = Split(Sheet.Range("STLTDL"), vbLf)
+        parts = Split(sheet.Range("STLTDL"), vbLf)
         OGPowers.Add Utilities.convertToInches(parts(0))
         If UBound(parts) > 0 Then
             If Utilities.convertToInches(parts(1)) > 0 Then
@@ -291,8 +291,8 @@ Sub RemedyGenerator()
     Dim OGClearanceMidspans As scripting.Dictionary: Set OGClearanceMidspans = New scripting.Dictionary
     
     For Each wep In weps
-        If Sheet.Range("CMMIDSPAN" & wep).offSet(-2, 0).text <> "" Then
-            parts = Split(Sheet.Range("CMMIDSPAN" & wep).offSet(-2, 0).text, vbLf)
+        If sheet.Range("CMMIDSPAN" & wep).offSet(-2, 0).text <> "" Then
+            parts = Split(sheet.Range("CMMIDSPAN" & wep).offSet(-2, 0).text, vbLf)
             OGClearanceMidspans.Add wep, Utilities.convertToInches(parts(0)) + 30
             If UBound(parts) > 0 Then
                 If Utilities.convertToInches(parts(1)) > 0 Then
@@ -310,17 +310,17 @@ Sub RemedyGenerator()
     Next wep
     
     Dim IgnoreBolt As Boolean
-    If InStr(Sheet.Range("NJUNSTICKET"), "PT") > 0 Or Sheet.Range("REPLACEPOLE").value = True Then IgnoreBolt = True
+    If InStr(sheet.Range("NJUNSTICKET"), "PT") > 0 Or sheet.Range("REPLACEPOLE").value = True Then IgnoreBolt = True
     
     Dim Bonded As Boolean
-    If Sheet.Range("BONDED") = "Yes" Then
+    If sheet.Range("BONDED") = "Yes" Then
         Bonded = True
     Else
-        If InStr(Sheet.Range("ALTONE"), "BOND") > 0 Then Bonded = True
+        If InStr(sheet.Range("ALTONE"), "BOND") > 0 Then Bonded = True
     End If
     
     Unload RemedyGenerator_Form
-    Call RemedyGenerator_Form.Initialize(Sheet, powers, OGPowers, clearanceMidspans, OGClearanceMidspans, weps, applicant, wires, IgnoreBolt, Bonded, overlash)
+    Call RemedyGenerator_Form.Initialize(sheet, powers, OGPowers, clearanceMidspans, OGClearanceMidspans, weps, applicant, wires, IgnoreBolt, Bonded, overlash)
     RemedyGenerator_Form.Show vbModeless
     
     Application.EnableEvents = True
@@ -328,12 +328,12 @@ Sub RemedyGenerator()
     Application.DisplayAlerts = True
 End Sub
 
-Private Function getMod(Sheet As Worksheet, height As Integer, owner As String, comms As Collection) As Integer
+Private Function getMod(sheet As Worksheet, height As Integer, owner As String, comms As Collection) As Integer
     If height > 0 Then
         For Each commCellName In comms
-            If InStr(Sheet.Range(commCellName).text, "COMM #") > 0 Then Exit For
-            If InStr(1, Sheet.Range(commCellName).text, owner, vbTextCompare) > 0 Then
-                Set startingPoint = Sheet.Range(commCellName).offSet(1, 0)
+            If InStr(sheet.Range(commCellName).text, "COMM #") > 0 Then Exit For
+            If InStr(1, sheet.Range(commCellName).text, owner, vbTextCompare) > 0 Then
+                Set startingPoint = sheet.Range(commCellName).offSet(1, 0)
                 For i = 1 To 100 Step 2
                     If startingPoint.offSet(i, 0).text = "" Then Exit For
                     If Utilities.convertToInches(startingPoint.offSet(i, 0).text) = height And Utilities.convertToInches(startingPoint.offSet(i, 1).text) > 0 Then
@@ -348,7 +348,7 @@ Private Function getMod(Sheet As Worksheet, height As Integer, owner As String, 
     getMod = height
 End Function
 
-Private Function getHeight(Sheet As Worksheet, owner As String, midspan As Integer, poleNumber As String) As Integer
+Private Function getHeight(sheet As Worksheet, owner As String, midspan As Integer, poleNumber As String) As Integer
     Set regex = CreateObject("VBScript.RegExp")
     With regex
         .Pattern = "^(.*?)(?=\()"
@@ -358,9 +358,9 @@ Private Function getHeight(Sheet As Worksheet, owner As String, midspan As Integ
     
     Dim Span As Integer: Span = 0
     For i = 1 To 12
-        If Utilities.RangeExists(Sheet, "TOPOLE" & i) Then
-            If regex.Test(Sheet.Range("TOPOLE" & i)) Then
-                Set matches = regex.Execute(Sheet.Range("TOPOLE" & i))
+        If Utilities.RangeExists(sheet, "TOPOLE" & i) Then
+            If regex.Test(sheet.Range("TOPOLE" & i)) Then
+                Set matches = regex.Execute(sheet.Range("TOPOLE" & i))
                 If matches(0) = poleNumber Then
                     Span = i
                     Exit For
@@ -372,9 +372,9 @@ Private Function getHeight(Sheet As Worksheet, owner As String, midspan As Integ
     
     If Span <> 0 Then
         For i = 0 To 100
-            If Sheet.Range("CMMIDSPAN" & Span).offSet(i + 1, 0).Interior.color <> 16312794 Then Exit For
-            If Utilities.convertToInches(Sheet.Range("CMMIDSPAN" & Span).offSet(i, 0).text) = midspan And InStr(Sheet.Range("CMOWNER").offSet(i, 0).text, owner) > 0 Then
-                getHeight = Utilities.convertToInches(Sheet.Range("CMHEIGHT").offSet(i, 0).text)
+            If sheet.Range("CMMIDSPAN" & Span).offSet(i + 1, 0).Interior.color <> 16312794 Then Exit For
+            If Utilities.convertToInches(sheet.Range("CMMIDSPAN" & Span).offSet(i, 0).text) = midspan And InStr(sheet.Range("CMOWNER").offSet(i, 0).text, owner) > 0 Then
+                getHeight = Utilities.convertToInches(sheet.Range("CMHEIGHT").offSet(i, 0).text)
                 Exit Function
             End If
         Next i
@@ -387,22 +387,22 @@ Public Sub calculateProposedMidspans(Optional poleSheet As Worksheet)
 
     On Error Resume Next
     
-    Dim Sheet As Worksheet, Sheet2 As Worksheet
+    Dim sheet As Worksheet, Sheet2 As Worksheet
 
     If poleSheet Is Nothing Then
         Call LogMessage.SendLogMessage("calculateProposedMidspans")
     
-        Set Sheet = ThisWorkbook.ActiveSheet()
-        If Sheet.name = "4 Spans" Or Sheet.name = "8 Spans" Or Sheet.name = "12 Spans" Or Sheet.cells(2, 2).value <> "Notification:" Then
+        Set sheet = ThisWorkbook.ActiveSheet()
+        If sheet.name = "4 Spans" Or sheet.name = "8 Spans" Or sheet.name = "12 Spans" Or sheet.cells(2, 2).value <> "Notification:" Then
             MsgBox "You need to have a pole detail sheet active to run this script."
             Exit Sub
         End If
     Else
-        Set Sheet = poleSheet
+        Set sheet = poleSheet
     End If
     
-    PROPOSEDHEIGHT = Sheet.Range("PROPOSEDHEIGHT").value
-    finalHeight = Sheet.Range("CMRF1").value
+    PROPOSEDHEIGHT = sheet.Range("PROPOSEDHEIGHT").value
+    finalHeight = sheet.Range("CMRF1").value
     
     If Utilities.convertToInches(PROPOSEDHEIGHT) < 1 Then
         If poleSheet Is Nothing Then
@@ -430,7 +430,7 @@ Public Sub calculateProposedMidspans(Optional poleSheet As Worksheet)
         midspan = ""
         direction = ""
         Set toPoleCell = Nothing
-        If Utilities.RangeExists(Sheet, "TOPOLE" & i) Then Set toPoleCell = Sheet.Range("TOPOLE" & i)
+        If Utilities.RangeExists(sheet, "TOPOLE" & i) Then Set toPoleCell = sheet.Range("TOPOLE" & i)
         If toPoleCell Is Nothing Then Exit For
         midspan = toPoleCell.offSet(1, 0).value
         If Utilities.convertToInches(midspan) > 0 Then
@@ -453,7 +453,7 @@ Public Sub calculateProposedMidspans(Optional poleSheet As Worksheet)
                         difference2 = Utilities.convertToInches(finalHeight2) - Utilities.convertToInches(proposedHeight2)
                         midspanChange2 = difference2 / 2
                         
-                        If InStr(Sheet2.Range("CMRF2").value, " @P" & Sheet.Range("POLENUM")) > 0 Then
+                        If InStr(Sheet2.Range("CMRF2").value, " @P" & sheet.Range("POLENUM")) > 0 Then
                             If poleSheet Is Nothing Then
                                 answer = MsgBox("Do you want to update the value of midspans on pole " & pole, vbYesNoCancel + vbQuestion, "Confirmation")
                             Else
@@ -464,8 +464,8 @@ Public Sub calculateProposedMidspans(Optional poleSheet As Worksheet)
                                 Dim lines() As String
                                 lines = Split(Sheet2.Range("CMRF2").value, vbLf)
                                 For j = LBound(lines) To UBound(lines)
-                                    If InStr(lines(j), " @P" & Sheet.Range("POLENUM")) > 0 Then
-                                        lines(j) = Utilities.inchesToFeetInches(Utilities.convertToInches(midspan) + Int(midspanChange + midspanChange2)) & " @P" & Sheet.Range("POLENUM")
+                                    If InStr(lines(j), " @P" & sheet.Range("POLENUM")) > 0 Then
+                                        lines(j) = Utilities.inchesToFeetInches(Utilities.convertToInches(midspan) + Int(midspanChange + midspanChange2)) & " @P" & sheet.Range("POLENUM")
                                     End If
                                 Next j
                                 Sheet2.Range("CMRF2").value = Join(lines, vbLf)
@@ -489,12 +489,12 @@ Public Sub calculateProposedMidspans(Optional poleSheet As Worksheet)
     Next i
     
     If updatedMidspans <> "" And polesChanged <> "" Then
-        Sheet.Range("CMRF2").value = updatedMidspans
+        sheet.Range("CMRF2").value = updatedMidspans
         If poleSheet Is Nothing Then
             MsgBox "Updated the midspans on this pole" & vbLf & "Poles: " & polesChanged & " have also had their midspans updated on a different page"
         End If
     ElseIf updatedMidspans <> "" Then
-        Sheet.Range("CMRF2").value = updatedMidspans
+        sheet.Range("CMRF2").value = updatedMidspans
         If poleSheet Is Nothing Then
             MsgBox "Updated the midspans on this pole"
         End If
@@ -509,7 +509,7 @@ Public Sub calculateProposedMidspans(Optional poleSheet As Worksheet)
     Application.DisplayAlerts = True
 End Sub
 
-Public Function findModCell(Sheet As Worksheet, height As Integer, owner As String, Optional findEmpty As Boolean, Optional modificationCells As Collection) As Range
+Public Function findModCell(sheet As Worksheet, height As Integer, owner As String, Optional findEmpty As Boolean, Optional modificationCells As Collection) As Range
     
     On Error Resume Next
     Dim commCellName As String
@@ -518,9 +518,9 @@ Public Function findModCell(Sheet As Worksheet, height As Integer, owner As Stri
     If height > 0 Then
         For i = 1 To 8
             commCellName = "COMM" & i
-            If InStr(Sheet.Range(commCellName).text, "COMM #") > 0 Then Exit For
-            If InStr(1, Sheet.Range(commCellName).text, owner, vbTextCompare) > 0 Then
-                Set startingPoint = Sheet.Range(commCellName).offSet(1, 0)
+            If InStr(sheet.Range(commCellName).text, "COMM #") > 0 Then Exit For
+            If InStr(1, sheet.Range(commCellName).text, owner, vbTextCompare) > 0 Then
+                Set startingPoint = sheet.Range(commCellName).offSet(1, 0)
                 For j = 1 To 100 Step 2
                     If startingPoint.offSet(j, 0).text = "" Then Exit For
                     If Utilities.convertToInches(startingPoint.offSet(j, 0)) = height Then
@@ -549,11 +549,11 @@ Public Function findModCell(Sheet As Worksheet, height As Integer, owner As Stri
     Set findModCell = Nothing
 End Function
 
-Public Sub clearModCells(Sheet As Worksheet)
+Public Sub clearModCells(sheet As Worksheet)
     For i = 1 To 8
         commCellName = "COMM" & i
-        If InStr(Sheet.Range(commCellName).text, "COMM #") > 0 Then Exit For
-        Set startingPoint = Sheet.Range(commCellName).offSet(1, 0)
+        If InStr(sheet.Range(commCellName).text, "COMM #") > 0 Then Exit For
+        Set startingPoint = sheet.Range(commCellName).offSet(1, 0)
         For j = 1 To 100 Step 2
             If startingPoint.offSet(j, 0).text = "" Then Exit For
             startingPoint.offSet(j, 0).offSet(0, 1) = ""
