@@ -50,9 +50,9 @@ Sub ImportNJUNSTicketCSV()
                     ElseIf InStr(pole.njunsTicket, "PT") > 0 Then
                         pole.njunsTicket = "PT-" & tickets(pole.poleNumber)
                     End If
-                    Set Sheet = Utilities.GetPDS(pole.poleNumber)
-                    If Not Sheet Is Nothing Then
-                        Sheet.Range("NJUNSTICKET") = pole.njunsTicket
+                    Set sheet = Utilities.GetPDS(pole.poleNumber)
+                    If Not sheet Is Nothing Then
+                        sheet.Range("NJUNSTICKET") = pole.njunsTicket
                         ticketsImported = ticketsImported + 1
                     End If
                 End If
