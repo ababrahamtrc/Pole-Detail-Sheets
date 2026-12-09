@@ -60,11 +60,11 @@ Public Sub ExportAllSheetCUs()
     Dim demoCusTemp As Collection
     Dim missedLinesTemp As Collection
     Dim inputCol As Collection
-    Dim sheet As Worksheet
+    Dim Sheet As Worksheet
     
-    For Each sheet In ThisWorkbook.sheets
-        If Utilities.IsPDS(sheet) Then
-            Set inputCol = ExportSheetCUs(project, sheet)
+    For Each Sheet In ThisWorkbook.sheets
+        If Utilities.IsPDS(Sheet) Then
+            Set inputCol = ExportSheetCUs(project, Sheet)
             If Not inputCol Is Nothing Then
                 Set cusTemp = inputCol(1)
                 Set demoCusTemp = inputCol(2)
@@ -76,11 +76,11 @@ Public Sub ExportAllSheetCUs()
                     demoCus.Add cu
                 Next cu
                 For Each line In missedLinesTemp
-                    missedlines.Add "Location " & sheet.Range("DL") & ": " & line
+                    missedlines.Add "Location " & Sheet.Range("DL") & ": " & line
                 Next line
             End If
         End If
-    Next sheet
+    Next Sheet
     
     ThisWorkbook.sheets("Control").Activate
     
@@ -181,8 +181,8 @@ Public Sub ExportSingleSheetCUs()
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     
-    Dim sheet As Worksheet: Set sheet = ThisWorkbook.ActiveSheet()
-    If Not Utilities.IsPDS(sheet) Then
+    Dim Sheet As Worksheet: Set Sheet = ThisWorkbook.ActiveSheet()
+    If Not Utilities.IsPDS(Sheet) Then
         MsgBox "You need to have a pole detail sheet active to run this script."
         Exit Sub
     End If
@@ -192,7 +192,7 @@ Public Sub ExportSingleSheetCUs()
     Dim missedlines As Collection
     
     Dim inputCol As Collection: Set inputCol = New Collection
-    Set inputCol = ExportSheetCUs(project, sheet)
+    Set inputCol = ExportSheetCUs(project, Sheet)
     If Not inputCol Is Nothing Then
         Set cus = inputCol(1)
         Set demoCus = inputCol(2)
@@ -216,7 +216,7 @@ Public Sub ExportSingleSheetCUs()
     End If
 End Sub
 
-Private Function ExportSheetCUs(project As project, sheet As Worksheet) As Collection
+Private Function ExportSheetCUs(project As project, Sheet As Worksheet) As Collection
     Dim installSection As Boolean, replaceSection As Boolean, removeSection As Boolean, transferSection As Boolean
     Dim line As Variant
     Dim lines() As String
@@ -226,7 +226,7 @@ Private Function ExportSheetCUs(project As project, sheet As Worksheet) As Colle
     Dim missedlines As Collection: Set missedlines = New Collection
     Dim needAdditionalCUs As Collection: Set needAdditionalCUs = New Collection
     Dim pole As pole: Set pole = New pole
-    Call pole.extractFromSheet(sheet)
+    Call pole.extractFromSheet(Sheet)
     
     guySection = False
     hotsite = False
@@ -331,8 +331,8 @@ Private Function ExportSheetCUs(project As project, sheet As Worksheet) As Colle
     Call fixCUErrors(cus, needAdditionalCUs, missedlines)
     
     If needAdditionalCUs.count > 0 Then
-        sheet.Activate
-        sheet.Range("A1").Select
+        Sheet.Activate
+        Sheet.Range("A1").Select
         Call findAdditonalCUs(cus, pole, needAdditionalCUs, missedlines)
     End If
     
@@ -1224,9 +1224,9 @@ Private Sub parseLineToCUs(project As project, needAdditionalCUs As Collection, 
                     Set polesDict = New scripting.Dictionary
                     Set cuSortWs = ThisWorkbook.sheets("CUSortOrder")
                     
-                    lastRow = cuSortWs.cells(cuSortWs.Rows.count, "A").End(xlUp).row
+                    LastRow = cuSortWs.cells(cuSortWs.Rows.count, "A").End(xlUp).row
                     
-                    For i = 1 To lastRow
+                    For i = 1 To LastRow
                         If cuSortWs.cells(i, "B").value = "5" Then
                             polesDict(CStr(cuSortWs.cells(i, "A").value)) = True
                         End If
