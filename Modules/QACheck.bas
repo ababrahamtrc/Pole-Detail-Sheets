@@ -24,7 +24,7 @@ Public Sub QACheckAllPoles()
     Call LogMessage.SendLogMessage("QACheckAllPoles")
     
     Dim sheet As Worksheet
-    Dim filePath As String
+    Dim filepath As String
     Dim fileContent As String
     Dim fNum As Integer
     
@@ -38,19 +38,19 @@ Public Sub QACheckAllPoles()
     
     If issues = "" Then issues = "No issues found on any pole :)"
     
-    filePath = GetLocalPath(ThisWorkbook.Path) & "\QACheck.txt"
-    If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\Downloads\QACheck.txt"
+    filepath = GetLocalPath(ThisWorkbook.Path) & "\QACheck.txt"
+    If InStr(filepath, "sharepoint") > 0 Then filepath = Environ("USERPROFILE") & "\Downloads\QACheck.txt"
     
     Application.EnableEvents = True
     Application.ScreenUpdating = True
     Application.DisplayAlerts = True
     
     fNum = FreeFile
-    Open filePath For Output As #fNum
+    Open filepath For Output As #fNum
     Print #fNum, issues
     Close #fNum
     
-    Shell "notepad.exe """ & filePath & """", vbNormalFocus
+    Shell "notepad.exe """ & filepath & """", vbNormalFocus
     
 End Sub
 
@@ -94,6 +94,10 @@ Private Function QACheck(pds As Worksheet) As String
     If (Not isEmpty(pds.Range("TANGENT")) Or Not isEmpty(pds.Range("ANGLE")) Or Not isEmpty(pds.Range("CORNER")) Or Not isEmpty(pds.Range("DEADEND")) Or Not isEmpty(pds.Range("BUCK"))) And Not isEmpty(pds.Range("SECONLY")) Then issues = issues & "• Sec only can't be selected if there are other framing types selected" & vbLf
     If Not isEmpty(ThisWorkbook.sheets("Control").Range("QAFU")) Then
         If isEmpty(pds.Range("SECONLY")) And (isEmpty(pds.Range("TANGENT").offSet(0, 1)) And isEmpty(pds.Range("ANGLE").offSet(0, 1)) And isEmpty(pds.Range("CORNER").offSet(0, 1)) And isEmpty(pds.Range("DEADEND").offSet(0, 1)) And isEmpty(pds.Range("BUCK").offSet(0, 1))) Then issues = issues & "• Framing unit not specified" & vbLf
+    End If
+
+    If Utilities.RangeExists(pds, "STAKINGPPRR") Then
+        If pole.staking And pole.pprr Then Call checkEmptyCell(pds, issues, "STAKINGPPRR", "Staking Parcel Numbers")
     End If
 
     If project.mode <> "SYSTEM IMPROVEMENT" Then
