@@ -183,10 +183,10 @@ Public Sub photoNameValidate()
             cleanedName = fileName
             If InStr(cleanedName, project.Permit) > 0 Then cleanedName = Replace(cleanedName, project.Permit, "")
             If Len(cleanedName) - Len(Replace(cleanedName, "_", "")) > 2 Then
-                firstPos = InStr(1, cleanedName, "_")
+                firstpos = InStr(1, cleanedName, "_")
                 lastPos = InStrRev(cleanedName, "_")
-                middle = Replace(Mid$(cleanedName, firstPos + 1, lastPos - firstPos - 1), "_", "")
-                cleanedName = Left$(cleanedName, firstPos) & middle & Mid$(cleanedName, lastPos)
+                middle = Replace(Mid$(cleanedName, firstpos + 1, lastPos - firstpos - 1), "_", "")
+                cleanedName = Left$(cleanedName, firstpos) & middle & Mid$(cleanedName, lastPos)
             End If
             If regex.Test(cleanedName) Then
                 Set matches = regex.Execute(cleanedName)
@@ -284,10 +284,10 @@ Public Sub photoNameValidate()
                     cleanedName = fileName
                     If InStr(cleanedName, project.Permit) > 0 Then cleanedName = Replace(cleanedName, project.Permit, "")
                     If Len(cleanedName) - Len(Replace(cleanedName, "_", "")) > 2 Then
-                        firstPos = InStr(1, cleanedName, "_")
+                        firstpos = InStr(1, cleanedName, "_")
                         lastPos = InStrRev(cleanedName, "_")
-                        middle = Replace(Mid$(cleanedName, firstPos + 1, lastPos - firstPos - 1), "_", "")
-                        cleanedName = Left$(cleanedName, firstPos) & middle & Mid$(cleanedName, lastPos)
+                        middle = Replace(Mid$(cleanedName, firstpos + 1, lastPos - firstpos - 1), "_", "")
+                        cleanedName = Left$(cleanedName, firstpos) & middle & Mid$(cleanedName, lastPos)
                     End If
                     If regex.Test(cleanedName) Then
                         Set matches = regex.Execute(fileName)
@@ -396,13 +396,13 @@ Public Sub OpenPolePhoto(Optional getDir As Boolean = True)
     Else
         photoName = "M1P" & pole.poleNumber & "-1_" & pole.existingCEID & "_" & Utilities.correctFileName(pole.Permit) & ".jpg"
     End If
-    filePath = Path & photoName
+    filepath = Path & photoName
     
     Dim wsh As Object
     Set wsh = CreateObject("WScript.Shell")
     
-    If Dir(filePath) <> "" Then
-        wsh.Run "cmd /c start """" """ & filePath & """", vbHide
+    If Dir(filepath) <> "" Then
+        wsh.Run "cmd /c start """" """ & filepath & """", vbHide
     End If
 End Sub
 
