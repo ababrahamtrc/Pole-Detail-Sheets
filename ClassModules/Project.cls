@@ -179,6 +179,18 @@ Public Sub extractFromSheets(Optional printMode As Boolean)
     End If
 End Sub
 
+Public Sub setMode()
+    If Utilities.isMKRPermit(Me.Permit) Then
+        ThisWorkbook.sheets("Control").Range("MODE").value = "MAKE READY"
+        ThisWorkbook.sheets("MKR SAP").visible = True
+        ThisWorkbook.sheets("SI SAP").visible = False
+    Else
+        ThisWorkbook.sheets("Control").Range("MODE").value = "SYSTEM IMPROVEMENT"
+        ThisWorkbook.sheets("MKR SAP").visible = False
+        ThisWorkbook.sheets("SI SAP").visible = True
+    End If
+End Sub
+
 Public Sub createAndFillSheets()
     Dim pole As pole
     Dim totalPoles As Integer
