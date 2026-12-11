@@ -145,8 +145,6 @@ Public Sub FixedUpdatePDS()
         Next i
     End If
 
-    Call ThisWorkbook.fixWorkbook
-
     ThisWorkbook.Worksheets("Control").Activate
  
     Application.EnableEvents = True
