@@ -175,9 +175,9 @@ Public Function FixedDownloadFile(file As Object) As Boolean
 End Function
  
 Private Sub FixedImportModuleFile(fileName As String)
-    Dim filePath As String
-    filePath = Environ("TEMP") & "\" & fileName
-    ThisWorkbook.VBProject.VBComponents.Import filePath
+    Dim filepath As String
+    filepath = Environ("TEMP") & "\" & fileName
+    ThisWorkbook.VBProject.VBComponents.Import filepath
 End Sub
  
 Private Sub FixedImportExcelFile(fileName As String, visible As Boolean)
@@ -468,8 +468,8 @@ End Sub
  
 Public Function FixedReadFile(fileName As String) As String
     With CreateObject("Scripting.FileSystemObject")
-        filePath = Environ("TEMP") & "\" & fileName
-        ReadFile = .OpenTextFile(filePath, 1).ReadAll
+        filepath = Environ("TEMP") & "\" & fileName
+        ReadFile = .OpenTextFile(filepath, 1).ReadAll
     End With
 End Function
  
