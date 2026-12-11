@@ -17,9 +17,9 @@ Public Sub MissDigsExport()
     
     'output = output & "Contact_EngineerName.value = " & Chr(34) & project.CoordinatorName & Chr(34) & vbLf
     
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
-    output = output & "EngineerPhone.value = " & Chr(34) & SAP.coordinatorNumber & Chr(34) & vbLf
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
+    output = output & "EngineerPhone.value = " & Chr(34) & sap.coordinatorNumber & Chr(34) & vbLf
     'output = output & "Contact_FieldContact.value = " & Chr(34) & project.DesignerName & Chr(34) & vbLf
     'output = output & "Phone.value = " & Chr(34) & project.DesignerNumber & Chr(34) & vbLf
     
