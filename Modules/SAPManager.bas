@@ -2,8 +2,8 @@ Attribute VB_Name = "SAPManager"
 Public Sub exportSAPTxt()
     Call LogMessage.SendLogMessage("exportSAPTxt")
     
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
     Set fso = VBA.CreateObject("Scripting.FileSystemObject")
     Dim oFile As Object
@@ -11,144 +11,152 @@ Public Sub exportSAPTxt()
     Dim SapTxt As String
     
     SapTxt = "Job Info:" & vbLf
-    SapTxt = SapTxt & "APPLICANT: " & SAP.applicant & vbLf
-    SapTxt = SapTxt & "#OF POLES: " & SAP.numPoles & vbLf
-    SapTxt = SapTxt & "ADDRESS: " & SAP.address & vbLf
-    SapTxt = SapTxt & "DUE DATE: " & SAP.dueDate & vbLf
-    SapTxt = SapTxt & "NAS/PHONE#: " & SAP.coordinatorName & Chr(32) & SAP.coordinatorNumber
-    If SAP.coordinatorEmails.count > 0 Then SapTxt = SapTxt & Chr(32) & SAP.coordinatorEmails(1)
+    SapTxt = SapTxt & "APPLICANT: " & sap.applicant & vbLf
+    SapTxt = SapTxt & "#OF POLES: " & sap.numPoles & vbLf
+    SapTxt = SapTxt & "ADDRESS: " & sap.address & vbLf
+    SapTxt = SapTxt & "DUE DATE: " & sap.dueDate & vbLf
+    SapTxt = SapTxt & "NAS/PHONE#: " & sap.coordinatorName & Chr(32) & sap.coordinatorNumber
+    If sap.coordinatorEmails.count > 0 Then SapTxt = SapTxt & Chr(32) & sap.coordinatorEmails(1)
     SapTxt = SapTxt & vbLf & vbLf
     
-    SapTxt = SapTxt & "Designed by: " & SAP.designerName & IIf(SAP.designerNumber <> "", ", " & SAP.designerNumber, "") & vbLf
-    SapTxt = SapTxt & "Notification: " & SAP.notification & vbLf
-    SapTxt = SapTxt & "Construction Measure: " & SAP.constructionMeasure & vbLf
-    SapTxt = SapTxt & "Permit Number: " & SAP.Permit & vbLf
+    SapTxt = SapTxt & "Designed by: " & sap.designerName & IIf(sap.designerNumber <> "", ", " & sap.designerNumber, "") & vbLf
+    SapTxt = SapTxt & "Notification: " & sap.notification & vbLf
+    SapTxt = SapTxt & "Construction Measure: " & sap.constructionMeasure & vbLf
+    SapTxt = SapTxt & "Permit Number: " & sap.Permit & vbLf
     
-    If SAP.mode = "MAKE READY" Then
+    If sap.mode = "MAKE READY" Then
         SapTxt = SapTxt & vbLf
         SapTxt = SapTxt & "Alt1:" & vbLf
-        SapTxt = SapTxt & "Design Document: " & SAP.alt1DesDoc & vbLf
-        SapTxt = SapTxt & "Order: " & SAP.alt1Order & vbLf
+        SapTxt = SapTxt & "Design Document: " & sap.alt1DesDoc & vbLf
+        SapTxt = SapTxt & "Order: " & sap.alt1Order & vbLf
         SapTxt = SapTxt & "Alt2:" & vbLf
-        SapTxt = SapTxt & "Design Document: " & SAP.alt2DesDoc & vbLf
-        SapTxt = SapTxt & "Order: " & SAP.alt2Order & vbLf
+        SapTxt = SapTxt & "Design Document: " & sap.alt2DesDoc & vbLf
+        SapTxt = SapTxt & "Order: " & sap.alt2Order & vbLf
         SapTxt = SapTxt & "Alt3:" & vbLf
-        SapTxt = SapTxt & "Design Document: " & SAP.alt3DesDoc & vbLf
-        SapTxt = SapTxt & "Order: " & SAP.alt3Order & vbLf & vbLf
-    ElseIf SAP.mode = "SYSTEM IMPROVEMENT" Then
-        SapTxt = SapTxt & "Total Planning Hours: " & SAP.totalhours & vbLf
-        SapTxt = SapTxt & "Total Cost: " & SAP.totalCost & vbLf & vbLf
+        SapTxt = SapTxt & "Design Document: " & sap.alt3DesDoc & vbLf
+        SapTxt = SapTxt & "Order: " & sap.alt3Order & vbLf & vbLf
+    ElseIf sap.mode = "SYSTEM IMPROVEMENT" Then
+        SapTxt = SapTxt & "Total Planning Hours: " & sap.totalhours & vbLf
+        SapTxt = SapTxt & "Total Cost: " & sap.totalCost & vbLf & vbLf
         
-        SapTxt = SapTxt & "Design Document: " & SAP.mainDesDoc & vbLf
-        SapTxt = SapTxt & "Order: " & SAP.mainOrder & vbLf
-        SapTxt = SapTxt & "LLTM Notification: " & SAP.longLeadNotification & vbLf
-        SapTxt = SapTxt & "LLTM Order: " & SAP.longLeadOrder & vbLf
-        SapTxt = SapTxt & "Planning Hours: " & SAP.mainHours & vbLf
-        SapTxt = SapTxt & "Cost: " & SAP.mainCost & vbLf & vbLf
+        SapTxt = SapTxt & "Design Document: " & sap.mainDesDoc & vbLf
+        SapTxt = SapTxt & "Order: " & sap.mainOrder & vbLf
+        SapTxt = SapTxt & "LLTM Notification: " & sap.longLeadNotification & vbLf
+        SapTxt = SapTxt & "LLTM Order: " & sap.longLeadOrder & vbLf
+        SapTxt = SapTxt & "Planning Hours: " & sap.mainHours & vbLf
+        SapTxt = SapTxt & "Cost: " & sap.mainCost & vbLf & vbLf
         
-        For i = 1 To SAP.serviceNotifications.count
-            SapTxt = SapTxt & "SERVICE Notification: " & SAP.serviceNotifications(i) & vbLf
+        For i = 1 To sap.serviceNotifications.count
+            SapTxt = SapTxt & "SERVICE Notification: " & sap.serviceNotifications(i) & vbLf
+            SapTxt = SapTxt & "SERVICE House Number: "
+            If sap.serviceHouseNumbers.count >= i Then SapTxt = SapTxt & sap.serviceHouseNumbers(i)
             SapTxt = SapTxt & "SERVICE Design Document: "
-            If SAP.serviceDesDocs.count >= i Then SapTxt = SapTxt & SAP.serviceDesDocs(i)
+            If sap.serviceDesDocs.count >= i Then SapTxt = SapTxt & sap.serviceDesDocs(i)
             SapTxt = SapTxt & vbLf & "Order: "
-            If SAP.serviceOrders.count >= i Then SapTxt = SapTxt & SAP.serviceOrders(i) & vbLf
+            If sap.serviceOrders.count >= i Then SapTxt = SapTxt & sap.serviceOrders(i) & vbLf
             SapTxt = SapTxt & vbLf & "LLTM Notification: "
-            If SAP.serviceLongLeadNotifications.count >= i Then SapTxt = SapTxt & SAP.serviceLongLeadNotifications(i)
+            If sap.serviceLongLeadNotifications.count >= i Then SapTxt = SapTxt & sap.serviceLongLeadNotifications(i)
             SapTxt = SapTxt & vbLf & "LLTM Order: "
-            If SAP.serviceLongLeadOrders.count >= i Then SapTxt = SapTxt & SAP.serviceLongLeadOrders(i)
+            If sap.serviceLongLeadOrders.count >= i Then SapTxt = SapTxt & sap.serviceLongLeadOrders(i)
             SapTxt = SapTxt & vbLf & "Planning Hours: "
-            If SAP.serviceHours.count >= i Then SapTxt = SapTxt & SAP.serviceHours(i)
+            If sap.serviceHours.count >= i Then SapTxt = SapTxt & sap.serviceHours(i)
             SapTxt = SapTxt & vbLf & "Cost: "
-            If SAP.serviceHours.count >= i Then SapTxt = SapTxt & SAP.serviceCosts(i)
+            If sap.serviceHours.count >= i Then SapTxt = SapTxt & sap.serviceCosts(i)
             SapTxt = SapTxt & vbLf & vbLf
         Next i
         
-        If SAP.demoNotification <> "" Then
-            SapTxt = SapTxt & "DEMO Notification: " & SAP.demoNotification & vbLf
-            SapTxt = SapTxt & "DEMO Design Document: " & SAP.demoDesDoc & vbLf
-            SapTxt = SapTxt & "Construction Measure: " & SAP.demoConstructionMeasure & vbLf
-            SapTxt = SapTxt & "Order: " & SAP.demoOrder & vbLf
-            SapTxt = SapTxt & "LLTM Notification: " & SAP.demoLongLeadNotification & vbLf
-            SapTxt = SapTxt & "LLTM Order: " & SAP.demoLongLeadOrder & vbLf
-            SapTxt = SapTxt & "Planning Hours: " & SAP.demoHours & vbLf
-            SapTxt = SapTxt & "Cost: " & SAP.demoCost & vbLf & vbLf
+        If sap.demoNotification <> "" Then
+            SapTxt = SapTxt & "DEMO Notification: " & sap.demoNotification & vbLf
+            SapTxt = SapTxt & "DEMO Design Document: " & sap.demoDesDoc & vbLf
+            SapTxt = SapTxt & "Construction Measure: " & sap.demoConstructionMeasure & vbLf
+            SapTxt = SapTxt & "Order: " & sap.demoOrder & vbLf
+            SapTxt = SapTxt & "LLTM Notification: " & sap.demoLongLeadNotification & vbLf
+            SapTxt = SapTxt & "LLTM Order: " & sap.demoLongLeadOrder & vbLf
+            SapTxt = SapTxt & "Planning Hours: " & sap.demoHours & vbLf
+            SapTxt = SapTxt & "Cost: " & sap.demoCost & vbLf & vbLf
         End If
     End If
     
-    If InStr(LCase(SAP.treeWork), "n/a") > 0 Or InStr(LCase(SAP.treeWork), "na") > 0 Or InStr(LCase(SAP.treeWork), "no") > 0 Then SAP.treeWork = "No"
-    If InStr(LCase(SAP.treeWork), "yes") = 0 And InStr(SAP.treeWork, "no") = 0 Then SAP.treeWork = "Yes" & vbLf & SAP.treeWork
+    If InStr(LCase(sap.treeWork), "n/a") > 0 Or InStr(LCase(sap.treeWork), "na") > 0 Or InStr(LCase(sap.treeWork), "no") > 0 Then sap.treeWork = "No"
+    If InStr(LCase(sap.treeWork), "yes") = 0 And InStr(sap.treeWork, "no") = 0 Then sap.treeWork = "Yes" & vbLf & sap.treeWork
     
-    SapTxt = SapTxt & "Tree Work: " & SAP.treeWork & vbLf & vbLf
+    SapTxt = SapTxt & "Tree Work: " & sap.treeWork & vbLf & vbLf
     
     SapTxt = SapTxt & "391 Forms: " & vbLf
-    SapTxt = SapTxt & "# of Poles: " & SAP.num391Poles & vbLf & vbLf
+    SapTxt = SapTxt & "# of Poles: " & sap.num391Poles & vbLf & vbLf
     
-    SapTxt = SapTxt & "CA/Violations NJUNS Project Number: " & SAP.njunsProject & vbLf
-    SapTxt = SapTxt & "NJUNS Locations: " & SAP.njunsLocations & vbLf & vbLf
+    SapTxt = SapTxt & "CA/Violations NJUNS Project Number: " & sap.njunsProject & vbLf
+    SapTxt = SapTxt & "NJUNS Locations: " & sap.njunsLocations & vbLf & vbLf
     
     SapTxt = SapTxt & "CE Maintenance:" & vbLf
-    SapTxt = SapTxt & "# of Poles: " & SAP.numMaintPoles & vbLf & vbLf
+    SapTxt = SapTxt & "# of Poles: " & sap.numMaintPoles & vbLf & vbLf
     
-    SapTxt = SapTxt & "# of Denied Poles: " & SAP.numDeniedPoles & vbLf & vbLf
+    SapTxt = SapTxt & "# of Denied Poles: " & sap.numDeniedPoles & vbLf & vbLf
     
-    SapTxt = SapTxt & "647 Forms: " & SAP.forms647 & vbLf & vbLf
+    SapTxt = SapTxt & "647 Forms: " & sap.forms647 & vbLf & vbLf
     
-    If SAP.mode = "MAKE READY" Then
+    If sap.mode = "MAKE READY" Then
         SapTxt = SapTxt & "Comm Make Ready form included: Yes" & vbLf & vbLf
     Else
         SapTxt = SapTxt & "Comm Make Ready form included: No" & vbLf & vbLf
     End If
     
-    SapTxt = SapTxt & "Design Locations requiring permit: " & SAP.permits & vbLf
-    SapTxt = SapTxt & "Design Locations requiring MISS DIG forms: " & SAP.missdigLocations & vbLf
-    SapTxt = SapTxt & "Design Locations requiring MDOT 5-day notify forms: " & SAP.mdot5Day & vbLf
-    SapTxt = SapTxt & "Design Locations requiring MDOT tree-permit forms: " & SAP.mdotTree & vbLf & vbLf
+    SapTxt = SapTxt & "Permits: " & sap.permits & vbLf
+    SapTxt = SapTxt & "Type of Permit: " & sap.permitType & vbLf
+    SapTxt = SapTxt & "Permit Cost: " & sap.permitCost & vbLf
+    SapTxt = SapTxt & "Design Locations requiring permit: " & sap.permitLocations & vbLf & vbLf
     
-    SapTxt = SapTxt & "Design Location Numbers Staked: " & SAP.stakedLocations & vbLf
-    SapTxt = SapTxt & "Staked by: " & SAP.stakedBy & vbLf
-    SapTxt = SapTxt & "Date Pole Staked: " & SAP.stakedDate & vbLf & vbLf
+    SapTxt = SapTxt & "Design Locations requiring MISS DIG forms: " & sap.missdigLocations & vbLf
+    SapTxt = SapTxt & "Design Locations requiring MDOT 5-day notify forms: " & sap.mdot5Day & vbLf
+    SapTxt = SapTxt & "Design Locations requiring MDOT tree-permit forms: " & sap.mdotTree & vbLf & vbLf
     
-    SapTxt = SapTxt & "Railroad Permit Required: " & SAP.raildroadPermitRequired & vbLf
-    SapTxt = SapTxt & "Railroad Permit Cost: " & SAP.permitCost & vbLf & vbLf
+    SapTxt = SapTxt & "Design Location Numbers Staked: " & sap.stakedLocations & vbLf
+    SapTxt = SapTxt & "Staked by: " & sap.stakedBy & vbLf
+    SapTxt = SapTxt & "Date Pole Staked: " & sap.stakedDate & vbLf & vbLf
     
-    SapTxt = SapTxt & "ERC CHECKLIST#: " & SAP.erc & vbLf
-    SapTxt = SapTxt & "PLIA: " & SAP.plia & vbLf
-    SapTxt = SapTxt & "TTC: " & IIf(InStr(SAP.ttc, vbLf) > 0, vbLf & "    ", "") & Replace(SAP.ttc, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "OUTAGE REQUIRED: " & SAP.outageRequired & vbLf
+    SapTxt = SapTxt & "Railroad Permit Required: " & sap.raildroadPermitRequired & vbLf
+    SapTxt = SapTxt & "Railroad Permit Cost: " & sap.permitCost & vbLf & vbLf
     
-    If SAP.mode = "MAKE READY" Then
-        SapTxt = SapTxt & "LONG LEAD NOTIF: " & SAP.longLeadNotification & vbLf
-        SapTxt = SapTxt & "LONG LEAD ORDER: " & SAP.longLeadOrder & vbLf & vbLf
+    SapTxt = SapTxt & "ERC CHECKLIST#: " & sap.erc & vbLf
+    SapTxt = SapTxt & "PLIA: " & sap.plia & vbLf
+    SapTxt = SapTxt & "TTC: " & IIf(InStr(sap.ttc, vbLf) > 0, vbLf & "    ", "") & Replace(sap.ttc, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "OUTAGE REQUIRED: " & sap.outageRequired & vbLf
+    
+    If sap.mode = "MAKE READY" Then
+        SapTxt = SapTxt & "LONG LEAD NOTIF: " & sap.longLeadNotification & vbLf
+        SapTxt = SapTxt & "LONG LEAD ORDER: " & sap.longLeadOrder & vbLf & vbLf
     End If
     
-    SapTxt = SapTxt & "TRS: " & IIf(InStr(SAP.trs, vbLf) > 0, vbLf & "    ", "") & Replace(SAP.trs, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "TLM: " & SAP.tlm & vbLf
-    If SAP.systemOwner <> "" Then SapTxt = SapTxt & "SYSTEM OWNER: " & SAP.systemOwner & vbLf
-    SapTxt = SapTxt & "SUBSTATION: " & IIf(InStr(SAP.substation, vbLf) > 0, vbLf & "    ", "") & Replace(SAP.substation, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "CIRCUIT: " & IIf(InStr(SAP.circuit, vbLf) > 0, vbLf & "    ", "") & Replace(SAP.circuit, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "VOLTAGE: " & IIf(InStr(SAP.voltage, vbLf) > 0, vbLf & "    ", "") & Replace(SAP.voltage, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "TAXCODE: " & IIf(InStr(SAP.taxCode, vbLf) > 0, vbLf & "    ", "") & Replace(SAP.taxCode, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "HDQ: " & Replace(SAP.hdq, vbLf, vbLf & "    ") & vbLf
-    SapTxt = SapTxt & "COUNTY: " & SAP.county & vbLf
-    SapTxt = SapTxt & "TWP: " & SAP.twp & vbLf
-    SapTxt = SapTxt & "Functional Loc: " & SAP.functionalLoc & vbLf & vbLf
+    SapTxt = SapTxt & "TRS: " & IIf(InStr(sap.trs, vbLf) > 0, vbLf & "    ", "") & Replace(sap.trs, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "TLM: " & sap.tlm & vbLf
+    If sap.systemOwner <> "" Then SapTxt = SapTxt & "SYSTEM OWNER: " & sap.systemOwner & vbLf
+    SapTxt = SapTxt & "SUBSTATION: " & IIf(InStr(sap.substation, vbLf) > 0, vbLf & "    ", "") & Replace(sap.substation, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "CIRCUIT: " & IIf(InStr(sap.circuit, vbLf) > 0, vbLf & "    ", "") & Replace(sap.circuit, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "VOLTAGE: " & IIf(InStr(sap.voltage, vbLf) > 0, vbLf & "    ", "") & Replace(sap.voltage, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "TAXCODE: " & IIf(InStr(sap.taxCode, vbLf) > 0, vbLf & "    ", "") & Replace(sap.taxCode, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "HDQ: " & Replace(sap.hdq, vbLf, vbLf & "    ") & vbLf
+    SapTxt = SapTxt & "COUNTY: " & sap.county & vbLf
+    SapTxt = SapTxt & "TWP: " & sap.twp & vbLf
+    SapTxt = SapTxt & "Functional Loc: " & sap.functionalLoc & vbLf & vbLf
+    SapTxt = SapTxt & "Hot Line Tagging Locations: " & sap.hotLineTagging & vbLf & vbLf
+    If sap.mode = "SYSTEM IMPROVEMENT" Then SapTxt = SapTxt & "Job Purpose: " & sap.jobPurpose & vbLf & vbLf
     
-    If SAP.upstreamDevices <> "" Then
+    If sap.upstreamDevices <> "" Then
         SapTxt = SapTxt & "UPSTREAM SECTIONALIZING DEVICE: " & vbLf
-        If InStr(SAP.upstreamDevices, "LOC") > 0 Then
-            SAP.upstreamDevices = Replace(SAP.upstreamDevices, vbLf, vbLf & "    ")
-            SAP.upstreamDevices = Replace(SAP.upstreamDevices, "    LOC", "LOC")
+        If InStr(sap.upstreamDevices, "LOC") > 0 Then
+            sap.upstreamDevices = Replace(sap.upstreamDevices, vbLf, vbLf & "    ")
+            sap.upstreamDevices = Replace(sap.upstreamDevices, "    LOC", "LOC")
         End If
-        SapTxt = SapTxt & SAP.upstreamDevices & vbLf
+        SapTxt = SapTxt & sap.upstreamDevices & vbLf
     End If
     
     Dim fileSaveName As String
-    jobFolderPath = Utilities.GetJobDirectory(SAP.notification)
+    jobFolderPath = Utilities.GetJobDirectory(sap.notification)
     If jobFolderPath <> "" And Dir(jobFolderPath & "\Design Related Materials\") <> "" Then
-        fileSaveName = jobFolderPath & "\Design Related Materials\" & SAP.notification & " - SAP Worksheet.txt"
+        fileSaveName = jobFolderPath & "\Design Related Materials\" & sap.notification & " - SAP Worksheet.txt"
     Else
-        fileSaveName = GetLocalPath(ThisWorkbook.Path) & "\" & SAP.notification & " - SAP Worksheet.txt"
-        If InStr(fileSaveName, "sharepoint") > 0 Or fileSaveName = "" Then fileSaveName = Environ("USERPROFILE") & "\Downloads\" & SAP.notification & " - SAP Worksheet.txt"
+        fileSaveName = GetLocalPath(ThisWorkbook.Path) & "\" & sap.notification & " - SAP Worksheet.txt"
+        If InStr(fileSaveName, "sharepoint") > 0 Or fileSaveName = "" Then fileSaveName = Environ("USERPROFILE") & "\Downloads\" & sap.notification & " - SAP Worksheet.txt"
     End If
     
     Set oFile = fso.CreateTextFile(fileSaveName)
@@ -162,7 +170,7 @@ Public Sub exportSAPTxt()
     MsgBox "Finished Exporting SAP Worksheet"
 End Sub
 
-Sub fillSITreeWork(SAP As SAP, project As project)
+Sub fillSITreeWork(sap As sap, project As project)
     Dim pole As pole
     Dim treeWorkString As String
     For Each pole In project.poles
@@ -176,9 +184,9 @@ Sub fillSITreeWork(SAP As SAP, project As project)
     End If
     
     If treeWorkString = "" Then
-        SAP.treeWork = "N/A"
+        sap.treeWork = "N/A"
     Else
-        SAP.treeWork = treeWorkString
+        sap.treeWork = treeWorkString
     End If
 End Sub
 
@@ -187,15 +195,15 @@ Public Sub fillSAPInfoFromPDS()
     
     Dim project As project: Set project = New project
     Call project.extractFromSheets
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
-    SAP.applicant = project.applicant
-    SAP.numPoles = project.poles.count
-    SAP.notification = project.notification
-    SAP.Permit = project.Permit
-    SAP.county = project.county & IIf(getCountyCode(project.county) <> "", " - ", "") & getCountyCode(project.county)
-    SAP.twp = project.township
+    sap.applicant = project.applicant
+    sap.numPoles = project.poles.count
+    sap.notification = project.notification
+    sap.Permit = project.Permit
+    sap.county = project.county & IIf(getCountyCode(project.county) <> "", " - ", "") & getCountyCode(project.county)
+    sap.twp = project.township
     
     If InStr(project.Permit, "-") > 0 Then
         digits = Left(project.Permit, InStr(project.Permit, "-") - 1)
@@ -203,11 +211,13 @@ Public Sub fillSAPInfoFromPDS()
             Set dataWs = ThisWorkbook.sheets("Data")
             Set cell = dataWs.cells.Find("JUC-" & digits)
             If Not cell Is Nothing Then
-                SAP.coordinatorName = cell.offSet(0, 1).value
-                SAP.coordinatorNumber = cell.offSet(0, 2).value
+                sap.coordinatorName = cell.offSet(0, 1).value
+                sap.coordinatorNumber = cell.offSet(0, 2).value
                 For i = 0 To 4
                     If cell.offSet(0, 3 + i).value = "" Then Exit For
-                    SAP.coordinatorEmails.Add cell.offSet(0, 3 + i).value
+                    If Not Utilities.CollectionContains(sap.coordinatorEmails, cell.offSet(0, 3 + i).value) Then
+                        sap.coordinatorEmails.Add cell.offSet(0, 3 + i).value
+                    End If
                 Next i
             End If
         End If
@@ -225,7 +235,7 @@ Public Sub fillSAPInfoFromPDS()
     
     Dim pole As pole
     For Each pole In project.poles
-        If SAP.address = "" Then SAP.address = pole.address
+        If sap.address = "" Then sap.address = pole.address
         If pole.sheet.Range("MAINT").value <> "" Or pole.sheet.Range("SUMSHEET5").value Then mainCount = maintCount + 1
         If pole.denied Then deniedCount = deniedCount + 1
         If Replace(UCase(pole.njunsTicket), "/", "") <> "NA" And pole.njunsTicket <> "" Then njunsCount = njunsCount + 1
@@ -242,26 +252,26 @@ Public Sub fillSAPInfoFromPDS()
         End If
     Next pole
     
-    SAP.numMaintPoles = maintCount
-    SAP.numDeniedPoles = deniedCount
+    sap.numMaintPoles = maintCount
+    sap.numDeniedPoles = deniedCount
     
-    SAP.njunsLocations = njunsCount
-    If njunsCount = 0 Then SAP.njunsProject = "N/A"
+    sap.njunsLocations = njunsCount
+    If njunsCount = 0 Then sap.njunsProject = "N/A"
     
-    SAP.missdigLocations = compactListString(missdigLocations)
-    SAP.outageRequired = IIf(outageLocations.count > 0, "OUTAGE LOC: " & compactListString(outageLocations), "NO OUTAGES")
+    sap.missdigLocations = compactListString(missdigLocations)
+    sap.outageRequired = IIf(outageLocations.count > 0, "OUTAGE LOC: " & compactListString(outageLocations), "NO OUTAGES")
     
-    SAP.stakedLocations = compactListString(stakedLocations)
-    If SAP.stakedLocations = "N/A" Then
-        SAP.stakedBy = "N/A"
-        SAP.stakedDate = "N/A"
+    sap.stakedLocations = compactListString(stakedLocations)
+    If sap.stakedLocations = "N/A" Then
+        sap.stakedBy = "N/A"
+        sap.stakedDate = "N/A"
     Else
-        SAP.stakedBy = "TBD"
-        SAP.stakedDate = "TBD"
+        sap.stakedBy = "TBD"
+        sap.stakedDate = "TBD"
     End If
     
     ttcDir = "C:\Users\aabraham\OneDrive - Consumers Energy\Desktop\TTC\"
-    jobDir = Utilities.GetJobDirectory(SAP.notification) & "\Design Related Materials\"
+    jobDir = Utilities.GetJobDirectory(sap.notification) & "\Design Related Materials\"
     
     If Dir(ttcDir) <> "" And Dir(jobDir) <> "" Then
         fileName = Dir(jobDir & "*.*")
@@ -283,7 +293,7 @@ Public Sub fillSAPInfoFromPDS()
             If Environ$("USERNAME") = "aabraham" Then
                 If Dir(ttcDir) <> "" And Dir(jobDir) <> "" Then
                     sourceFile = ttcDir & "TTC " & ttc & ".pdf"
-                    destFile = jobDir & SAP.notification & " - TTC " & ttc & ".pdf"
+                    destFile = jobDir & sap.notification & " - TTC " & ttc & ".pdf"
                     FileCopy sourceFile, destFile
                 End If
             End If
@@ -293,12 +303,12 @@ Public Sub fillSAPInfoFromPDS()
         End If
     Next ttc
     If ttcString = "" Then ttcString = "N/A"
-    SAP.ttc = ttcString
+    sap.ttc = ttcString
     
     If Not treeWork Then
-        SAP.treeWork = "N/A"
-    ElseIf SAP.mode = "SYSTEM IMPROVEMENT" And SAP.treeWork = "" And SAP.hdq <> "" Then
-        Call fillSITreeWork(SAP, project)
+        sap.treeWork = "N/A"
+    ElseIf sap.mode = "SYSTEM IMPROVEMENT" And sap.treeWork = "" And sap.hdq <> "" Then
+        Call fillSITreeWork(sap, project)
     End If
     
     Dim docWarehouseLink As String
@@ -307,7 +317,7 @@ Public Sub fillSAPInfoFromPDS()
     Dim docWarehouseTarget As Range
     
     ' Get Document Warehouse URL
-    docWarehouseLink = getDocWarehouseLink(SAP.notification)
+    docWarehouseLink = getDocWarehouseLink(sap.notification)
     
     ' Find "Doc Warehouse Link:" on the current Fill Sheet
     Set docWarehouseLabelCell = ActiveSheet.cells.Find( _
@@ -333,54 +343,387 @@ Public Sub fillSAPInfoFromPDS()
             docWarehouseTarget.Hyperlinks.Delete
         End If
     
-        ' Clear existing content
-        docWarehouseTarget.ClearContents
-    
         ' Add Document Warehouse hyperlink
         If Len(docWarehouseLink) > 0 Then
-            SAP.docWarehouseLink = docWarehouseLink
+            sap.docWarehouseLink = docWarehouseLink
         Else
-            SAP.docWarehouseLink = "Link Not Found"
+            sap.docWarehouseLink = "Link Not Found"
         End If
     End If
     
     If locationCount = 0 Then
-        SAP.constructionMeasure = "N/A"
-        SAP.alt1DesDoc = "N/A"
-        SAP.alt1Order = "N/A"
-        SAP.alt2DesDoc = "N/A"
-        SAP.alt2Order = "N/A"
-        SAP.alt3DesDoc = "N/A"
-        SAP.alt3Order = "N/A"
-        SAP.longLeadNotification = "N/A"
-        SAP.longLeadOrder = "N/A"
-        SAP.num391Poles = 0
-        SAP.forms647 = "N/A"
-        SAP.permits = "N/A"
-        SAP.permitType = "N/A"
-        SAP.permitCost = "N/A"
-        SAP.permitLocations = "N/A"
-        SAP.mdot5Day = "N/A"
-        SAP.mdotTree = "N/A"
-        SAP.raildroadPermitRequired = "N/A"
-        SAP.railroadPermitCost = "N/A"
-        SAP.erc = "N/A"
-        SAP.plia = "N/A"
-        SAP.upstreamDevices = "N/A"
-        SAP.jobPurpose = "N/A"
-        SAP.hotLineTagging = "N/A"
+        sap.constructionMeasure = "N/A"
+        sap.alt1DesDoc = "N/A"
+        sap.alt1Order = "N/A"
+        sap.alt2DesDoc = "N/A"
+        sap.alt2Order = "N/A"
+        sap.alt3DesDoc = "N/A"
+        sap.alt3Order = "N/A"
+        sap.longLeadNotification = "N/A"
+        sap.longLeadOrder = "N/A"
+        sap.num391Poles = 0
+        sap.forms647 = "N/A"
+        sap.permits = "N/A"
+        sap.permitType = "N/A"
+        sap.permitCost = "N/A"
+        sap.permitLocations = "N/A"
+        sap.mdot5Day = "N/A"
+        sap.mdotTree = "N/A"
+        sap.raildroadPermitRequired = "N/A"
+        sap.railroadPermitCost = "N/A"
+        sap.erc = "N/A"
+        sap.plia = "N/A"
+        sap.upstreamDevices = "N/A"
+        sap.jobPurpose = "N/A"
+        sap.hotLineTagging = "N/A"
     End If
     
-    Call SAP.fillSheet
+    Call sap.fillSheet
     
     MsgBox "Finished filling in SAP sheet from PDS"
 End Sub
 
+Public Sub ImportSAPWorksheet()
+    On Error Resume Next
+    
+    Call SendLogMessage("ImportSAPWorksheet")
+    
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.DisplayAlerts = False
+
+    Dim sap As sap: Set sap = New sap
+
+    Dim filepath As String
+    Dim line As String
+    Dim lines As Collection
+    Dim fso As Object
+    Dim TSO As Object
+    Set lines = New Collection
+    
+    filepath = Application.GetOpenFilename("SAP File (*.txt;),*.txt; ", _
+                                            , "Select an SAP File")
+    
+    If filepath = "False" Then
+        MsgBox "No file selected."
+        Exit Sub
+    End If
+    
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set TSO = fso.OpenTextFile(filepath)
+    Do While Not TSO.AtEndOfStream
+        lines.Add TSO.ReadLine
+    Loop
+
+    sap.applicant = getLines(lines, "APPLICANT:")
+    sap.numPoles = getLines(lines, "#OF POLES:")
+    sap.address = getLines(lines, "ADDRESS:")
+    sap.dueDate = getLines(lines, "DUE DATE:")
+    sap.designerName = getLines(lines, "Designer Name:")
+    sap.designerNumber = getLines(lines, "Designer Number:")
+    sap.notification = getLines(lines, "Notification:")
+    sap.constructionMeasure = getLines(lines, "Construction Measure:")
+    sap.Permit = getLines(lines, "Permit Number:")
+    
+    sap.county = getLines(lines, "COUNTY:")
+    sap.twp = getLines(lines, "TWP:")
+    sap.longLeadNotification = getLines(lines, "LONG LEAD NOTIF:")
+    sap.longLeadOrder = getLines(lines, "LONG LEAD ORDER:")
+    sap.trs = getLines(lines, "TRS:")
+    sap.tlm = getLines(lines, "TLM:")
+    sap.systemOwner = getLines(lines, "SYSTEM OWNER:")
+    sap.substation = getLines(lines, "SUBSTATION:")
+    sap.circuit = getLines(lines, "CIRCUIT:")
+    sap.voltage = getLines(lines, "VOLTAGE:")
+    sap.taxCode = getLines(lines, "TAXCODE:")
+    sap.hdq = getLines(lines, "HDQ:")
+    sap.functionalLoc = getLines(lines, "Functional Loc:")
+    sap.erc = getLines(lines, "ERC CHECKLIST#:")
+    sap.plia = getLines(lines, "PLIA:")
+    sap.ttc = getLines(lines, "TTC:")
+    sap.outageRequired = getLines(lines, "OUTAGE REQUIRED:")
+    sap.treeWork = Replace(getLines(lines, "Tree Work:"), "Yes" & vbLf, "")
+    sap.num391Poles = Trim(Mid(getLines(lines, "391 Forms:"), InStr(getLines(lines, "391 Forms:"), "# of Poles:") + Len("# of Poles:") + 1))
+    sap.njunsProject = getLines(lines, "CA/Violations NJUNS Project Number:")
+    sap.njunsLocations = getLines(lines, "NJUNS Locations:")
+    sap.numDeniedPoles = getLines(lines, "# of Denied Poles:")
+    sap.forms647 = getLines(lines, "647 Forms:")
+    sap.numMaintPoles = Trim(Mid(getLines(lines, "CE Maintenance:"), InStr(getLines(lines, "CE Maintenance:"), "# of Poles:") + Len("# of Poles:") + 1))
+    sap.permits = getLines(lines, "Permits:")
+    sap.permitType = getLines(lines, "Type of Permit:")
+    sap.permitCost = getLines(lines, "Permit Cost:")
+    sap.permitLocations = getLines(lines, "Design Locations requiring permit:")
+    sap.missdigLocations = getLines(lines, "Design Locations requiring MISS DIG forms:")
+    sap.stakedLocations = getLines(lines, "Design Location Numbers Staked:")
+    sap.stakedBy = getLines(lines, "Staked by:")
+    sap.stakedDate = getLines(lines, "Date Pole Staked:")
+    sap.mdotTree = getLines(lines, "Design Locations requiring MDOT tree-permit forms:")
+    sap.mdot5Day = getLines(lines, "Design Locations requiring MDOT 5-day notify forms:")
+    sap.raildroadPermitRequired = getLines(lines, "Railroad Permit Required:")
+    sap.railroadPermitCost = getLines(lines, "Railroad Permit Cost:")
+    sap.upstreamDevices = getLines(lines, "UPSTREAM SECTIONALIZING DEVICE:")
+    sap.hotLineTagging = getLines(lines, "Hot Line Tagging Locations:")
+    sap.jobPurpose = getLines(lines, "Job Purpose:")
+    
+    nas = getLines(lines, "NAS/PHONE#:")
+    nasLines = Split(nas, vbLf)
+    For Each nasLine In nasLines
+         If InStr(nasLine, "@") > 0 Then
+            If InStr(nasLine, " ") > 0 Then
+                email = Right(nasLine, InStrRev(nasLine, " "))
+                nasLine = Left(nasLine, InStrRev(nasLine, " "))
+            Else
+                email = nasLine
+                nasLine = ""
+            End If
+            sap.coordinatorEmails.Add email
+        End If
+        
+        If Utilities.OnlyNumbers(CStr(nasLine)) <> "" Then
+            firstpos = 0
+            lastPos = 0
+        
+            For i = 1 To Len(nasLine)
+                If Mid(nasLine, i, 1) Like "#" Then
+                    If firstpos = 0 Then firstpos = i
+                    lastPos = i
+                End If
+            Next i
+            
+            If lastPos > 0 And firstpos <> lastPost And sap.coordinatorNumber = "" Then
+                sap.coordinatorNumber = Trim(Mid(nasLine, firstpos, lastPos - firstpos + 1))
+                nasLine = Trim(Left(nasLine, firstpos - 1))
+            End If
+        End If
+        
+        If sap.coordinatorName = "" Then sap.coordinatorName = nasLine
+    Next nasLine
+   
+    Dim startPos As Integer
+    Dim endPos As Integer
+    Dim altString As String
+    
+    altString = getLines(lines, "Alt1:")
+    
+    If altString <> "" Then
+        sap.mode = "MAKE READY"
+    
+        startPos = InStr(altString, "Design Document:") + Len("Design Document:")
+        endPos = InStr(altString, "Order:")
+        If startPos > 0 And endPos > 0 And startPos < endPos Then
+            sap.alt1DesDoc = Trim(Replace(Mid(altString, startPos, endPos - startPos), vbLf, ""))
+            sap.alt1Order = Trim(Mid(altString, endPos + Len("Order:")))
+        End If
+        
+        altString = getLines(lines, "Alt2:")
+        startPos = InStr(altString, "Design Document:") + Len("Design Document:")
+        endPos = InStr(altString, "Order:")
+        If startPos > 0 And endPos > 0 And startPos < endPos Then
+            sap.alt2DesDoc = Trim(Replace(Mid(altString, startPos, endPos - startPos), vbLf, ""))
+            sap.alt2Order = Trim(Mid(altString, endPos + Len("Order:")))
+        End If
+        
+        altString = getLines(lines, "Alt3:")
+        startPos = InStr(altString, "Design Document:") + Len("Design Document:")
+        endPos = InStr(altString, "Order:")
+        If startPos > 0 And endPos > 0 And startPos < endPos Then
+            sap.alt3DesDoc = Trim(Replace(Mid(altString, startPos, endPos - startPos), vbLf, ""))
+            sap.alt3Order = Trim(Mid(altString, endPos + Len("Order:")))
+        End If
+    Else
+        sap.mode = "SYSTEM IMPROVEMENT"
+        
+        sap.mainDesDoc = getLines(lines, "Design Document:")
+        sap.mainOrder = getLines(lines, "Order:")
+        sap.longLeadNotification = getLines(lines, "LLTM Notification:")
+        sap.longLeadOrder = getLines(lines, "LLTM Order:")
+        sap.mainHours = getLines(lines, "Planning Hours:")
+        sap.mainCost = getLines(lines, "Cost:")
+        
+        Do While getLines(lines, "SERVICE Notification:", False) <> ""
+            sap.serviceNotifications.Add getLines(lines, "SERVICE Notification:")
+            sap.serviceHouseNumbers.Add getLines(lines, "SERVICE House Number:")
+            sap.serviceDesDocs.Add getLines(lines, "SERVICE Design Document:")
+            sap.serviceOrders.Add getLines(lines, "Order:")
+            sap.serviceLongLeadNotifications.Add getLines(lines, "LLTM Notification:")
+            sap.serviceLongLeadOrders.Add getLines(lines, "Planning Hours:")
+            sap.serviceHours.Add getLines(lines, "Cost:")
+            sap.serviceCosts.Add getLines(lines, "Planning Hours:")
+        Loop
+        
+        If sap.serviceNotifications.count = 0 Then
+            sap.serviceNotifications.Add "N/A"
+            sap.serviceHouseNumbers.Add "N/A"
+            sap.serviceDesDocs.Add "N/A"
+            sap.serviceOrders.Add "N/A"
+            sap.serviceLongLeadNotifications.Add "N/A"
+            sap.serviceLongLeadOrders.Add "N/A"
+            sap.serviceHours.Add "N/A"
+            sap.serviceCosts.Add "N/A"
+        End If
+        
+        sap.demoNotification = getLines(lines, "DEMO Notification:")
+        sap.demoDesDoc = getLines(lines, "DEMO Design Document:")
+        sap.demoConstructionMeasure = getLines(lines, "Construction Measure:")
+        sap.demoOrder = getLines(lines, "Order:")
+        sap.demoLongLeadNotification = getLines(lines, "LLTM Notification:")
+        sap.demoLongLeadOrder = getLines(lines, "LLTM Order:")
+        sap.demoHours = getLines(lines, "Planning Hours:")
+        sap.demoCost = getLines(lines, "Cost:")
+        
+        If sap.demoNotification = "" Then
+            sap.demoNotification = "N/A"
+            sap.demoDesDoc = "N/A"
+            sap.demoConstructionMeasure = "N/A"
+            sap.demoOrder = "N/A"
+            sap.demoLongLeadNotification = "N/A"
+            sap.demoLongLeadOrder = "N/A"
+            sap.demoHours = "N/A"
+            sap.demoCost = "N/A"
+        End If
+        
+    End If
+    
+    docWarehouseLink = getDocWarehouseLink(sap.notification)
+    If Len(docWarehouseLink) > 0 Then
+        sap.docWarehouseLink = docWarehouseLink
+    Else
+        sap.docWarehouseLink = "Link Not Found"
+    End If
+    
+    Call sap.clearSheets
+    Call sap.fillSheet
+    Call sap.setMode
+    
+    Application.ScreenUpdating = True
+    Application.EnableEvents = True
+    Application.DisplayAlerts = True
+End Sub
+
+Private Function getLines(lines As Collection, field As String, Optional deleteUsed As Boolean = True) As String
+    Dim output As String
+    Dim line As Variant
+    Dim found As Boolean
+    Dim i As Long
+
+    found = False
+    output = ""
+
+    For i = 1 To lines.count
+        If i <= lines.count Then
+            line = lines(i)
+        Else
+            Exit For
+        End If
+        If found Then
+            If containsField(Trim(CStr(line))) Then
+                Exit For
+            End If
+            If Trim(CStr(line)) <> "" Then
+                output = IIf(output <> "", output & vbLf, "") & CStr(line)
+            End If
+        End If
+
+        If Left(CStr(line), Len(field)) = field Then
+            output = Trim(Mid(CStr(line), Len(field) + 1))
+            found = True
+        End If
+
+        If found And deleteUsed Then
+            lines.Remove i
+            i = i - 1
+        End If
+    Next i
+
+    getLines = Trim(Replace(output, "    ", ""))
+End Function
+
+Private Function containsField(line As String) As Boolean
+    Set Fields = New Collection
+    Fields.Add "APPLICANT:"
+    Fields.Add "#OF POLES:"
+    Fields.Add "ADDRESS:"
+    Fields.Add "PROJECT STREET:"
+    Fields.Add "DUE DATE:"
+    Fields.Add "NAS/PHONE#:"
+    Fields.Add "Designer Name:"
+    Fields.Add "Designer Number:"
+    Fields.Add "Designed by:"
+    Fields.Add "Notification:"
+    Fields.Add "Construction Measure:"
+    Fields.Add "Permit Number:"
+    Fields.Add "Alt1:"
+    Fields.Add "Alt2:"
+    Fields.Add "Alt3:"
+    Fields.Add "Tree Work:"
+    Fields.Add "391 Forms:"
+    Fields.Add "CA/Violations NJUNS Project Number:"
+    Fields.Add "NJUNS Locations:"
+    Fields.Add "CE Maintenance:"
+    Fields.Add "# of Denied Poles:"
+    Fields.Add "647 Forms:"
+    Fields.Add "Permits:"
+    Fields.Add "Type of Permit:"
+    Fields.Add "Permit Cost:"
+    Fields.Add "Design Locations requiring permit:"
+    Fields.Add "Design Locations requiring MISS DIG forms:"
+    Fields.Add "Design Locations requiring MDOT 5-day notify forms:"
+    Fields.Add "Design Locations requiring MDOT tree-permit forms:"
+    Fields.Add "Design Location Numbers Staked:"
+    Fields.Add "Staked by:"
+    Fields.Add "Date Pole Staked:"
+    Fields.Add "Railroad Permit Required:"
+    Fields.Add "Railroad Permit Cost:"
+    Fields.Add "ERC CHECKLIST#:"
+    Fields.Add "PLIA:"
+    Fields.Add "TTC:"
+    Fields.Add "OUTAGE REQUIRED:"
+    Fields.Add "LONG LEAD NOTIF:"
+    Fields.Add "LONG LEAD ORDER:"
+    Fields.Add "TRS:"
+    Fields.Add "TLM:"
+    Fields.Add "SYSTEM OWNER:"
+    Fields.Add "SUBSTATION:"
+    Fields.Add "CIRCUIT:"
+    Fields.Add "VOLTAGE:"
+    Fields.Add "TAXCODE:"
+    Fields.Add "HDQ:"
+    Fields.Add "COUNTY:"
+    Fields.Add "TWP:"
+    Fields.Add "CAPC#:"
+    Fields.Add "Functional Loc:"
+    Fields.Add "UPSTEAM DEVICE:"
+    Fields.Add "UPSTREAM SECTIONALIZING DEVICE:"
+    Fields.Add "Comm Make Ready form included:"
+    Fields.Add "Hot Line Tagging Locations:"
+    
+    Fields.Add "Total Planning Hours:"
+    Fields.Add "Total Cost:"
+    Fields.Add "Order:"
+    Fields.Add "LLTM Notification:"
+    Fields.Add "LLTM Order:"
+    Fields.Add "Planning Hours:"
+    Fields.Add "Cost:"
+    Fields.Add "SERVICE Notification:"
+    Fields.Add "SERVICE Design Document:"
+    Fields.Add "DEMO Notification:"
+    Fields.Add "DEMO Design Document:"
+    Fields.Add "Job Purpose:"
+    
+    Dim field As Variant
+    For Each field In Fields
+        If Left(line, Len(CStr(field))) = CStr(field) Then
+            output = True
+        End If
+    Next field
+    containsField = output
+End Function
+
 Public Sub generateTitleBlockJson()
     Call ImportBently
 
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     
@@ -395,34 +738,34 @@ Public Sub generateTitleBlockJson()
         End If
     Next pole
     
-    json.Add "Mode", SAP.mode
+    json.Add "Mode", sap.mode
     
-    json.Add "DesignerName", UCase(SAP.designerName)
-    json.Add "DesignerNumber", UCase(SAP.designerNumber)
-    json.Add "CoordinaterName", UCase(SAP.coordinatorName)
-    json.Add "CoordinaterNumber", UCase(SAP.coordinatorNumber)
-    json.Add "County", Utilities.OnlyLetters(UCase(SAP.county))
-    json.Add "TWP", UCase(SAP.twp)
-    json.Add "JobPurpose", UCase(SAP.jobPurpose)
-    json.Add "Substation", splitValuesByLoc(SAP.substation, locations)
-    json.Add "Circuit", splitValuesByLoc(SAP.circuit, locations)
-    json.Add "UpstreamDevice", splitValuesByLoc(SAP.upstreamDevices, locations)
+    json.Add "DesignerName", UCase(sap.designerName)
+    json.Add "DesignerNumber", UCase(sap.designerNumber)
+    json.Add "CoordinaterName", UCase(sap.coordinatorName)
+    json.Add "CoordinaterNumber", UCase(sap.coordinatorNumber)
+    json.Add "County", Utilities.OnlyLetters(UCase(sap.county))
+    json.Add "TWP", UCase(sap.twp)
+    json.Add "JobPurpose", UCase(sap.jobPurpose)
+    json.Add "Substation", splitValuesByLoc(sap.substation, locations)
+    json.Add "Circuit", splitValuesByLoc(sap.circuit, locations)
+    json.Add "UpstreamDevice", splitValuesByLoc(sap.upstreamDevices, locations)
     json.Add "Staking", staking
     
-    If SAP.mode = "SYSTEM IMPROVEMENT" Then
-        json.Add "MainNotification", SAP.notification
-        json.Add "MainDesDoc", SAP.mainDesDoc
-        json.Add "DemoNotification", SAP.demoNotification
-        json.Add "DemoDesDoc", SAP.demoDesDoc
-        json.Add "ServiceNotifications", SAP.serviceNotifications
-        json.Add "ServiceDesDocs", SAP.serviceDesDocs
+    If sap.mode = "SYSTEM IMPROVEMENT" Then
+        json.Add "MainNotification", sap.notification
+        json.Add "MainDesDoc", sap.mainDesDoc
+        json.Add "DemoNotification", sap.demoNotification
+        json.Add "DemoDesDoc", sap.demoDesDoc
+        json.Add "ServiceNotifications", sap.serviceNotifications
+        json.Add "ServiceDesDocs", sap.serviceDesDocs
     End If
     
     jsonText = JsonConverter.ConvertToJson(json, Whitespace:=2)
-    filePath = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\WorkSpaces\ConsumersEnergy\Standards\vba\title_block.json"
+    filepath = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\WorkSpaces\ConsumersEnergy\Standards\vba\title_block.json"
     
     Set fso = CreateObject("Scripting.FileSystemObject")
-    Set file = fso.CreateTextFile(filePath, True, False)
+    Set file = fso.CreateTextFile(filepath, True, False)
     
     file.Write jsonText
     file.Close
@@ -514,63 +857,63 @@ Function FirstAlphaPos(ByVal txt As String) As Long
 End Function
 
 Public Sub fillSAPNoPermits()
-    Dim SAP As SAP: Set SAP = New SAP
+    Dim sap As sap: Set sap = New sap
     
-    If SAP.permits = "" Then SAP.permits = "N/A"
-    If SAP.permitType = "" Then SAP.permitType = "N/A"
-    If SAP.permitCost = "" Then SAP.permitCost = "N/A"
-    If SAP.permitLocations = "" Then SAP.permitLocations = "N/A"
+    If sap.permits = "" Then sap.permits = "N/A"
+    If sap.permitType = "" Then sap.permitType = "N/A"
+    If sap.permitCost = "" Then sap.permitCost = "N/A"
+    If sap.permitLocations = "" Then sap.permitLocations = "N/A"
     
-    If SAP.mdot5Day = "" Then SAP.mdot5Day = "N/A"
-    If SAP.mdotTree = "" Then SAP.mdotTree = "N/A"
+    If sap.mdot5Day = "" Then sap.mdot5Day = "N/A"
+    If sap.mdotTree = "" Then sap.mdotTree = "N/A"
     
-    If SAP.raildroadPermitRequired = "" Then SAP.raildroadPermitRequired = "N/A"
-    If SAP.railroadPermitCost = "" Then SAP.railroadPermitCost = "N/A"
+    If sap.raildroadPermitRequired = "" Then sap.raildroadPermitRequired = "N/A"
+    If sap.railroadPermitCost = "" Then sap.railroadPermitCost = "N/A"
     
-    Call SAP.fillSheet
+    Call sap.fillSheet
 End Sub
 
 Public Sub fillSAPNoServiceNotif()
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
-    If SAP.serviceNotifications.count = 0 Then
-        SAP.serviceNotifications.Add "N/A"
-        Set SAP.serviceHouseNumbers = New Collection: SAP.serviceHouseNumbers.Add "N/A"
-        Set SAP.serviceDesDocs = New Collection: SAP.serviceDesDocs.Add "N/A"
-        Set SAP.serviceOrders = New Collection: SAP.serviceOrders.Add "N/A"
-        Set SAP.serviceLongLeadNotifications = New Collection: SAP.serviceLongLeadNotifications.Add "N/A"
-        Set SAP.serviceLongLeadOrders = New Collection: SAP.serviceLongLeadOrders.Add "N/A"
-        Set SAP.serviceCosts = New Collection: SAP.serviceCosts.Add "N/A"
-        Set SAP.serviceHours = New Collection: SAP.serviceHours.Add "N/A"
+    If sap.serviceNotifications.count = 0 Then
+        sap.serviceNotifications.Add "N/A"
+        Set sap.serviceHouseNumbers = New Collection: sap.serviceHouseNumbers.Add "N/A"
+        Set sap.serviceDesDocs = New Collection: sap.serviceDesDocs.Add "N/A"
+        Set sap.serviceOrders = New Collection: sap.serviceOrders.Add "N/A"
+        Set sap.serviceLongLeadNotifications = New Collection: sap.serviceLongLeadNotifications.Add "N/A"
+        Set sap.serviceLongLeadOrders = New Collection: sap.serviceLongLeadOrders.Add "N/A"
+        Set sap.serviceCosts = New Collection: sap.serviceCosts.Add "N/A"
+        Set sap.serviceHours = New Collection: sap.serviceHours.Add "N/A"
     End If
     
-    Call SAP.fillSheet
+    Call sap.fillSheet
 End Sub
 
 Public Sub fillSAPNoDemoNotif()
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
-    If SAP.demoNotification = "" Or SAP.demoNotification = "N/A" Then
-        SAP.demoNotification = "N/A"
-        SAP.demoConstructionMeasure = "N/A"
-        SAP.demoDesDoc = "N/A"
-        SAP.demoOrder = "N/A"
-        SAP.demoLongLeadOrder = "N/A"
-        SAP.demoLongLeadNotification = "N/A"
-        SAP.demoCost = "N/A"
-        SAP.demoHours = "N/A"
+    If sap.demoNotification = "" Or sap.demoNotification = "N/A" Then
+        sap.demoNotification = "N/A"
+        sap.demoConstructionMeasure = "N/A"
+        sap.demoDesDoc = "N/A"
+        sap.demoOrder = "N/A"
+        sap.demoLongLeadOrder = "N/A"
+        sap.demoLongLeadNotification = "N/A"
+        sap.demoCost = "N/A"
+        sap.demoHours = "N/A"
     End If
     
-    Call SAP.fillSheet
+    Call sap.fillSheet
 End Sub
 
 Public Sub fillSAPInfoFromGIS()
     Dim project As project: Set project = New project
     Call project.extractFromSheets
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
     Dim token As String: token = GetToken
     If Not testToken(token) Then
@@ -893,59 +1236,59 @@ Public Sub fillSAPInfoFromGIS()
     End If
     On Error GoTo 0
     
-    SAP.substation = compactLocations(substationLocations)
-    SAP.circuit = compactLocations(circuitLocations)
-    SAP.hdq = compactLocations(hdqLocations)
-    SAP.systemOwner = compactLocations(systemOwnerLocations)
-    SAP.voltage = compactLocations(voltageLocations)
-    SAP.upstreamDevices = compactLocations(upstreamDeviceLocastions)
-    SAP.trs = compactLocations(trsLocations)
-    SAP.taxCode = compactLocations(taxLocations)
+    sap.substation = compactLocations(substationLocations)
+    sap.circuit = compactLocations(circuitLocations)
+    sap.hdq = compactLocations(hdqLocations)
+    sap.systemOwner = compactLocations(systemOwnerLocations)
+    sap.voltage = compactLocations(voltageLocations)
+    sap.upstreamDevices = Trim(compactLocations(upstreamDeviceLocastions))
+    sap.trs = compactLocations(trsLocations)
+    sap.taxCode = compactLocations(taxLocations)
     If townLocations.count > 0 Then
         townName = ""
         townCount = 0
-        For Each town In townLocations
-            If townLocations(town) > townCount Then
-                townName = town
-                townCount = townLocations(town)
+        For Each Town In townLocations
+            If townLocations(Town) > townCount Then
+                townName = Town
+                townCount = townLocations(Town)
             End If
-        Next town
+        Next Town
     
-        If townName <> "" Then
-            SAP.twp = Trim(UCase(townName))
-            If Trim(UCase(project.township)) <> SAP.twp Then
+        If townName <> "" And InStr(sap.hdq, townName) = 0 Then
+            sap.twp = Trim(UCase(townName))
+            If Trim(UCase(project.township)) <> sap.twp Then
                 Dim sheet As Worksheet
                 For Each sheet In ThisWorkbook.sheets
                     If Utilities.IsPDS(sheet) Then
-                        If Utilities.RangeExists(sheet, "TWP") Then sheet.Range("TWP") = SAP.twp
+                        If Utilities.RangeExists(sheet, "TWP") Then sheet.Range("TWP") = sap.twp
                     End If
                 Next sheet
             End If
         End If
     End If
-    If countyLocations.count > 0 Then SAP.county = compactLocations(countyLocations)
+    If countyLocations.count > 0 Then sap.county = compactLocations(countyLocations)
     
-    SAP.tlm = tlm
-    If SAP.upstreamDevices <> "" Then SAP.hotLineTagging = compactListString(hotLineTaggingLocations)
+    sap.tlm = tlm
+    If sap.upstreamDevices <> "" Then sap.hotLineTagging = compactListString(hotLineTaggingLocations)
     
-    If InStr(SAP.county, vbLf) > 0 Then
-        county = Utilities.OnlyLetters(Replace(Split(SAP.county, vbLf)(0), "LOC", ""))
+    If InStr(sap.county, vbLf) > 0 Then
+        county = Utilities.OnlyLetters(Replace(Split(sap.county, vbLf)(0), "LOC", ""))
     Else
-        county = Utilities.OnlyLetters(SAP.county)
+        county = Utilities.OnlyLetters(sap.county)
     End If
     
     
     If getCountyCode(county) <> "" And Len(tlm) >= 8 Then
-        SAP.functionalLoc = "CA-" & getCountyCode(county) & "-" & Left(tlm, 8) & "-01"
-    ElseIf getCountyCode(county) <> "" And SAP.trs <> "" Then
-        SAP.functionalLoc = "CA-" & getCountyCode(county) & "-" & SAP.trs & "00-01"
+        sap.functionalLoc = "CA-" & getCountyCode(county) & "-" & Left(tlm, 8) & "-01"
+    ElseIf getCountyCode(county) <> "" And sap.trs <> "" Then
+        sap.functionalLoc = "CA-" & getCountyCode(county) & "-" & sap.trs & "00-01"
     End If
     
-    If SAP.mode = "SYSTEM IMPROVEMENT" And SAP.treeWork = "" And SAP.hdq <> "" Then
-        Call fillSITreeWork(SAP, project)
+    If sap.mode = "SYSTEM IMPROVEMENT" And sap.treeWork = "" And sap.hdq <> "" Then
+        Call fillSITreeWork(sap, project)
     End If
     
-    Call SAP.fillSheet
+    Call sap.fillSheet
     
     MsgBox "Finished filling in SAP sheet from GIS"
 End Sub
@@ -1090,8 +1433,8 @@ Public Sub clearSAPSheet()
     
     If vbanswer <> vbYes Then Exit Sub
     
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.clearSheets
+    Dim sap As sap: Set sap = New sap
+    Call sap.clearSheets
 End Sub
 
 Public Sub ExportDesDoc()
@@ -1154,11 +1497,11 @@ Public Sub ExportDesDoc()
     planningPlant.Add "0181", "Royal Oak - 0181"
     planningPlant.Add "0191", "Livonia - 0191"
     
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
     Dim jobType As String
-    If SAP.mode = "SYSTEM IMPROVEMENT" Then
+    If sap.mode = "SYSTEM IMPROVEMENT" Then
         Unload SIDesDoc_FOrm
         SIDesDoc_FOrm.Show
         jobType = SIDesDoc_FOrm.jobType
@@ -1171,7 +1514,7 @@ Public Sub ExportDesDoc()
         Exit Sub
     End If
     
-    Dim temp As String: temp = SAP.hdq
+    Dim temp As String: temp = sap.hdq
     Dim i As Integer
     For i = 1 To Len(temp)
         Dim currentchar As String
@@ -1182,7 +1525,7 @@ Public Sub ExportDesDoc()
     Next i
     If Len(hdq) < 4 Then hdq = Right("0000" & hdq, 4)
     
-    constructionMeasure = SAP.constructionMeasure
+    constructionMeasure = sap.constructionMeasure
 
     
     hdq = IIf(planningPlant.exists(hdq), planningPlant(hdq), "")
@@ -1193,7 +1536,7 @@ Public Sub ExportDesDoc()
     output = output & "} else if (document.getElementById('NewDDLocCount').value == '') {" & vbLf
     output = output & vbTab & " alert('Press enter the number of locations first. You won\'t have to recopy the code.')" & vbLf
     
-    If SAP.mode = "SYSTEM IMPROVEMENT" Then
+    If sap.mode = "SYSTEM IMPROVEMENT" Then
         If jobType = "Pole Replacement" Then
             output = output & "} else if (document.getElementById('OrderType').value != 'ESIC - Electric System Improvement (Capital)') {" & vbLf
             output = output & vbTab & " alert('Press enter the The Order Type to ESIC first. You won\'t have to recopy the code.')" & vbLf
@@ -1212,15 +1555,15 @@ Public Sub ExportDesDoc()
             output = output & vbTab & "MainWrkCntrDD.value = 'EDLOHLNS - Electric Distribution OH Line '" & vbLf
             output = output & vbTab & "PriorityDD.value = 'Planned - C'" & vbLf
             output = output & vbTab & "MATDD.value = 'OHL - Overhead Lines'" & vbLf
-            output = output & vbTab & "NewDDDescription.value = " & Chr(39) & SAP.Permit & " - DEMO" & Chr(39) & vbLf
+            output = output & vbTab & "NewDDDescription.value = " & Chr(39) & sap.Permit & " - DEMO" & Chr(39) & vbLf
         Else
-            output = output & vbTab & "NewDDDescription.value = " & Chr(39) & SAP.Permit & Chr(39) & vbLf
+            output = output & vbTab & "NewDDDescription.value = " & Chr(39) & sap.Permit & Chr(39) & vbLf
         End If
         
         output = output & vbTab & "for (let i = 1; i < NewLocationsDiv.childNodes.length; i++) {" & vbLf
         output = output & vbTab & vbTab & "let child = NewLocationsDiv.childNodes[i];" & vbLf
         output = output & vbTab & vbTab & "child.value = 'LOC ' + i" & vbLf
-    ElseIf SAP.mode = "MAKE READY" Then
+    ElseIf sap.mode = "MAKE READY" Then
         output = output & "} else if (document.getElementById('OrderType').value != 'DSGN - Engineering Design') {" & vbLf
         output = output & vbTab & " alert('Press enter the The Order Type to DSGN first. You won\'t have to recopy the code.')" & vbLf
         output = output & "} else {" & vbLf
@@ -1228,21 +1571,21 @@ Public Sub ExportDesDoc()
         output = output & vbTab & "MainWrkCntrDD.value = 'ENGLINES - G &/or E Basic Main Design or Line '" & vbLf
         output = output & vbTab & "PriorityDD.value = 'Elec Dist Make Ready - B'" & vbLf
         output = output & vbTab & "MATDD.value = 'EST - Estimate Only Capital  '" & vbLf
-        output = output & vbTab & "NewDDDescription.value = " & Chr(39) & SAP.Permit & ": Alternative 1'" & vbLf
+        output = output & vbTab & "NewDDDescription.value = " & Chr(39) & sap.Permit & ": Alternative 1'" & vbLf
         output = output & vbTab & "for (let i = 1; i < NewLocationsDiv.childNodes.length; i++) {" & vbLf
         output = output & vbTab & vbTab & "let child = NewLocationsDiv.childNodes[i];" & vbLf
         output = output & vbTab & vbTab & "child.value = 'L' + i.toString().padStart(3, '0') + ' ALT1'" & vbLf
     End If
     
-    If SAP.mode = "MAKE READY" Or jobType <> "Demo" Then
-        output = output & vbTab & "document.getElementById('Notification').value = " & Chr(39) & SAP.notification & Chr(39) & vbLf
-        output = output & vbTab & "NewDDCM.value = " & Chr(39) & SAP.constructionMeasure & Chr(39) & vbLf
+    If sap.mode = "MAKE READY" Or jobType <> "Demo" Then
+        output = output & vbTab & "document.getElementById('Notification').value = " & Chr(39) & sap.notification & Chr(39) & vbLf
+        output = output & vbTab & "NewDDCM.value = " & Chr(39) & sap.constructionMeasure & Chr(39) & vbLf
     Else
-        output = output & vbTab & "document.getElementById('Notification').value = " & Chr(39) & SAP.demoNotification & Chr(39) & vbLf
-        output = output & vbTab & "NewDDCM.value = " & Chr(39) & SAP.demoConstructionMeasure & Chr(39) & vbLf
+        output = output & vbTab & "document.getElementById('Notification').value = " & Chr(39) & sap.demoNotification & Chr(39) & vbLf
+        output = output & vbTab & "NewDDCM.value = " & Chr(39) & sap.demoConstructionMeasure & Chr(39) & vbLf
     End If
     output = output & vbTab & "document.getElementById('PlanningPlant').value = " & Chr(39) & hdq & Chr(39) & vbLf
-    output = output & vbTab & "NewDDFuncLoc.value = " & Chr(39) & SAP.functionalLoc & Chr(39) & vbLf
+    output = output & vbTab & "NewDDFuncLoc.value = " & Chr(39) & sap.functionalLoc & Chr(39) & vbLf
     output = output & vbTab & "}" & vbLf
     output = output & "}" & vbLf
     
@@ -1259,26 +1602,26 @@ End Sub
 Public Sub clipboardCMDescription()
     Call SendLogMessage("clipboardCMDescription")
     
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
     Dim DataObj As DataObject
     Set DataObj = New DataObject
     
-    DataObj.SetText SAP.Permit & " Notification " & SAP.notification
+    DataObj.SetText sap.Permit & " Notification " & sap.notification
     DataObj.PutInClipboard
 End Sub
 
 Public Sub clipboardJobPurpose()
     Call SendLogMessage("clipboardJobPurpose")
     
-    Dim SAP As SAP: Set SAP = New SAP
-    Call SAP.extractFromSheet
+    Dim sap As sap: Set sap = New sap
+    Call sap.extractFromSheet
     
     Dim DataObj As DataObject
     Set DataObj = New DataObject
     
-    DataObj.SetText "MAKE READY FOR " & UCase(SAP.applicant) & vbLf & SAP.notification & vbLf & SAP.Permit
+    DataObj.SetText "MAKE READY FOR " & UCase(sap.applicant) & vbLf & sap.notification & vbLf & sap.Permit
     DataObj.PutInClipboard
 End Sub
 
