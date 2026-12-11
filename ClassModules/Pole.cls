@@ -108,7 +108,10 @@ Public violation6MSSV As String
 Public violation40SLSV As String
 Public violation12SLDLSV As String
 
+Public stakingParcels As Collection
+
 Public sheet As Worksheet
+
 
 Public transformerSizes As Integer
 
@@ -136,6 +139,8 @@ Private Sub Class_Initialize()
     
     Set njunsSteps = New Collection
     
+    Set stakingParcels = New Collection
+    
     lowestPower = 9999
 End Sub
 
@@ -146,6 +151,13 @@ Public Sub extractFromSheet(sheet As Worksheet)
     Me.existingCEID = sheet.Range("CEID")
     Me.Permit = sheet.Range("PERMIT")
     Me.hvd = sheet.Range("HVD")
+    
+    If Utilities.RangeExists(sheet, "STAKINGPPRR") Then
+        parts = Split(sheet.Range("STAKINGPPRR"), ",")
+        For Each part In parts
+            stakingParcels.Add part
+        Next part
+    End If
     
     Me.denied = sheet.Range("SUMSHEET8")
     Me.foreign = sheet.Range("SUMSHEET9") Or sheet.Range("otherPole") Or Me.existingCEID = "FOREIGN"
