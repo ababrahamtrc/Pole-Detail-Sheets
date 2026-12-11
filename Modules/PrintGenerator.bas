@@ -518,16 +518,16 @@ Public Sub createDeadend(oLine As LineElement, vertexIndex As Integer)
 End Sub
 
 Function ReadJSON(fileName As String) As Object
-    Dim filePath As String
+    Dim filepath As String
     Dim jsonText As String
     Dim fileNum As Integer
     
-    filePath = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\WorkSpaces\ConsumersEnergy\Standards\vba\" & fileName & ".json"
+    filepath = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\WorkSpaces\ConsumersEnergy\Standards\vba\" & fileName & ".json"
 
     fileNum = FreeFile
     
     On Error Resume Next
-    Open filePath For Input As #fileNum
+    Open filepath For Input As #fileNum
         jsonText = Input$(LOF(fileNum), fileNum)
     Close #fileNum
     On Error GoTo 0
