@@ -82,6 +82,10 @@ Private Sub Workbook_Open()
     Call fixWorkbook
 End Sub
 
+Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    Call fixModuleNames
+End Sub
+
 Private Sub Workbook_SheetActivate(ByVal Sh As Object)
     If Sh.name = "Tree ROW" Then
         Call modTreeROWSync.OnSheetActivate
