@@ -1,11 +1,11 @@
 {
   "appName": "Excel Pole Detail Sheets",
-  "version": "2.4.3",
+  "version": "2.4.3a",
   "updatedAt": "2026-12-11",
   "versionChanges": "*Fully Implemented Tree ROW\r\n*SAP.txt Import",
   "versions": [
     {
-      "version": "2.4.3",
+      "version": "2.4.3a",
       "updatedAt": "2026-12-11",
       "versionChanges": "*Fully Implemented Tree ROW\r\n*SAP.txt Import"
     },
