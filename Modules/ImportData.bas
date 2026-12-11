@@ -29,17 +29,17 @@ Public Sub ImportJSONData()
     
     If InStr(Path, ".json") Then
         Set fso = CreateObject("Scripting.FileSystemObject")
-        Set tso = fso.OpenTextFile(Path)
-        If tso Is Nothing Then
+        Set TSO = fso.OpenTextFile(Path)
+        If TSO Is Nothing Then
             MsgBox "Sometimes theres an issue importing the json from the onedrive when the Control file is also on the onedrive, try again after moving the project json to a local directory (like downloads)"
             ProgressBar_Form.Hide
             Application.ScreenUpdating = True
             Application.EnableEvents = True
             Exit Sub
         End If
-        Set json = JsonConverter.ParseJson(tso.ReadAll)
-        tso.Close
-        Set tso = Nothing
+        Set json = JsonConverter.ParseJson(TSO.ReadAll)
+        TSO.Close
+        Set TSO = Nothing
         Set fso = Nothing
         
         If TypeName(json) = "Collection" Then
