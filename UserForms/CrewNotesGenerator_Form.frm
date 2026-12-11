@@ -2211,11 +2211,11 @@ End Sub
 
 Private Function getDirection(Span As String) As String
 
-    StartPos = InStr(Span, "(")
-    EndPos = InStr(StartPos + 1, Span, ")")
+    startPos = InStr(Span, "(")
+    endPos = InStr(startPos + 1, Span, ")")
     
-    If StartPos > 0 And EndPos > 0 Then
-        degrees = CInt(Mid(Span, StartPos + 1, EndPos - StartPos - 1))
+    If startPos > 0 And endPos > 0 Then
+        degrees = CInt(Mid(Span, startPos + 1, endPos - startPos - 1))
     Else
         degrees = 0
     End If
