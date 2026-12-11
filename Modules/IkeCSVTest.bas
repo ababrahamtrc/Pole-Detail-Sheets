@@ -145,10 +145,10 @@ Sub generateCsv(fileName As String, poleCsv As scripting.Dictionary, anchorCSV A
         MkDir GetLocalPath(ThisWorkbook.Path) & "\" & notification & " - Ike Poleforeman CSVs"
     End If
     
-    filePath = GetLocalPath(ThisWorkbook.Path) & "\" & notification & " - Ike Poleforeman CSVs\" & fileName & ".csv"
+    filepath = GetLocalPath(ThisWorkbook.Path) & "\" & notification & " - Ike Poleforeman CSVs\" & fileName & ".csv"
     
     FileNumber = FreeFile
-    Open filePath For Output As #FileNumber
+    Open filepath For Output As #FileNumber
 
     Print #FileNumber, "[POLES]"
     Print #FileNumber, "Pole_Label,Pole_Latitude,Pole_Longitude,Pole_Elevation,Length,Class"
@@ -174,7 +174,7 @@ Sub generateCsv(fileName As String, poleCsv As scripting.Dictionary, anchorCSV A
     
     Close #FileNumber
     
-    Dim csvWb As Workbook: Set csvWb = Workbooks.Open(filePath)
+    Dim csvWb As Workbook: Set csvWb = Workbooks.Open(filepath)
     csvWb.save
     csvWb.Close
 End Sub
