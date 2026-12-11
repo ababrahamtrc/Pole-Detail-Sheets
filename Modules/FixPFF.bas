@@ -13,10 +13,10 @@ Public Sub FixPoleForemanJSON()
     End With
     
     Set fso = CreateObject("Scripting.FileSystemObject")
-    Set tso = fso.OpenTextFile(Path)
-    Set json = JsonConverter.ParseJson(tso.ReadAll)
-    tso.Close
-    Set tso = Nothing
+    Set TSO = fso.OpenTextFile(Path)
+    Set json = JsonConverter.ParseJson(TSO.ReadAll)
+    TSO.Close
+    Set TSO = Nothing
     Set fso = Nothing
     
     Dim pole As pole
@@ -199,10 +199,10 @@ Public Sub FixPoleForemanJSON()
     Dim file As Object
     
     Set fso = CreateObject("Scripting.FileSystemObject")
-    Set tso = fso.CreateTextFile(Path, True, False)
+    Set TSO = fso.CreateTextFile(Path, True, False)
     
-    tso.Write jsonText
-    tso.Close
+    TSO.Write jsonText
+    TSO.Close
     
     MsgBox "Done"
 End Sub
