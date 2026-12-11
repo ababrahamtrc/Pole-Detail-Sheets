@@ -16,6 +16,17 @@ Sub addSensitivityLabel(ByRef windowsFile As Variant)
     'windowsFile.SensitivityLabel.SetLabel info, context
 End Sub
 
+Function CollectionContains(col As Collection, value As Variant) As Boolean
+    Dim item As Variant
+
+    For Each item In col
+        If item = value Then
+            CollectionContains = True
+            Exit Function
+        End If
+    Next item
+End Function
+
 Sub applyStandardAbbreviations(ByRef str As String)
     str = UCase(str)
     
@@ -75,16 +86,16 @@ Public Function SheetExists(ByVal sheetName As String, Optional wb As Workbook) 
     SheetExists = False
 End Function
 
-Public Sub CheckAndCloseWorkbook(filePath As String)
-    If IsWorkbookOpen(filePath) Then
-        Workbooks.Open(filePath).Close savechanges:=False
+Public Sub CheckAndCloseWorkbook(filepath As String)
+    If IsWorkbookOpen(filepath) Then
+        Workbooks.Open(filepath).Close savechanges:=False
     End If
 End Sub
 
-Private Function IsWorkbookOpen(ByVal filePath As String) As Boolean
+Private Function IsWorkbookOpen(ByVal filepath As String) As Boolean
     Dim wb As Workbook
     On Error Resume Next
-    Set wb = Workbooks.Open(filePath)
+    Set wb = Workbooks.Open(filepath)
     IsWorkbookOpen = Not wb Is Nothing
     On Error GoTo 0
 End Function
