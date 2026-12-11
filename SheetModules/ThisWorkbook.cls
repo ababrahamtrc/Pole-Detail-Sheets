@@ -9,12 +9,12 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = True
 Option Explicit
 
-Private Sub Workbook_SheetChange(ByVal sh As Object, ByVal target As Range)
+Private Sub Workbook_SheetChange(ByVal Sh As Object, ByVal target As Range)
     Dim priorEvents As Boolean, message As String
     Dim ws As Worksheet
     If modTreeROWSync.TROW_IsBusy Then Exit Sub
-    If Not TypeOf sh Is Worksheet Then Exit Sub
-    Set ws = sh
+    If Not TypeOf Sh Is Worksheet Then Exit Sub
+    Set ws = Sh
     priorEvents = Application.EnableEvents
     On Error Resume Next
     Application.EnableEvents = False
@@ -54,7 +54,7 @@ Private Sub Workbook_SheetChange(ByVal sh As Object, ByVal target As Range)
     End If
 
     Application.EnableEvents = priorEvents
-    modTreeROWSync.TROW_SheetChanged sh, target
+    modTreeROWSync.TROW_SheetChanged Sh, target
     Exit Sub
 Failed:
     message = Err.description
@@ -82,37 +82,39 @@ Private Sub Workbook_Open()
     Call fixWorkbook
 End Sub
 
-Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
-    Call fixWorkbook
+Private Sub Workbook_SheetActivate(ByVal Sh As Object)
+    If Sh.name = "Tree ROW" Then
+        Call modTreeROWSync.OnSheetActivate
+    End If
 End Sub
 
-Public Sub decideTabColor(sh As Worksheet)
+Public Sub decideTabColor(Sh As Worksheet)
     On Error Resume Next
     
-    If Trim(sh.Range("DL")) <> "" Then
-        If sh.name <> Trim(sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(sh.Range("DL"))) & ")" Then sh.name = Trim(sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(sh.Range("DL"))) & ")"
+    If Trim(Sh.Range("DL")) <> "" Then
+        If Sh.name <> Trim(Sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(Sh.Range("DL"))) & ")" Then Sh.name = Trim(Sh.Range("POLENUM")) & "(" & Trim(fixSpecialCharacters(Sh.Range("DL"))) & ")"
     Else
-        If sh.name <> Trim(sh.Range("POLENUM")) Then sh.name = Trim(sh.Range("POLENUM"))
+        If Sh.name <> Trim(Sh.Range("POLENUM")) Then Sh.name = Trim(Sh.Range("POLENUM"))
     End If
 
-    If Trim(sh.Range("DL")) <> "" And (sh.Range("SUMSHEET4") = True Or sh.Range("NJUNS") <> "") And sh.Range("NJUNS") <> "COMM MAKE READY WORK" And ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color
-    ElseIf Trim(sh.Range("DL")) <> "" And ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color
-    ElseIf sh.Range("SUMSHEET9") = True And ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color
-    ElseIf sh.Range("SUMSHEET8") = True And sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color
-    ElseIf sh.Range("SUMSHEET8") = True And ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color
-    ElseIf sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color
-    ElseIf (sh.Range("SUMSHEET1") = True Or sh.Range("SUMSHEET7") = True) And ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.ColorIndex <> xlNone Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color
-    ElseIf InStr(sh.Range("DET").offSet(0, 1), "Hammer Test") > 0 Then
-        If sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color Then sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color
+    If Trim(Sh.Range("DL")) <> "" And (Sh.Range("SUMSHEET4") = True Or Sh.Range("NJUNS") <> "") And Sh.Range("NJUNS") <> "COMM MAKE READY WORK" And ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR1").offSet(0, 1).Interior.color
+    ElseIf Trim(Sh.Range("DL")) <> "" And ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR2").offSet(0, 1).Interior.color
+    ElseIf Sh.Range("SUMSHEET9") = True And ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR3").offSet(0, 1).Interior.color
+    ElseIf Sh.Range("SUMSHEET8") = True And Sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR4").offSet(0, 1).Interior.color
+    ElseIf Sh.Range("SUMSHEET8") = True And ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR5").offSet(0, 1).Interior.color
+    ElseIf Sh.Range("SUMSHEET4") = True And ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR6").offSet(0, 1).Interior.color
+    ElseIf (Sh.Range("SUMSHEET1") = True Or Sh.Range("SUMSHEET7") = True) And ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.ColorIndex <> xlNone Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR7").offSet(0, 1).Interior.color
+    ElseIf InStr(Sh.Range("DET").offSet(0, 1), "Hammer Test") > 0 Then
+        If Sh.Tab.color <> ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color Then Sh.Tab.color = ThisWorkbook.sheets("Control").Range("COLOR8").offSet(0, 1).Interior.color
     Else
-        If sh.Tab.color <> False Then sh.Tab.color = False
+        If Sh.Tab.color <> False Then Sh.Tab.color = False
     End If
     
 End Sub
