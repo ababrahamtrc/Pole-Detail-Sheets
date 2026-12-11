@@ -98,6 +98,11 @@ Sub ImportAllPDS()
     
     ThisWorkbook.sheets("Control").Range("PHOTODIR").value = ""
     
+    Dim project As project: Set project = New project
+    Call project.extractFromSheets
+    Call project.setMode
+    
+    
     If duplicateNumbersString <> "" Then MsgBox "The following pole numbers have duplicate files in the selected folder, please make sure the correct one was imported and that they are given differen't pole numbers, or delete the one that's not needed." & vbLf & duplicateNumbersString
     
     Application.EnableEvents = True
