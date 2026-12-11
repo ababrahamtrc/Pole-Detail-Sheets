@@ -334,6 +334,7 @@ Private Sub NormalizePole(ByVal ws As Worksheet)
     Set layout = New LayoutInfo
     Set state = New ProtectionState
     Dim message As String, ignoredName As String
+    If Not Utilities.RangeExists(ws, "TROWSTART") Then Exit Sub
     On Error GoTo Failed
     GetLayout ws, layout
     UnprotectForSync ws, state
@@ -516,7 +517,7 @@ Private Sub RebuildForm(Optional ByVal draftKey As String = "")
     Set list = New Collection
     ' Validate and collect everything BEFORE touching the visible form.
     For Each ws In ThisWorkbook.Worksheets
-        If IsPole(ws) Then
+        If IsPole(ws) And Utilities.RangeExists(ws, "TROWSTART") Then
             GetLayout ws, layout
             For rowNo = layout.FirstRow To layout.LastRow Step layout.BlockHeight
                 If BlockHasData(ws, layout, rowNo) Then
