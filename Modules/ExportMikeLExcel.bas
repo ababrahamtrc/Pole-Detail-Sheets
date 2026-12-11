@@ -121,10 +121,10 @@ Sub MikeLExcel()
     MikeLExcel.sheets(1).cells.EntireColumn.AutoFit
     MikeLExcel.sheets(1).cells.EntireRow.AutoFit
     
-    filePath = GetLocalPath(ThisWorkbook.Path) & "\" & notification & " - Mike L Excel.xlsx"
-    If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\" & notification & " - Mike L Excel.xlsx"
+    filepath = GetLocalPath(ThisWorkbook.Path) & "\" & notification & " - Mike L Excel.xlsx"
+    If InStr(filepath, "sharepoint") > 0 Then filepath = Environ("USERPROFILE") & "\" & notification & " - Mike L Excel.xlsx"
     
-    MikeLExcel.SaveAs fileName:=filePath
+    MikeLExcel.SaveAs fileName:=filepath
     
     Application.EnableEvents = True
     Application.DisplayAlerts = True
