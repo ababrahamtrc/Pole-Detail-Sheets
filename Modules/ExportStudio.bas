@@ -106,10 +106,10 @@ Sub ExportStudioJson()
     Next pole
     
     jsonText = JsonConverter.ConvertToJson(json, Whitespace:=2)
-    filePath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - Spida Studio.json"
+    filepath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - Spida Studio.json"
     
     Set fso = CreateObject("Scripting.FileSystemObject")
-    Set file = fso.CreateTextFile(filePath, True, False)
+    Set file = fso.CreateTextFile(filepath, True, False)
     
     file.Write jsonText
     file.Close
