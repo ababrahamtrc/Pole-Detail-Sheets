@@ -15,8 +15,8 @@ Sub GenerateOverlapFile()
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     
-    filePath = GetLocalPath(ThisWorkbook.Path) & "\overlap.xlsx"
-    If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\Downloads\overlap.xlsx"
+    filepath = GetLocalPath(ThisWorkbook.Path) & "\overlap.xlsx"
+    If InStr(filepath, "sharepoint") > 0 Then filepath = Environ("USERPROFILE") & "\Downloads\overlap.xlsx"
 
     Dim statuses As New Collection
     With statuses
@@ -106,7 +106,7 @@ Sub GenerateOverlapFile()
         End If
     Next cell
     
-    wb.SaveAs fileName:=filePath
+    wb.SaveAs fileName:=filepath
     wb.Close
     
     Application.EnableEvents = True
