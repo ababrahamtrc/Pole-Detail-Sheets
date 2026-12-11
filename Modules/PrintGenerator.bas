@@ -445,6 +445,8 @@ Private Function DistanceBetweenPoints(p1 As Point3d, p2 As Point3d) As Double
 End Function
 
 Public Sub createDeadend(oLine As LineElement, vertexIndex As Integer)
+    On Error Resume Next
+    
     Dim pStart As Point3d
     Dim pEnd As Point3d
     Dim pNewTarget As Point3d
@@ -500,6 +502,7 @@ Public Sub createDeadend(oLine As LineElement, vertexIndex As Integer)
     Dim deadend As CellElement
     If oLine.Level.name = "CE-EX-ELEC-OH-PRI-COND" Or oLine.Level.name = "CE-RP-ELEC-OH-PRI-COND" Then Set deadend = CreateCellElement2("TERM", pNewTarget, scl, True, rMatrix)
     If oLine.Level.name = "CE-EX-ELEC-OH-SEC-COND" Or oLine.Level.name = "CE-RP-ELEC-OH-SEC-COND" Then Set deadend = CreateCellElement2("TERM_SEC", pNewTarget, scl, True, rMatrix)
+    If deadend Is Nothing Then Exit Sub
     deadend.color = oLine.color
     ActiveModelReference.AddElement deadend
     If PrintOptions.ShowDrawing Then DoEvents
