@@ -2,7 +2,7 @@ Attribute VB_Name = "NJUNSImportTicketCSV"
 Sub ImportNJUNSTicketCSV()
  
     Dim tickets As Object: Set tickets = CreateObject("Scripting.Dictionary")
-    Dim filePath As String
+    Dim filepath As String
     With Application.FileDialog(msoFileDialogFilePicker)
         .Title = "Select a CSV File"
         .Filters.Clear
@@ -12,12 +12,12 @@ Sub ImportNJUNSTicketCSV()
             MsgBox "No file selected."
             Exit Sub
         End If
-        filePath = .SelectedItems(1)
+        filepath = .SelectedItems(1)
     End With
     
     Dim fso As Object, ts As Object
     Set fso = CreateObject("Scripting.FileSystemObject")
-    Set ts = fso.OpenTextFile(filePath, 1)
+    Set ts = fso.OpenTextFile(filepath, 1)
     Dim line As String
     Dim parts As Variant
 
@@ -50,6 +50,7 @@ Sub ImportNJUNSTicketCSV()
                     ElseIf InStr(pole.njunsTicket, "PT") > 0 Then
                         pole.njunsTicket = "PT-" & tickets(pole.poleNumber)
                     End If
+                    Dim sheet As Worksheet
                     Set sheet = Utilities.GetPDS(pole.poleNumber)
                     If Not sheet Is Nothing Then
                         sheet.Range("NJUNSTICKET") = pole.njunsTicket
