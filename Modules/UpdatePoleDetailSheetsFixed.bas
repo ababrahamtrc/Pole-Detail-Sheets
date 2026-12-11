@@ -144,7 +144,9 @@ Public Sub FixedUpdatePDS()
             ThisWorkbook.BreakLink name:=Links(i), Type:=xlLinkTypeExcelLinks
         Next i
     End If
- 
+
+    Call ThisWorkbook.fixWorkbook
+
     ThisWorkbook.Worksheets("Control").Activate
  
     Application.EnableEvents = True
