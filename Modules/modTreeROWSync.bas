@@ -596,6 +596,7 @@ Private Sub RebuildForm(Optional ByVal draftKey As String = "")
     ProtectForm form
     SheetByName(STORE_SHEET).Range("B2").value2 = "READY"
     SheetByName(STORE_SHEET).Range("B4").ClearContents
+    SheetByName(STORE_SHEET).Range("B6").value = False
     Exit Sub
 Failed:
     message = Err.description
@@ -751,14 +752,22 @@ Failed:
     ReportFailure message
 End Sub
 
+Public Sub OnSheetActivate()
+    If ThisWorkbook.sheets(STORE_SHEET).Range("B6").value = True Or ThisWorkbook.sheets(STORE_SHEET).Range("B6").value = "" Then
+        Call RefreshCore
+        MsgBox "Synced Tree ROW Form with PDS Sheets"
+    End If
+End Sub
+
 Public Sub TROW_Refresh()
     Dim originalSheet As Worksheet
     Set originalSheet = ActiveSheet
-    RefreshCore False
+    Call RefreshCore
     originalSheet.Activate
+    MsgBox "Synced Tree ROW Form with PDS Sheets"
 End Sub
 
-Private Sub RefreshCore(ByVal automatic As Boolean)
+Private Sub RefreshCore()
     Dim app As ApplicationState, message As String
     Set app = New ApplicationState
     If mBusy Or Not TROW_IsInstalled Then Exit Sub
@@ -775,25 +784,26 @@ Failed:
     ReportFailure message
 End Sub
 
-Public Sub TROW_SheetChanged(ByVal sh As Object, ByVal target As Range)
+Public Sub TROW_SheetChanged(ByVal Sh As Object, ByVal target As Range)
     Dim ws As Worksheet, layout As LayoutInfo, watched As Range
     Set layout = New LayoutInfo
     Dim app As ApplicationState, message As String
     Set app = New ApplicationState
     If mBusy Or Not TROW_IsInstalled Then Exit Sub
-    If Not TypeOf sh Is Worksheet Then Exit Sub
-    Set ws = sh
+    If Not TypeOf Sh Is Worksheet Then Exit Sub
+    Set ws = Sh
     On Error GoTo PreflightFailed
     If ws.name = FORM_SHEET Then
         If Intersect(target, ws.Range("A6:T" & CStr(LastFormRow(ws)))) Is Nothing Then Exit Sub
     ElseIf IsPole(ws) Then
-        If Not Utilities.RangeExists(sh, "TROWEND") Then Exit Sub
+        If Not Utilities.RangeExists(Sh, "TROWEND") Then Exit Sub
         GetLayout ws, layout
         Set watched = ws.Range(ws.cells(layout.FirstRow, layout.FieldCol(1)), _
             ws.cells(layout.LastRow + layout.BlockHeight - 1, layout.FieldCol(14) + 3))
         Set watched = Union(watched, RequiredRange(ws, "POLENUM").MergeArea, _
             RequiredRange(ws, "CEID").MergeArea, RequiredRange(ws, "DL").MergeArea)
         If Intersect(target, watched) Is Nothing Then Exit Sub
+        ThisWorkbook.sheets(STORE_SHEET).Range("B6").value = True
     Else
         Exit Sub
     End If
