@@ -875,23 +875,23 @@ Private Sub generateCsv(project As project, cus As Collection, Optional demo As 
     Application.DisplayAlerts = False
     
     Dim cu As Variant
-    Dim filePath As String
+    Dim filepath As String
     
     If demo Then
-        filePath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - " & "CU - Demo.csv"
+        filepath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - " & "CU - Demo.csv"
     Else
-        filePath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - " & "CU.csv"
+        filepath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - " & "CU.csv"
     End If
     If demo Then
-        If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - " & "CU - Demo.csv"
+        If InStr(filepath, "sharepoint") > 0 Then filepath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - " & "CU - Demo.csv"
     Else
-        If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - " & "CU.csv"
+        If InStr(filepath, "sharepoint") > 0 Then filepath = Environ("USERPROFILE") & "\Downloads\" & project.notification & " - " & "CU.csv"
     End If
     
-    Call CheckAndCloseWorkbook(filePath)
+    Call CheckAndCloseWorkbook(filepath)
     
     FileNumber = FreeFile
-    Open filePath For Output As #FileNumber
+    Open filepath For Output As #FileNumber
 
     Print #FileNumber, "Location, CU, QTY, ACTION, CMPLX, PARENT CU, PARENT INSTANCE, CHILD CU, CHILD QTY"
     
@@ -908,7 +908,7 @@ Private Sub generateCsv(project As project, cus As Collection, Optional demo As 
     Application.ScreenUpdating = False
     
     Dim csvWb As Workbook
-    Set csvWb = Workbooks.Open(filePath)
+    Set csvWb = Workbooks.Open(filepath)
     Call addSensitivityLabel(csvWb)
     
     Dim csvWs As Worksheet
@@ -959,15 +959,15 @@ Private Sub generateMissedLinesTXT(missedlines As Collection)
     Call project.extractFromSheets
     
     issues = "Lines unable to turn into CUS." & vbLf & Utilities.JoinCollection(missedlines, vbLf)
-    filePath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - " & "MissedLineCUs.txt"
-    If InStr(filePath, "sharepoint") > 0 Then filePath = Environ("USERPROFILE") & "\" & project.notification & " - " & "MissedLineCUs.txt"
+    filepath = GetLocalPath(ThisWorkbook.Path) & "\" & project.notification & " - " & "MissedLineCUs.txt"
+    If InStr(filepath, "sharepoint") > 0 Then filepath = Environ("USERPROFILE") & "\" & project.notification & " - " & "MissedLineCUs.txt"
     
     fNum = FreeFile
-    Open filePath For Output As #fNum
+    Open filepath For Output As #fNum
     Print #fNum, issues
     Close #fNum
     
-    Shell "notepad.exe """ & filePath & """", vbNormalFocus
+    Shell "notepad.exe """ & filepath & """", vbNormalFocus
 End Sub
 
 Private Sub parseLineToCUs(project As project, needAdditionalCUs As Collection, missedlines As Collection, cus As Collection, demoCus As Collection, pole As pole, ByVal line As String, mode As String)
