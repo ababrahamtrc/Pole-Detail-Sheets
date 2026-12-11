@@ -90,8 +90,6 @@ Sub ImportAllPDS()
         End If
     Next sheet
     
-    Call modTreeROWSync.TROW_Refresh
-    
     ThisWorkbook.sheets("Control").Activate
     
     ProgressBar_Form.Hide
@@ -101,7 +99,6 @@ Sub ImportAllPDS()
     Dim project As project: Set project = New project
     Call project.extractFromSheets
     Call project.setMode
-    
     
     If duplicateNumbersString <> "" Then MsgBox "The following pole numbers have duplicate files in the selected folder, please make sure the correct one was imported and that they are given differen't pole numbers, or delete the one that's not needed." & vbLf & duplicateNumbersString
     
@@ -165,8 +162,6 @@ Sub ImportSinglePDS()
             End If
         End If
     End If
-    
-    Call modTreeROWSync.TROW_Refresh
     
     sourceWb.Close savechanges:=False
     'ThisWorkBook.sheets("Control").Activate
