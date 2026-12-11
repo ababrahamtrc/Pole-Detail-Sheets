@@ -105,7 +105,7 @@ Function generateJSON() As Boolean
     Dim priWires As Collection
     
     Dim jsonText As String
-    Dim filePath As String
+    Dim filepath As String
     Dim fso As Object
     Dim file As Object
     
@@ -1738,10 +1738,10 @@ Function generateJSON() As Boolean
     Next poleCollection
     
     jsonText = JsonConverter.ConvertToJson(json, Whitespace:=2)
-    filePath = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\WorkSpaces\ConsumersEnergy\Standards\vba\print.json"
+    filepath = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\WorkSpaces\ConsumersEnergy\Standards\vba\print.json"
     
     Set fso = CreateObject("Scripting.FileSystemObject")
-    Set file = fso.CreateTextFile(filePath, True, False)
+    Set file = fso.CreateTextFile(filepath, True, False)
     
     file.Write jsonText
     file.Close
@@ -1931,15 +1931,15 @@ Function InjectHotkey(ByVal button As String, _
     Dim fileText As String
     Dim lineBreakPos As Long
     Dim i As Integer
-    Dim filePath As String
+    Dim filepath As String
     
     Dim filePath1 As String: filePath1 = "C:\ProgramData\Bentley\OpenUtilities Map Connect Edition\Configuration\Organization\USER_APPSETTINGS_DFLTS\Consumers_KeyboardShortcutsSeed.xml"
     Dim filePath2 As String: filePath2 = "C:\Users\" & Environ$("USERNAME") & "\AppData\Local\Bentley\OpenUtilitiesMap\10.0.0\prefs\Personal.KeyboardShortcuts.xml"
       
     If Dir(filePath2) <> "" Then
-        filePath = filePath2
+        filepath = filePath2
     ElseIf Dir(filePath1) <> "" Then
-        filePath = filePath1
+        filepath = filePath1
     Else
         MsgBox "Failed to find keyboard shortcut file. Can't inject hotkey."
         InjectHotkey = False
@@ -1960,7 +1960,7 @@ Function InjectHotkey(ByVal button As String, _
     
     'Read file
     fileNum = FreeFile()
-    Open filePath For Input As #fileNum
+    Open filepath For Input As #fileNum
     fileText = Input$(LOF(fileNum), fileNum)
     Close #fileNum
     
@@ -1992,7 +1992,7 @@ Function InjectHotkey(ByVal button As String, _
     
     'Write file
     fileNum = FreeFile()
-    Open filePath For Output As #fileNum
+    Open filepath For Output As #fileNum
     Print #fileNum, fileText;
     Close #fileNum
     
