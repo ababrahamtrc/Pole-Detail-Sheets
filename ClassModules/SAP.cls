@@ -118,6 +118,18 @@ Private Sub Class_Initialize()
     Set serviceHours = New Collection
 End Sub
 
+Public Sub setMode()
+    If Utilities.isMKRPermit(Me.Permit) Then
+        ThisWorkbook.sheets("Control").Range("MODE").value = "MAKE READY"
+        ThisWorkbook.sheets("MKR SAP").visible = True
+        ThisWorkbook.sheets("SI SAP").visible = False
+    Else
+        ThisWorkbook.sheets("Control").Range("MODE").value = "SYSTEM IMPROVEMENT"
+        ThisWorkbook.sheets("MKR SAP").visible = False
+        ThisWorkbook.sheets("SI SAP").visible = True
+    End If
+End Sub
+
 Public Sub extractFromSheet()
     Dim sapWs As Worksheet
     If Me.mode = "MAKE READY" Then
@@ -280,10 +292,8 @@ Private Function GetCosts(ByVal txt As String, ByVal expectedCount As Long) As V
     pos = 0
 
     For i = 0 To expectedCount - 1
-
         s = Trim(raw(pos))
         remaining = UBound(raw) - pos + 1
-
         If remaining > expectedCount - i Then
             If pos < UBound(raw) Then
                 If IsThousandsPart(raw(pos + 1)) Then
@@ -301,9 +311,7 @@ Private Function GetCosts(ByVal txt As String, ByVal expectedCount As Long) As V
         result(i) = s
 
         pos = pos + 1
-
     Next i
-
     GetCosts = result
 
 End Function
@@ -380,8 +388,7 @@ Public Sub fillSheet()
     If Me.upstreamDevices <> "" Then sapWs.cells.Find("Upstream Device(s):", LookAt:=xlWhole).offSet(0, 1).value = Me.upstreamDevices
     If Me.hotLineTagging <> "" Then sapWs.cells.Find("Hot Line Tagging Locations:", LookAt:=xlWhole).offSet(0, 1).value = Me.hotLineTagging
     
-    If Me.mode = "MAKE READY" Then
-        Set cell = sapWs.cells.Find("JUC/PC:", LookAt:=xlWhole)
+    Set cell = sapWs.cells.Find("JUC/PC:", LookAt:=xlWhole)
         If Not cell Is Nothing Then
             If Me.coordinatorName <> "" Then cell.offSet(0, 1).value = Me.coordinatorName
             If Me.coordinatorNumber <> "" Then cell.offSet(0, 1).offSet(0, 1).value = Me.coordinatorNumber
@@ -390,6 +397,7 @@ Public Sub fillSheet()
             Next i
         End If
     
+    If Me.mode = "MAKE READY" Then
         If Me.applicant <> "" Then sapWs.cells.Find("Applicant:", LookAt:=xlWhole).offSet(0, 1).value = Me.applicant
         If Me.alt1DesDoc <> "" Then sapWs.cells.Find("ALT1 Design Document:", LookAt:=xlWhole).offSet(0, 1).value = Me.alt1DesDoc
         If Me.alt1Order <> "" Then sapWs.cells.Find("ALT1 Order:", LookAt:=xlWhole).offSet(0, 1).value = Me.alt1Order
